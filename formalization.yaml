@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers"
+  description: >-
+    Lean 4 + Mathlib formalization of fractional chromatic number theorems, valuation-coset
+    ceilings, induced planar unit-distance witnesses, finite-field and mod-49 quotient
+    classifications, and spindle/torus collapse barriers for the fractional Hadwiger-Nelson
+    problem. Over subfields of K = Q(sqrt(3), sqrt(11)), it proves global p-adic colorings of
+    Q^2 (2), Q(sqrt(33))^2 (2), Q(sqrt(3))^2 (3), and K^2 (4); a split-heptadic map into
+    UD(F_7^2) giving chi_f <= 7/2 on finite UDGs in Q(sqrt(d))^2 ((d/7) = +1, including
+    Q(sqrt(11))^2); odd girth 5 and unit C_5 (5/2) in Q(sqrt(11))^2; exact UD(F_3^2) (3) and
+    UD(F_11^2) (alpha = 28, chi_f = 121/28 > 4); UD(F_p^2) bounds for p in {19, 23, 31}; exact
+    alpha = 98 and chi_f = 7/2 across all eight mod-49 order-7 quotients; and the Weil-Hoffman
+    threshold (p >= 34). For planar UDGs, it proves {K_4, K_{2,3}, W_5}-freeness, complete
+    chi_f <= 7/2 for all n <= 9 (n* >= 10), G_8*/G_9* non-embeddability, the two-circle
+    obstruction, exact alpha(G_10) = 4, induced witnesses G_26 (39/11), G_23 (25/7),
+    G_{FU,57} (311/86 vs 32/9), and G_{AS29,69} (202/55), plus spindle-cap and torus laws.
+    https://mathdiscoveries.org/results/hadwiger-nelson-fractional
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.MG", "math.NT"]
+  msc2020: ["05C15", "05C72", "52C10", "11R16"]
+
+sources:
+  - title: "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/hadwiger-nelson-fractional"
+    type: paper
+    location: "https://mathdiscoveries.org/results/hadwiger-nelson-fractional"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Distances realized by sets covering the plane"
+    authors:
+      - "D. R. Woodall"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A, 14(2), 187-200 (1973)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior result for global 2-coloring of UD(Q^2), formalized in HadwigerNelson.q_plane_two_colorable."
+  - title: "Fractional Graph Theory: A Rational Approach to the Theory of Graphs"
+    authors:
+      - "Edward R. Scheinerman"
+      - "Daniel H. Ullman"
+    type: book
+    location: "Wiley-Interscience, New York (1997)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background reference for fractional chromatic number duality and clique-cutset amalgamation, formalized in HadwigerNelson.clique_cutset_bfold_gluing."
+  - title: "All unit-distance graphs of order 6197 are 6-colorable"
+    authors:
+      - "Dan Pritikin"
+    id: "doi:10.1006/jctb.1998.1823"
+    type: paper
+    location: "https://doi.org/10.1006/jctb.1998.1823"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "External background result (Pritikin 1998, J. Combin. Theory Ser. B 73(2), 159-163; v_5 >= 13, 4-colorability of planar unit-distance graphs on <= 12 vertices) cited for the unformalized unconditional extension E2 of HadwigerNelson.two_circle_n_le_11_strict_lt_four."
+  - title: "On some exponential sums (1948)"
+    authors:
+      - "Andre Weil"
+    id: "doi:10.1073/pnas.34.5.204"
+    type: paper
+    location: "https://doi.org/10.1073/pnas.34.5.204"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "External background result (Weil 1948, Proc. Natl. Acad. Sci. USA 34(5), 204-207; Kloosterman sum bound |K(a,b;p)| <= 2 sqrt(p)) cited for the unformalized infinite prime tail E3 (p >= 43, p = 3 mod 4) beyond HadwigerNelson.weil_hoffman_exceeds_four."
+
+related_formalizations: []
+
+status:
+  scope: "73 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 73 compared + 185 Sanity + 897 supporting public library theorems across 31 .lean files, 27,137 lines; 75 pure term-mode public definitions) in pure-kernel Lean 4 + Mathlib (0 sorry in solution proofs and checked declarations — Challenge.lean intentionally holds 73 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in BARRIERS.md."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: >-
+    Two external-literature companion-paper items remain outside pure-kernel Lean 4 (see
+    BARRIERS.md; the formerly outside-Lean n = 8, 9 {K_4, K_{2,3}, W_5}-free census E1,
+    mod-49 alpha(Q_{1,0}) = 98 bound E4, finite UD(F_11^2) exact alpha = 28 certificate,
+    and finite torus/odd-multiple-of-3 family E5 are now completely proved in pure-kernel
+    Lean 4):
+    (1) unconditional chi_f < 4 for n <= 11 planar UDGs (two_circle_n_le_11_strict_lt_four
+    assumes a 4-coloring cInd of the induced completion because Pritikin 1998 v_5 >= 13 is
+    not in Mathlib, and proves the dual bound dq.totalWeight < 4 without formalizing finite
+    rational LP strong duality); and
+    (2) the infinite prime tail p >= 43 (p = 3 mod 4) via the bound of Weil (1948) on the
+    nontrivial Kloosterman sums in the nonconstant eigenmodes (handling the constant mode
+    separately; Lean proves all six small primes p in {3, 7, 11, 19, 23, 31} including exact
+    alpha = 28 and chi_f = 121/28 > 4 on UD(F_11^2), existence of a 76-vertex witness and
+    weight-19/4 fractional coloring on UD(F_19^2), and the arithmetic Weil-Hoffman inequality
+    4 < 1 + (p + 1)/(2 sqrt(p)) for p >= 34).
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 73 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 73/73 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "HadwigerNelson"
+  theorems:
+    - name: "fractional_weak_duality"
+      informal: "C01. Unconditional weak LP duality: dq.totalWeight <= fc.totalWeight for every finite simple graph G."
+    - name: "hasFractionalChromaticNumber_of_primal_dual"
+      informal: "C02. Matching primal FractionalColoring and dual FractionalClique of weight q certify chi_f(G) = q."
+    - name: "hasFractionalChromaticNumber_unique"
+      informal: "C03. Uniqueness of the exact fractional chromatic number chi_f(G)."
+    - name: "degree_two_deletion_invariance"
+      informal: "C04 (Lemma 2.2). Deleting a vertex of degree <= 2 preserves chi_f(G) <= max(3, chi_f(G - v))."
+    - name: "exists_coset_shift_map"
+      informal: "C05. Subgroup-coset lifting lemma for additive abelian group homomorphisms."
+    - name: "q_plane_two_colorable"
+      informal: "C06. Global 2-coloring of the rational unit-distance plane UD(Q^2) (Woodall 1973)."
+    - name: "q_sqrt33_plane_two_colorable_spec"
+      informal: "C07. Global 2-coloring of UD(Q(sqrt(33))^2) via Hensel lifting in Z_2."
+    - name: "q_sqrt3_plane_three_colorable_spec"
+      informal: "C08. Global 3-coloring of UD(Q(sqrt(3))^2) via the ramified prime (sqrt(3))."
+    - name: "k_plane_four_colorable_spec"
+      informal: "C09. Global 4-coloring of UD(Q(sqrt(3), sqrt(11))^2) via the unramified dyadic residue field F_4."
+    - name: "mrvzG27_induced_in_biquad_real"
+      informal: "C10. Induced unit-distance embedding of the 27-vertex, 49-edge graph G_27 in Q(sqrt(3), sqrt(11))^2."
+    - name: "mrvzG27_three_colorable_and_chi_f_three"
+      informal: "C11. Ordinary 3-colorability and exact chi_f(G_27) = 3."
+    - name: "ud7_regular_and_vertex_transitive"
+      informal: "C12. UD(F_7^2) (49 vertices) is 8-regular, vertex-transitive, and triangle-free."
+    - name: "ud7_alpha_le_14_spec"
+      informal: "C13. Independence bound alpha(UD(F_7^2)) <= 14 (proved via a 55-leaf branch-and-bound certificate)."
+    - name: "ud7_chi_f_exact_spec"
+      informal: "C14. Exact fractional chromatic number chi_f(UD(F_7^2)) = 7/2."
+    - name: "q_sqrt_d_plane_hom_ud7_spec"
+      informal: "C15. Unit-edge-preserving map on the Q(sqrt(d))^2 coefficient plane into UD(F_7^2) whenever 7 | t^2 - d, 7 nmid t."
+    - name: "q_sqrt_d_udg_chi_f_le_seven_halves_spec"
+      informal: "C16. Every finite graph with an injective quadSqDist placement in Q(sqrt(d))^2 (7 | t^2 - d, 7 nmid t) admits a fractional coloring of weight 7/2."
+    - name: "q_sqrt11_udg_chi_f_le_seven_halves_spec"
+      informal: "C17. Every finite graph with an injective quadSqDist placement in Q(sqrt(11))^2 admits a fractional coloring of weight 7/2."
+    - name: "no_unit_triangle_in_Q_sqrt11_spec"
+      informal: "C18. UD(Q(sqrt(11))^2) is triangle-free."
+    - name: "unit_C5_in_Q_sqrt11_and_real"
+      informal: "C19. Existence of induced unit 5-cycle C_5 placements in the Q(sqrt(11))^2 coefficient plane and in R^2 with InQuadField 11 coordinates (realized in the proof with denominator 10)."
+    - name: "cycle5_chi_f_exact_spec"
+      informal: "C20. Exact chi_f(C_5) = 5/2."
+    - name: "ud3_chi_f_exact_spec"
+      informal: "C21. UD(F_3^2) (9 vertices) is 4-regular, vertex-transitive, with exact chi_f = 3."
+    - name: "ud11_alpha_le_34_and_witness_28"
+      informal: "C22. UD(F_11^2) (121 vertices) is 12-regular, vertex-transitive, alpha <= 34 (chi_f >= 121/34 > 7/2), with a 28-vertex independent set."
+    - name: "ud19_regular_and_vertex_transitive"
+      informal: "C23. UD(F_19^2) (361 vertices) is 20-regular and vertex-transitive."
+    - name: "ud19_alpha_le_99_spec"
+      informal: "C24. Independence bound alpha(UD(F_19^2)) <= 99 (proved via an SO_2(F_19) Cauchy-Schwarz argument)."
+    - name: "ud19_chi_f_ge_361_99_spec"
+      informal: "C25. Every fractional coloring of UD(F_19^2) has weight >= 361/99 > 7/2."
+    - name: "ud23_alpha_le_131_and_gt_four"
+      informal: "C26. UD(F_23^2) (529 vertices) is 24-regular, vertex-transitive, alpha <= 131, chi_f >= 529/131 > 4."
+    - name: "ud31_alpha_le_240_and_gt_four"
+      informal: "C27. UD(F_31^2) (961 vertices) is 32-regular, vertex-transitive, alpha <= 240, chi_f >= 961/240 > 4."
+    - name: "weil_hoffman_int_threshold"
+      informal: "C28. Integer Weil-Hoffman threshold: 36p < (p + 1)^2 for every p >= 34."
+    - name: "weil_hoffman_exceeds_four"
+      informal: "C29. Real Weil-Hoffman threshold: 4 < 1 + (p + 1)/(2 sqrt(p)) for every p >= 34."
+    - name: "udg_k4_free"
+      informal: "C30. Every planar unit-distance graph in R^2 is K_4-free."
+    - name: "udg_k23_free"
+      informal: "C31. Every planar unit-distance graph in R^2 is K_{2,3}-free."
+    - name: "udg_w5_free"
+      informal: "C32. Every planar unit-distance graph in R^2 is W_5-free."
+    - name: "unit_circle_bipartite"
+      informal: "C33. Every unit circle S(v, 1) in R^2 is globally 2-colorable."
+    - name: "triLattice_three_colorable"
+      informal: "C34. Every isometric copy of the triangular lattice T = Z[1, omega_1] in R^2 is 3-colorable."
+    - name: "planar_udg_chi_f_le_three_of_le_six"
+      informal: "C35. Every planar UDG in R^2 on n <= 6 vertices admits a fractional coloring of weight 3."
+    - name: "planar_udg_chi_f_le_seven_halves_of_seven"
+      informal: "C36. Every planar UDG in R^2 on n = 7 vertices admits a fractional coloring of weight 7/2."
+    - name: "g8Star_chi_f_exact_and_non_udg"
+      informal: "C37. The 8-vertex, 16-edge graph G_8* has exact chi_f = 4 and no planar UDG embedding in R^2."
+    - name: "g9Star_chi_f_exact_and_non_udg"
+      informal: "C38. The 9-vertex, 18-edge graph G_9* has exact chi_f = 11/3 and no planar UDG embedding in R^2."
+    - name: "two_circle_color_class_obstruction_spec"
+      informal: "C39. For every proper four-coloring of the induced placement and every fractional clique, either its weight is below four or its weight equals four and each of the four colors has at least three positive-weight vertices."
+    - name: "two_circle_n_le_11_strict_lt_four"
+      informal: "C40. Every planar UDG on n <= 11 vertices with a 4-colorable induced completion satisfies dq.totalWeight < 4 for all fractional cliques."
+    - name: "benchmarks_k3_moser_golomb"
+      informal: "C41. Exact induced embeddings (K_3 in Q(sqrt(3))^2; Moser spindle M_7 and Golomb G_10 in Q(sqrt(3), sqrt(11))^2) and exact chi_f for K_3 (3), M_7 (7/2), and G_10 (10/3, alpha >= 4)."
+    - name: "g26_induced_and_chi_f_exact"
+      informal: "C42. Induced embedding of G_26 (26v, 68e) in Q(sqrt(3), sqrt(11))^2 with exact chi_f(G_26) = 39/11."
+    - name: "g23_induced_and_chi_f_exact"
+      informal: "C43. Induced embedding of G_23 (23v, 60e) in Q(sqrt(3), sqrt(11))^2 with exact chi_f(G_23) = 25/7 (narrowing n* <= 23)."
+    - name: "fu57_comb_chi_f_exact_spec"
+      informal: "C44. Fisher-Ullman Layer 1 G_{comb,114} (57v, 114e): exact chi_f = 7/2."
+    - name: "fu57_par_chi_f_exact_spec"
+      informal: "C45. Fisher-Ullman Layer 2 G_{par,177} (57v, 177e): exact chi_f = 32/9."
+    - name: "fu57_layer_subgraphs_spec"
+      informal: "C46. Exact 3-layer subgraph nesting G_{comb,114} <= G_{par,177} <= G_{FU,57}."
+    - name: "fu57_full_induced_and_chi_f_exact"
+      informal: "C47. Inward-hinge G_{FU,57} (57v, 198e) induced in Q(sqrt(3), sqrt(11))^2 with exact chi_f = 311/86."
+    - name: "fu57_out_induced_and_chi_f_exact"
+      informal: "C48. Outward-hinge sibling G_{FU,57}^{out} (57v, 198e) induced in Q(sqrt(3), sqrt(11))^2 with exact chi_f = 32/9."
+    - name: "g69_induced_and_chi_f_exact"
+      informal: "C49. Compact 69-vertex, 246-edge inward complex G_{AS29,69} induced in Q(sqrt(3), sqrt(11))^2 with exact chi_f = 202/55."
+    - name: "fractional_hierarchy_and_gains_extended"
+      informal: "C50. Strict rational chain 7/2 < 39/11 < 32/9 < 25/7 < 311/86 < 361/99 < 202/55 < 15/4 and exact gains 47/774, 5/43."
+    - name: "multiSpindle_chi_f_exact_spec"
+      informal: "C51. Multi-spindle single-diamond collapse: exact chi_f(M^(m)) = 7/2 for all m >= 1."
+    - name: "geomM2_induced_and_chi_f_exact"
+      informal: "C52. Induced realization M^(2)_10 (10v, 17e) in Q(sqrt(3), sqrt(11))^2, isomorphism to M^(2), and exact chi_f = 7/2."
+    - name: "scomb_triangular_lattice_le_seven_halves_spec"
+      informal: "C53. For a finite triangular-lattice core H subset T = Z[1, omega_1] with every cap joining a diamond-step pair, S_comb(H) admits a fractional coloring of weight 7/2."
+    - name: "scomb_triangular_lattice_exact_of_diamond_spec"
+      informal: "C54. For a finite triangular-lattice core H subset T = Z[1, omega_1] with every cap joining a diamond-step pair, S_comb(H) has optimal weight chi_f = 7/2 if one such capped pair and two core vertices realize all five unit edges of a diamond."
+    - name: "scomb_torus_mod3_chi_f_exact_spec"
+      informal: "C55. Mod-3 periodic quotient torus S_comb(T/3T) (90v, 189e): exact chi_f = 15/4."
+    - name: "spindle_cap_extension_invariant"
+      informal: "C56. For cap pairs sharing exactly one old color, the (7:2)-coloring extends, preserves the new tip intersection, and gives a fractional coloring of weight 7/2."
+    - name: "triLattice_base_sevenTwo_invariant"
+      informal: "C57. Base generation (k = 0) of the (7:2)-coloring and tip-intersection invariant on every finite core H subset T."
+    - name: "scomb_torus_div6_le_seven_halves"
+      informal: "C58. Universal torus collapse: whenever 6 | m, S_comb(T/mT) with arbitrary diamond caps satisfies chi_f <= 7/2."
+    - name: "torus_odd_grid_avoids_unit_and_diamond"
+      informal: "C59. Interior even subgrid vertices on T/mT avoid both unit steps and sqrt(3)-diamond steps."
+    - name: "torus_odd_mult3_ub_bounds"
+      informal: "C60. For every m >= 9, 7/2 < (7m^2 + 18m - 9)/(2m^2 + 4m - 2) < 15/4."
+    - name: "torus_m9_ub_eq"
+      informal: "C61. Exact rational evaluation (7*9^2 + 18*9 - 9)/(2*9^2 + 4*9 - 2) = 180/49."
+    - name: "clique_cutset_bfold_gluing"
+      informal: "C62. General clique-cutset (k:b)-fold coloring amalgamation yielding total weight k/b (Scheinerman-Ullman 1997)."
+    - name: "scomb_torus_odd_mult3_ub"
+      informal: "C63. Existence of a fractional coloring of S_comb(T/mT) of weight (7m^2 + 18m - 9)/(2m^2 + 4m - 2) for every odd multiple of 3 with all caps diamond (constructed in the proof via an (m^2 + 3)-set G_m-mix; 180/49 at m = 9)."
+    - name: "scomb_torus_ge_seven_halves_of_cap"
+      informal: "C64. Universal lower bound 7/2 <= fc.totalWeight on S_comb(T/mT) for every m >= 3 with at least one diamond cap (if in addition 6 | m and every cap is a diamond, C58 gives exact equality 7/2)."
+    - name: "ud19_witness_76_and_chi_f_le_19_4"
+      informal: "C65. Existence of a 76-vertex independent set and a weight-19/4 fractional coloring of UD(F_19^2) (certifying chi_f <= 19/4, not an ordinary 4-coloring)."
+    - name: "mod49_quot_blowup_classification"
+      informal: "C66. Exact 56-regular 7-blowup of UD(F_7^2) with exact chi_f = 7/2 for all 4 blowup mod-49 order-7 directions (2,1), (3,1), (4,1), (5,1)."
+    - name: "mod49_quot_exceptional_iso_q10"
+      informal: "C67. For the 4 remaining mod-49 directions (1,0), (0,1), (1,1), (6,1), graph isomorphism to Q_{1,0}, 44-regularity, and existence of a weight-7/2 fractional coloring (isomorphisms constructed via SO_2(Z/49Z) rotations in the proof)."
+    - name: "torus_mod5_alpha_and_scomb_chi_f_exact"
+      informal: "C68. Exact alpha(T/5T) = 7, exact chi_f(T/5T) = 25/7, and exact chi_f(S_comb(T/5T)) = 25/7 whenever every cap is a diamond."
+    - name: "torus_mod4_alpha_and_even_four_colorable"
+      informal: "C69. Exact alpha(T/4T) = 4, universal proper 4-coloring of S_comb(T/mT) for every even m and arbitrary caps, and exact chi_f(S_comb(T/4T)) = 4 for arbitrary caps."
+    - name: "mod49_quot_all_alpha_98_and_chi_f_exact"
+      informal: "C70. Exact alpha(Mod49QuotGraph d) = 98 and exact chi_f(Mod49QuotGraph d) = 7/2 across all 8 mod-49 order-7 directions d in P^1(F_7)."
+    - name: "ud11_alpha_28_and_chi_f_exact"
+      informal: "C71. Exact alpha(UD(F_11^2)) = 28, exact chi_f(UD(F_11^2)) = 121/28, and chi_f(UD(F_11^2)) > 4 (proved via a 148-leaf Moser+triangle branch-and-bound certificate across all 9 nonzero non-unit SO_2(F_11) norm shells)."
+    - name: "golomb10_indepNum_eq_4"
+      informal: "C72. Exact independence number alpha(G_10) = 4 on the 10-vertex Golomb graph GolombG10Spec (upper bound via the 4-clique partition {0, 1, 2}, {3, 4}, {5, 6}, {7, 8, 9}; lower bound via {2, 4, 6, 7})."
+    - name: "planar_udg_chi_f_le_seven_halves_of_le_nine"
+      informal: "C73. Complete small-order planar UDG bound: every finite planar unit-distance graph in R^2 on n <= 9 vertices admits a rational fractional coloring of weight 7/2 (establishing Phi(8) = Phi(9) = 7/2 and n* >= 10 via pure-kernel canonical augmentation and classification certificates through n = 9 plus G_8*/G_9* non-embeddability)."

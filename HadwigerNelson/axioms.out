@@ -1,0 +1,1505 @@
+@HadwigerNelson.fractional_weak_duality : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} (fc : HadwigerNelson.FractionalColoring G) (dq : HadwigerNelson.FractionalClique G),
+  dq.totalWeight ≤ fc.totalWeight
+'HadwigerNelson.fractional_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.hasFractionalChromaticNumber_of_primal_dual : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {G : SimpleGraph V} {q : ℚ} (fc : HadwigerNelson.FractionalColoring G),
+  fc.totalWeight = q →
+    ∀ (dq : HadwigerNelson.FractionalClique G), dq.totalWeight = q → HadwigerNelson.HasFractionalChromaticNumber G q
+'HadwigerNelson.hasFractionalChromaticNumber_of_primal_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.hasFractionalChromaticNumber_unique : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {q₁ q₂ : ℚ},
+  HadwigerNelson.HasFractionalChromaticNumber G q₁ → HadwigerNelson.HasFractionalChromaticNumber G q₂ → q₁ = q₂
+'HadwigerNelson.hasFractionalChromaticNumber_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.degree_two_deletion_invariance : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v₀ : V),
+  G.degree v₀ ≤ 2 →
+    ∀ (fc : HadwigerNelson.FractionalColoring (SimpleGraph.induce {v | v ≠ v₀} G)),
+      ∃ fc', fc'.totalWeight = max 3 fc.totalWeight
+'HadwigerNelson.degree_two_deletion_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.exists_coset_shift_map : ∀ {A : Type u_1} {H : Type u_2} [inst : AddCommGroup A]
+  [inst_1 : AddCommGroup H] (S : AddSubgroup A) (φ : ↥S →+ H),
+  ∃ Φ, ∀ (x y : A) (h : x - y ∈ S), Φ x - Φ y = φ ⟨x - y, h⟩
+'HadwigerNelson.exists_coset_shift_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.q_plane_two_colorable : ∃ c, ∀ (p q : ℚ × ℚ), HadwigerNelson.sqDist p q = 1 → c p ≠ c q
+'HadwigerNelson.q_plane_two_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.q_sqrt33_plane_two_colorable_spec : ∃ c,
+  ∀ (p q : (ℚ × ℚ) × ℚ × ℚ), HadwigerNelson.quadSqDist 33 p q = (1, 0) → c p ≠ c q
+'HadwigerNelson.q_sqrt33_plane_two_colorable_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.q_sqrt3_plane_three_colorable_spec : ∃ c,
+  ∀ (p q : (ℚ × ℚ) × ℚ × ℚ), HadwigerNelson.quadSqDist 3 p q = (1, 0) → c p ≠ c q
+'HadwigerNelson.q_sqrt3_plane_three_colorable_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.k_plane_four_colorable_spec : ∃ c,
+  ∀ (p q : (ℚ × ℚ × ℚ × ℚ) × ℚ × ℚ × ℚ × ℚ), HadwigerNelson.biquadSqDist p q = (1, 0, 0, 0) → c p ≠ c q
+'HadwigerNelson.k_plane_four_colorable_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.mrvzG27_induced_in_biquad_real : ∃ pts,
+  (∀ (v : Fin 27), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+    HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.MRVZG27Spec pts
+'HadwigerNelson.mrvzG27_induced_in_biquad_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.mrvzG27_three_colorable_and_chi_f_three : (∃ c,
+    ∀ (u v : Fin 27), HadwigerNelson.MRVZG27Spec.Adj u v → c u ≠ c v) ∧
+  HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.MRVZG27Spec 3
+'HadwigerNelson.mrvzG27_three_colorable_and_chi_f_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud7_regular_and_vertex_transitive : (∀ (u : ZMod 7 × ZMod 7),
+    ∃ S, S.card = 8 ∧ ∀ (v : ZMod 7 × ZMod 7), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 7).Adj u v) ∧
+  (∀ (u v : ZMod 7 × ZMod 7), ∃ φ, φ u = v) ∧
+    ∀ (u v w : ZMod 7 × ZMod 7),
+      (HadwigerNelson.UDPrimeGraph 7).Adj u v →
+        (HadwigerNelson.UDPrimeGraph 7).Adj v w → ¬(HadwigerNelson.UDPrimeGraph 7).Adj u w
+'HadwigerNelson.ud7_regular_and_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud7_alpha_le_14_spec : ∀ (I : Finset (ZMod 7 × ZMod 7)),
+  HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 7) I → I.card ≤ 14
+'HadwigerNelson.ud7_alpha_le_14_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud7_chi_f_exact_spec : HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 7)
+  (7 / 2)
+'HadwigerNelson.ud7_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.q_sqrt_d_plane_hom_ud7_spec : ∀ (d t : ℤ),
+  7 ∣ t ^ 2 - d →
+    ¬7 ∣ t →
+      ∃ Φ,
+        ∀ (p q : (ℚ × ℚ) × ℚ × ℚ),
+          HadwigerNelson.quadSqDist d p q = (1, 0) → (HadwigerNelson.UDPrimeGraph 7).Adj (Φ p) (Φ q)
+'HadwigerNelson.q_sqrt_d_plane_hom_ud7_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V]
+  {G : SimpleGraph V} (d t : ℤ),
+  7 ∣ t ^ 2 - d →
+    ¬7 ∣ t →
+      ∀ (pts : V → (ℚ × ℚ) × ℚ × ℚ),
+        Function.Injective pts →
+          (∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist d (pts u) (pts v) = (1, 0)) → ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V]
+  {G : SimpleGraph V} (pts : V → (ℚ × ℚ) × ℚ × ℚ),
+  Function.Injective pts →
+    (∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist 11 (pts u) (pts v) = (1, 0)) → ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.no_unit_triangle_in_Q_sqrt11_spec : ∀ (p q r : (ℚ × ℚ) × ℚ × ℚ),
+  HadwigerNelson.quadSqDist 11 p q = (1, 0) →
+    HadwigerNelson.quadSqDist 11 p r = (1, 0) → HadwigerNelson.quadSqDist 11 q r ≠ (1, 0)
+'HadwigerNelson.no_unit_triangle_in_Q_sqrt11_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.unit_C5_in_Q_sqrt11_and_real : (∃ pts,
+    Function.Injective pts ∧
+      ∀ ⦃u v : Fin 5⦄,
+        u ≠ v → (HadwigerNelson.Cycle5GraphSpec.Adj u v ↔ HadwigerNelson.quadSqDist 11 (pts u) (pts v) = (1, 0))) ∧
+  ∃ pts,
+    (∀ (v : Fin 5), HadwigerNelson.InQuadField 11 (pts v).1 ∧ HadwigerNelson.InQuadField 11 (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.Cycle5GraphSpec pts
+'HadwigerNelson.unit_C5_in_Q_sqrt11_and_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.cycle5_chi_f_exact_spec : HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.Cycle5GraphSpec
+  (5 / 2)
+'HadwigerNelson.cycle5_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud3_chi_f_exact_spec : (∀ (u : ZMod 3 × ZMod 3),
+    ∃ S, S.card = 4 ∧ ∀ (v : ZMod 3 × ZMod 3), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 3).Adj u v) ∧
+  (∀ (u v : ZMod 3 × ZMod 3), ∃ φ, φ u = v) ∧
+    HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 3) 3
+'HadwigerNelson.ud3_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud11_alpha_le_34_and_witness_28 : (∀ (u : ZMod 11 × ZMod 11),
+    ∃ S, S.card = 12 ∧ ∀ (v : ZMod 11 × ZMod 11), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 11).Adj u v) ∧
+  (∀ (u v : ZMod 11 × ZMod 11), ∃ φ, φ u = v) ∧
+    (∀ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I → I.card ≤ 34) ∧
+      (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 11)), 121 / 34 ≤ fc.totalWeight) ∧
+        7 / 2 < 121 / 34 ∧ ∃ I, HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I ∧ I.card = 28
+'HadwigerNelson.ud11_alpha_le_34_and_witness_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud19_regular_and_vertex_transitive : (∀ (u : ZMod 19 × ZMod 19),
+    ∃ S, S.card = 20 ∧ ∀ (v : ZMod 19 × ZMod 19), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 19).Adj u v) ∧
+  ∀ (u v : ZMod 19 × ZMod 19), ∃ φ, φ u = v
+'HadwigerNelson.ud19_regular_and_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud19_alpha_le_99_spec : ∀ (I : Finset (ZMod 19 × ZMod 19)),
+  HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 19) I → I.card ≤ 99
+'HadwigerNelson.ud19_alpha_le_99_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud19_chi_f_ge_361_99_spec : ∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 19)),
+  361 / 99 ≤ fc.totalWeight ∧ 7 / 2 < 361 / 99
+'HadwigerNelson.ud19_chi_f_ge_361_99_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud23_alpha_le_131_and_gt_four : (∀ (u : ZMod 23 × ZMod 23),
+    ∃ S, S.card = 24 ∧ ∀ (v : ZMod 23 × ZMod 23), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 23).Adj u v) ∧
+  (∀ (u v : ZMod 23 × ZMod 23), ∃ φ, φ u = v) ∧
+    (∀ (I : Finset (ZMod 23 × ZMod 23)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 23) I → I.card ≤ 131) ∧
+      (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 23)), 529 / 131 ≤ fc.totalWeight) ∧
+        4 < 529 / 131
+'HadwigerNelson.ud23_alpha_le_131_and_gt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud31_alpha_le_240_and_gt_four : (∀ (u : ZMod 31 × ZMod 31),
+    ∃ S, S.card = 32 ∧ ∀ (v : ZMod 31 × ZMod 31), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 31).Adj u v) ∧
+  (∀ (u v : ZMod 31 × ZMod 31), ∃ φ, φ u = v) ∧
+    (∀ (I : Finset (ZMod 31 × ZMod 31)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 31) I → I.card ≤ 240) ∧
+      (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 31)), 961 / 240 ≤ fc.totalWeight) ∧
+        4 < 961 / 240
+'HadwigerNelson.ud31_alpha_le_240_and_gt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.weil_hoffman_int_threshold : ∀ (p : ℕ), 34 ≤ p → 36 * p < (p + 1) ^ 2
+'HadwigerNelson.weil_hoffman_int_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.weil_hoffman_exceeds_four : ∀ (p : ℕ), 34 ≤ p → 4 < 1 + (↑p + 1) / (2 * √↑p)
+'HadwigerNelson.weil_hoffman_exceeds_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.udg_k4_free : ∀ {V : Type u_1} {G : SimpleGraph V} {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts → HadwigerNelson.K4Free G
+'HadwigerNelson.udg_k4_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.udg_k23_free : ∀ {V : Type u_1} {G : SimpleGraph V} {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts → HadwigerNelson.K23Free G
+'HadwigerNelson.udg_k23_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.udg_w5_free : ∀ {V : Type u_1} {G : SimpleGraph V} {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts → HadwigerNelson.W5Free G
+'HadwigerNelson.udg_w5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.unit_circle_bipartite : ∀ (v : ℝ × ℝ),
+  ∃ f,
+    ∀ (x y : ℝ × ℝ),
+      HadwigerNelson.sqDist x v = 1 → HadwigerNelson.sqDist y v = 1 → HadwigerNelson.sqDist x y = 1 → f x ≠ f y
+'HadwigerNelson.unit_circle_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.triLattice_three_colorable : ∀ {o e₁ e₂ : ℝ × ℝ},
+  e₁.1 ^ 2 + e₁.2 ^ 2 = 1 →
+    e₂.1 ^ 2 + e₂.2 ^ 2 = 1 →
+      (e₁.1 - e₂.1) ^ 2 + (e₁.2 - e₂.2) ^ 2 = 1 →
+        ∃ c,
+          ∀ (a₁ b₁ a₂ b₂ : ℤ),
+            have p₁ := (o.1 + ↑a₁ * e₁.1 + ↑b₁ * e₂.1, o.2 + ↑a₁ * e₁.2 + ↑b₁ * e₂.2);
+            have p₂ := (o.1 + ↑a₂ * e₁.1 + ↑b₂ * e₂.1, o.2 + ↑a₂ * e₁.2 + ↑b₂ * e₂.2);
+            HadwigerNelson.sqDist p₁ p₂ = 1 → c p₁ ≠ c p₂
+'HadwigerNelson.triLattice_three_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.planar_udg_chi_f_le_three_of_le_six : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V ≤ 6 → ∃ fc, fc.totalWeight = 3
+'HadwigerNelson.planar_udg_chi_f_le_three_of_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V = 7 → ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.g8Star_chi_f_exact_and_non_udg : HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G8StarSpec
+    4 ∧
+  ¬∃ pts, HadwigerNelson.IsUnitDistanceEmbedding HadwigerNelson.G8StarSpec pts
+'HadwigerNelson.g8Star_chi_f_exact_and_non_udg' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.g9Star_chi_f_exact_and_non_udg : HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G9StarSpec
+    (11 / 3) ∧
+  ¬∃ pts, HadwigerNelson.IsUnitDistanceEmbedding HadwigerNelson.G9StarSpec pts
+'HadwigerNelson.g9Star_chi_f_exact_and_non_udg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.two_circle_color_class_obstruction_spec : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsInducedUnitDistanceEmbedding G pts →
+    ∀ (c : G.Coloring (Fin 4)) (dq : HadwigerNelson.FractionalClique G),
+      dq.totalWeight < 4 ∨ dq.totalWeight = 4 ∧ ∀ (i : Fin 4), 3 ≤ {v | 0 < dq.y v ∧ c v = i}.card
+'HadwigerNelson.two_circle_color_class_obstruction_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.two_circle_n_le_11_strict_lt_four : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts →
+    Fintype.card V ≤ 11 →
+      ∀ (cInd : (SimpleGraph.fromRel fun u v => u ≠ v ∧ HadwigerNelson.sqDist (pts u) (pts v) = 1).Coloring (Fin 4))
+        (dq : HadwigerNelson.FractionalClique G), dq.totalWeight < 4
+'HadwigerNelson.two_circle_n_le_11_strict_lt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.benchmarks_k3_moser_golomb : ((∃ pts,
+      (∀ (v : Fin 3), HadwigerNelson.InQuadField 3 (pts v).1 ∧ HadwigerNelson.InQuadField 3 (pts v).2) ∧
+        HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.K3GraphSpec pts) ∧
+    HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.K3GraphSpec 3) ∧
+  ((∃ pts,
+        (∀ (v : Fin 7), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+          HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.MoserSpindleSpec pts) ∧
+      HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.MoserSpindleSpec (7 / 2)) ∧
+    (∃ pts,
+        (∀ (v : Fin 10), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+          HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.GolombG10Spec pts) ∧
+      (∃ I, HadwigerNelson.IsIndepSet HadwigerNelson.GolombG10Spec I ∧ I.card = 4) ∧
+        HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.GolombG10Spec (10 / 3)
+'HadwigerNelson.benchmarks_k3_moser_golomb' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.g26_induced_and_chi_f_exact : (∃ pts,
+    (∀ (v : Fin 26), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G26Spec pts) ∧
+  HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G26Spec (39 / 11)
+'HadwigerNelson.g26_induced_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.g23_induced_and_chi_f_exact : (∃ pts,
+    (∀ (v : Fin 23), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G23Spec pts) ∧
+  HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G23Spec (25 / 7)
+'HadwigerNelson.g23_induced_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.fu57_comb_chi_f_exact_spec : HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_combSpec
+  (7 / 2)
+'HadwigerNelson.fu57_comb_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.fu57_par_chi_f_exact_spec : HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_parSpec
+  (32 / 9)
+'HadwigerNelson.fu57_par_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.fu57_layer_subgraphs_spec : HadwigerNelson.G_FU57_combSpec ≤ HadwigerNelson.G_FU57_parSpec ∧
+  HadwigerNelson.G_FU57_parSpec ≤ HadwigerNelson.G_FU57Spec
+'HadwigerNelson.fu57_layer_subgraphs_spec' depends on axioms: [propext, Quot.sound]
+HadwigerNelson.fu57_full_induced_and_chi_f_exact : (∃ pts,
+    (∀ (v : Fin 57), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_FU57Spec pts) ∧
+  HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57Spec (311 / 86)
+'HadwigerNelson.fu57_full_induced_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.fu57_out_induced_and_chi_f_exact : (∃ pts,
+    (∀ (v : Fin 57), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_FU57_outSpec pts) ∧
+  HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_outSpec (32 / 9)
+'HadwigerNelson.fu57_out_induced_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.g69_induced_and_chi_f_exact : (∃ pts,
+    (∀ (v : Fin 69), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_AS29_69Spec pts) ∧
+  HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_AS29_69Spec (202 / 55)
+'HadwigerNelson.g69_induced_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.fractional_hierarchy_and_gains_extended : 7 / 2 < 39 / 11 ∧
+  39 / 11 < 32 / 9 ∧
+    32 / 9 < 25 / 7 ∧
+      25 / 7 < 311 / 86 ∧
+        311 / 86 < 361 / 99 ∧
+          361 / 99 < 202 / 55 ∧ 202 / 55 < 15 / 4 ∧ 311 / 86 - 32 / 9 = 47 / 774 ∧ 311 / 86 - 7 / 2 = 5 / 43
+'HadwigerNelson.fractional_hierarchy_and_gains_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.multiSpindle_chi_f_exact_spec : ∀ (m : ℕ),
+  1 ≤ m → HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.MultiSpindleSpec m) (7 / 2)
+'HadwigerNelson.multiSpindle_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.geomM2_induced_and_chi_f_exact : (∃ pts,
+    (∀ (v : Fin 10), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧
+      HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.GeomM2Spec pts) ∧
+  Nonempty (HadwigerNelson.GeomM2Spec ≃g HadwigerNelson.MultiSpindleSpec 2) ∧
+    HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.GeomM2Spec (7 / 2)
+'HadwigerNelson.geomM2_induced_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec : ∀ {n k : ℕ} (core : Fin n → ℤ × ℤ)
+  (caps : Fin k → Fin n × Fin n),
+  (∀ (j : Fin k), HadwigerNelson.isTriDiamondStep (core (caps j).2 - core (caps j).1)) → ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec : ∀ {n k : ℕ} (core : Fin n → ℤ × ℤ)
+  (caps : Fin k → Fin n × Fin n),
+  (∀ (j : Fin k), HadwigerNelson.isTriDiamondStep (core (caps j).2 - core (caps j).1)) →
+    ∀ (j₀ : Fin k) (b c : Fin n),
+      HadwigerNelson.isTriUnitStep (core (caps j₀).1 - core b) →
+        HadwigerNelson.isTriUnitStep (core (caps j₀).1 - core c) →
+          HadwigerNelson.isTriUnitStep (core b - core c) →
+            HadwigerNelson.isTriUnitStep (core b - core (caps j₀).2) →
+              HadwigerNelson.isTriUnitStep (core c - core (caps j₀).2) →
+                HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.SCombSpec core caps) (7 / 2)
+'HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec : HadwigerNelson.HasFractionalChromaticNumber
+  HadwigerNelson.SCombTorusMod3Spec (15 / 4)
+'HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.spindle_cap_extension_invariant : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V]
+  (G : SimpleGraph V) (col : V → Finset (Fin 7)),
+  HadwigerNelson.HasSevenTwoColoring G col →
+    ∀ {k : ℕ} (caps : Fin k → V × V),
+      (∀ (j : Fin k), (col (caps j).1 ∩ col (caps j).2).card = 1) →
+        ∃ col',
+          HadwigerNelson.HasSevenTwoColoring (HadwigerNelson.SpindleExtend G caps) col' ∧
+            (∀ (v : V), col' (Sum.inl v) = col v) ∧
+              (∀ (j : Fin k), (col' (Sum.inl (caps j).1) ∩ col' (Sum.inr (j, 2))).card = 1) ∧
+                ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.spindle_cap_extension_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.triLattice_base_sevenTwo_invariant : ∀ {n : ℕ} (core : Fin n → ℤ × ℤ),
+  ∃ col,
+    HadwigerNelson.HasSevenTwoColoring (HadwigerNelson.TriLatticeCoreGraph core) col ∧
+      ∀ (a d : Fin n), HadwigerNelson.isTriDiamondStep (core d - core a) → (col a ∩ col d).card = 1
+'HadwigerNelson.triLattice_base_sevenTwo_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.scomb_torus_div6_le_seven_halves : ∀ {m k : ℕ},
+  6 ∣ m →
+    ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m),
+      (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) → ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.scomb_torus_div6_le_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond : ∀ {m : ℕ} {p q : Fin m × Fin m},
+  ↑p.1 % 2 = 0 →
+    ↑p.1 + 1 < m →
+      ↑p.2 % 2 = 0 →
+        ↑p.2 + 1 < m →
+          ↑q.1 % 2 = 0 →
+            ↑q.1 + 1 < m →
+              ↑q.2 % 2 = 0 →
+                ↑q.2 + 1 < m → ¬HadwigerNelson.isTorusUnitStep m p q ∧ ¬HadwigerNelson.isTorusDiamondStep m p q
+'HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond' depends on axioms: [propext, Quot.sound]
+HadwigerNelson.torus_odd_mult3_ub_bounds : ∀ (m : ℕ),
+  9 ≤ m →
+    7 / 2 < (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2) ∧
+      (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2) < 15 / 4
+'HadwigerNelson.torus_odd_mult3_ub_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.torus_m9_ub_eq : (7 * 9 ^ 2 + 18 * 9 - 9) / (2 * 9 ^ 2 + 4 * 9 - 2) = 180 / 49
+'HadwigerNelson.torus_m9_ub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.clique_cutset_bfold_gluing : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {G : SimpleGraph V}
+  {k b : ℕ},
+  0 < b →
+    ∀ (V₁ V₂ : Finset V),
+      (∀ (v : V), v ∈ V₁ ∨ v ∈ V₂) →
+        (∀ u ∈ V₁, ∀ v ∈ V₂, G.Adj u v → u ∈ V₂ ∨ v ∈ V₁) →
+          (∀ u ∈ V₁ ∩ V₂, ∀ v ∈ V₁ ∩ V₂, u ≠ v → G.Adj u v) →
+            ∀ (col₁ : V → Finset (Fin k)),
+              (∀ v ∈ V₁, (col₁ v).card = b) →
+                (∀ u ∈ V₁, ∀ v ∈ V₁, G.Adj u v → Disjoint (col₁ u) (col₁ v)) →
+                  ∀ (col₂ : V → Finset (Fin k)),
+                    (∀ v ∈ V₂, (col₂ v).card = b) →
+                      (∀ u ∈ V₂, ∀ v ∈ V₂, G.Adj u v → Disjoint (col₂ u) (col₂ v)) → ∃ fc, fc.totalWeight = ↑k / ↑b
+'HadwigerNelson.clique_cutset_bfold_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.scomb_torus_odd_mult3_ub : ∀ {m k : ℕ},
+  3 ∣ m →
+    m % 2 = 1 →
+      ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m),
+        (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) →
+          ∃ fc, fc.totalWeight = (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2)
+'HadwigerNelson.scomb_torus_odd_mult3_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.scomb_torus_ge_seven_halves_of_cap : ∀ {m k : ℕ},
+  3 ≤ m →
+    ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) (j₀ : Fin k),
+      HadwigerNelson.isTorusDiamondStep m (caps j₀).1 (caps j₀).2 →
+        ∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), 7 / 2 ≤ fc.totalWeight
+'HadwigerNelson.scomb_torus_ge_seven_halves_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4 : (∃ I,
+    HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 19) I ∧ I.card = 76) ∧
+  ∃ fc, fc.totalWeight = 19 / 4
+'HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.mod49_quot_blowup_classification : ∀ (d : Option (ZMod 7)),
+  d = some 2 ∨ d = some 3 ∨ d = some 4 ∨ d = some 5 →
+    (∀ (u v : ZMod 49 × ZMod 7),
+        (HadwigerNelson.Mod49QuotGraph d).Adj u v ↔
+          (HadwigerNelson.UDPrimeGraph 7).Adj (HadwigerNelson.mod49QuotToMod7 d u)
+            (HadwigerNelson.mod49QuotToMod7 d v)) ∧
+      (∀ (q : ZMod 7 × ZMod 7), {u | HadwigerNelson.mod49QuotToMod7 d u = q}.card = 7) ∧
+        (∀ (u : ZMod 49 × ZMod 7),
+            ∃ S, S.card = 56 ∧ ∀ (v : ZMod 49 × ZMod 7), v ∈ S ↔ (HadwigerNelson.Mod49QuotGraph d).Adj u v) ∧
+          HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.Mod49QuotGraph d) (7 / 2)
+'HadwigerNelson.mod49_quot_blowup_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.mod49_quot_exceptional_iso_q10 : ∀ (d : Option (ZMod 7)),
+  d = none ∨ d = some 0 ∨ d = some 1 ∨ d = some 6 →
+    Nonempty (HadwigerNelson.Mod49QuotGraph none ≃g HadwigerNelson.Mod49QuotGraph d) ∧
+      (∀ (u : ZMod 49 × ZMod 7),
+          ∃ S, S.card = 44 ∧ ∀ (v : ZMod 49 × ZMod 7), v ∈ S ↔ (HadwigerNelson.Mod49QuotGraph d).Adj u v) ∧
+        ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.mod49_quot_exceptional_iso_q10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact : ∀ {k : ℕ} (caps : Fin k → (Fin 5 × Fin 5) × Fin 5 × Fin 5),
+  (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep 5 (caps j).1 (caps j).2) →
+    (∀ (I : Finset (Fin 5 × Fin 5)),
+        HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 5)) I → I.card ≤ 7) ∧
+      (∃ I, HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 5)) I ∧ I.card = 7) ∧
+        HadwigerNelson.HasFractionalChromaticNumber (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 5)) (25 / 7) ∧
+          HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.SCombTorusGraph 5 k caps) (25 / 7)
+'HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.torus_mod4_alpha_and_even_four_colorable : (∀ (I : Finset (Fin 4 × Fin 4)),
+    HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 4)) I → I.card ≤ 4) ∧
+  (∃ I, HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 4)) I ∧ I.card = 4) ∧
+    (∀ {m k : ℕ},
+        2 ∣ m →
+          ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m),
+            ∃ c,
+              ∀ (u v : Fin m × Fin m ⊕ Fin k × Fin 3), (HadwigerNelson.SCombTorusGraph m k caps).Adj u v → c u ≠ c v) ∧
+      ∀ {k : ℕ} (caps : Fin k → (Fin 4 × Fin 4) × Fin 4 × Fin 4),
+        HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.SCombTorusGraph 4 k caps) 4
+'HadwigerNelson.torus_mod4_alpha_and_even_four_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact : ∀ (d : Option (ZMod 7)),
+  (∀ (I : Finset (ZMod 49 × ZMod 7)), HadwigerNelson.IsIndepSet (HadwigerNelson.Mod49QuotGraph d) I → I.card ≤ 98) ∧
+    (∃ I, HadwigerNelson.IsIndepSet (HadwigerNelson.Mod49QuotGraph d) I ∧ I.card = 98) ∧
+      HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.Mod49QuotGraph d) (7 / 2)
+'HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.ud11_alpha_28_and_chi_f_exact : (∀ (I : Finset (ZMod 11 × ZMod 11)),
+    HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I → I.card ≤ 28) ∧
+  (∃ I, HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I ∧ I.card = 28) ∧
+    HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 11) (121 / 28) ∧ 4 < 121 / 28
+'HadwigerNelson.ud11_alpha_28_and_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+HadwigerNelson.golomb10_indepNum_eq_4 : (∀ (I : Finset (Fin 10)),
+    HadwigerNelson.IsIndepSet HadwigerNelson.GolombG10Spec I → I.card ≤ 4) ∧
+  ∃ I, HadwigerNelson.IsIndepSet HadwigerNelson.GolombG10Spec I ∧ I.card = 4
+'HadwigerNelson.golomb10_indepNum_eq_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ},
+  HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V ≤ 9 → ∃ fc, fc.totalWeight = 7 / 2
+'HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.fractional_weak_duality_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.hasFractionalChromaticNumber_of_primal_dual_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.hasFractionalChromaticNumber_unique_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.degree_two_deletion_invariance_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.ud7_alpha_le_14_spec_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.q_sqrt_d_plane_hom_ud7_spec_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.q_sqrt11_udg_chi_f_le_seven_halves_spec_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.no_unit_triangle_in_Q_sqrt11_spec_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.ud19_alpha_le_99_spec_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.ud19_chi_f_ge_361_99_spec_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.weil_hoffman_int_threshold_nonvacuous' does not depend on any axioms
+'HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous' does not depend on any axioms
+'HadwigerNelson.Sanity.udg_k4_free_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.udg_k23_free_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.udg_w5_free_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.unit_circle_bipartite_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.triLattice_three_colorable_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.planar_udg_chi_f_le_three_of_le_six_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_seven_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.two_circle_color_class_obstruction_spec_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.two_circle_n_le_11_strict_lt_four_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.multiSpindle_chi_f_exact_spec_nonvacuous' does not depend on any axioms
+'HadwigerNelson.Sanity.scomb_triangular_lattice_le_seven_halves_spec_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.scomb_triangular_lattice_exact_of_diamond_spec_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.triLattice_base_sevenTwo_invariant_nonvacuous' does not depend on any axioms
+'HadwigerNelson.Sanity.scomb_torus_div6_le_seven_halves_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.torus_odd_grid_avoids_unit_and_diamond_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.torus_odd_mult3_ub_bounds_nonvacuous' does not depend on any axioms
+'HadwigerNelson.Sanity.clique_cutset_bfold_gluing_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.scomb_torus_odd_mult3_ub_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.scomb_torus_ge_seven_halves_of_cap_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.mod49_quot_blowup_classification_nonvacuous' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49_quot_exceptional_iso_q10_nonvacuous' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.torus_mod5_alpha_and_scomb_chi_f_exact_nonvacuous' depends on axioms: [propext]
+'HadwigerNelson.Sanity.mod49_quot_all_alpha_98_and_chi_f_exact_nonvacuous' does not depend on any axioms
+'HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_le_nine_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.Sanity.isIndepSet_singleton_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.isIndepSet_edge_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.fractionalColoring_totalWeight_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.fractionalColoring_totalWeight_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.fractionalClique_totalWeight_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.fractionalClique_totalWeight_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.hasFractionalChromaticNumber_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.hasFractionalChromaticNumber_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.sqDist_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.sqDist_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.isUnitDistanceEmbedding_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.isUnitDistanceEmbedding_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.isInducedUnitDistanceEmbedding_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.isInducedUnitDistanceEmbedding_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.edgeListAdjBool_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.edgeListAdjBool_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.adjListBool_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.adjListBool_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.k4Free_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.k4Free_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.k23Free_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.k23Free_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.w5Free_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.w5Free_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.multiSpindleVert_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.multiSpindleVert_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.multiSpindleAdj_aff' depends on axioms: [propext]
+'HadwigerNelson.Sanity.multiSpindleAdj_neg' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTriUnitStep_aff' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTriUnitStep_neg' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTriDiamondStep_aff' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTriDiamondStep_neg' depends on axioms: [propext]
+'HadwigerNelson.Sanity.scombVert_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.scombVert_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.scombAdj_aff' depends on axioms: [propext]
+'HadwigerNelson.Sanity.scombAdj_neg' depends on axioms: [propext]
+'HadwigerNelson.Sanity.spindleExtendAdj_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.spindleExtendAdj_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.spindleExtend_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.spindleExtend_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.hasSevenTwoColoring_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.hasSevenTwoColoring_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.triLatticeCoreGraph_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.triLatticeCoreGraph_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.isTorusUnitStep_aff' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTorusUnitStep_neg' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTorusDiamondStep_aff' depends on axioms: [propext]
+'HadwigerNelson.Sanity.isTorusDiamondStep_neg' depends on axioms: [propext]
+'HadwigerNelson.Sanity.scombTorusGraph_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.scombTorusGraph_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.zmodSqNorm_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.zmodSqNorm_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.udPrimeGraph_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.udPrimeGraph_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.quadSqDist_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.quadSqDist_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadSq_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadSq_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadSub_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadSub_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadAdd_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadAdd_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadSqDist_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.biquadSqDist_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.inQuadField_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.inQuadField_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.inBiquadField_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.inBiquadField_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Sanity.edgeListGraph_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.edgeListGraph_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.adjListGraph_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.adjListGraph_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.multiSpindleSpec_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.multiSpindleSpec_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.scombSpec_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.scombSpec_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.k3Edges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.k3Edges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.K3GraphSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.K3GraphSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.cycle5Edges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.cycle5Edges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.Cycle5GraphSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.Cycle5GraphSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.moserEdges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.moserEdges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.MoserSpindleSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.MoserSpindleSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.golombEdges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.golombEdges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.GolombG10Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.GolombG10Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.geomM2Edges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.geomM2Edges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.GeomM2Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.GeomM2Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mrvzG27Edges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.mrvzG27Edges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.MRVZG27Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.MRVZG27Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.g8StarEdges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.g8StarEdges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G8StarSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G8StarSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.g9StarEdges_len_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.g9StarEdges_len_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G9StarSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G9StarSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.g26Nbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.g26Nbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G26Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G26Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.g23Nbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.g23Nbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G23Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G23Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.fu57CombNbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.fu57CombNbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G_FU57_combSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G_FU57_combSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.fu57ParNbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.fu57ParNbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G_FU57_parSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G_FU57_parSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.fu57FullNbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.fu57FullNbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G_FU57Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G_FU57Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.fu57OutNbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.fu57OutNbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G_FU57_outSpec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G_FU57_outSpec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.g69Nbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.g69Nbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.G_AS29_69Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.G_AS29_69Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.torusMod3Nbrs_deg0_aff' does not depend on any axioms
+'HadwigerNelson.Sanity.torusMod3Nbrs_deg0_neg' does not depend on any axioms
+'HadwigerNelson.Sanity.SCombTorusMod3Spec_adj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.SCombTorusMod3Spec_adj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49QuotProj_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49QuotProj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49QuotToMod7_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49QuotToMod7_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49QuotGraph_aff' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.Sanity.mod49QuotGraph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.AdjListGraph_eq_graphOfAdjList' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.add_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.add_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.add_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.add_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.mul_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.mul_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.mul_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.mul_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.neg_a' does not depend on any axioms
+'HadwigerNelson.BiquadK.neg_b' does not depend on any axioms
+'HadwigerNelson.BiquadK.neg_c' does not depend on any axioms
+'HadwigerNelson.BiquadK.neg_d' does not depend on any axioms
+'HadwigerNelson.BiquadK.one_a' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.one_b' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.one_c' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.one_d' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.sub_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.sub_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.sub_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.sub_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.toReal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadK.zero_a' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.zero_b' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.zero_c' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadK.zero_d' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.BiquadZ.isInducedUDG_of_biquadZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadZ.isInducedUDG_real_of_biquadZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadZ.sqDist_toBiquadK_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.BiquadZ.toBiquadK_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.Cycle5GraphSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class8_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_13' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertClass.check_class9_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN7.check_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_13' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_14' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8A.check_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_13' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8B.check_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN8C.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_13' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_14' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9A.check_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9B.check_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9C.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertN9D.check_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n2_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n3_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n4_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n5_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n6_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n6_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.E1CertSmall.check_n6_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.g8StarRows_valid' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.g9StarRows_valid' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps1_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps2_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps3_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps4_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps5_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps6_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps6_valid_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps7_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps7_valid_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps7_valid_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps7_valid_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps7_valid_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps7_valid_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_10' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_11' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_12' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_6' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_7' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_8' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps8_valid_9' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_0' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_1' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_2' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_3' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_4' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_5' depends on axioms: [propext]
+'HadwigerNelson.E1Cert.reps9_valid_6' depends on axioms: [propext]
+'HadwigerNelson.EdgeListGraph_eq_graphOfEdgeList' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.FractionalClique.mono_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalClique.ofUniformAlpha_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalClique.ofWeightedAlpha_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalClique.scale_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalColoring.mono_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalColoring.ofBfoldColoring_totalWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.FractionalColoring.ofColoring_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalColoring.ofGraphHom_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.FractionalColoring.totalWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.G23Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G26Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G8StarSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G9StarSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G_AS29_69Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G_FU57Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G_FU57_combSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G_FU57_outSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.G_FU57_parSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.GeomM2Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.GolombG10Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.IsIndepSet.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.IsIndepSet.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.IsIndepSet.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.IsIndepSet.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.IsIndepSet.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.IsInducedUnitDistanceEmbedding.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.IsInducedUnitDistanceEmbedding.toUnitDistance' does not depend on any axioms
+'HadwigerNelson.IsUnitDistanceEmbedding.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.K3GraphSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.MRVZG27Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.MoserSpindleSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.MultiSpindleSpec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.QuadExt.add_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.add_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.mul_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.mul_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.neg_a' does not depend on any axioms
+'HadwigerNelson.QuadExt.neg_b' does not depend on any axioms
+'HadwigerNelson.QuadExt.one_a' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.QuadExt.one_b' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.QuadExt.sub_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.sub_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.toReal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.QuadExt.zero_a' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.QuadExt.zero_b' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.SCombSpec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.SCombTorusMod3Spec_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.UD11Cert.allCovered_mem' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.allItemsValid_mem' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.allReflClosed_mem' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.anyItemHas_eq_true' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.checkUD11Bound_branch_eq' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.checkUD11Bound_reflBranch_eq' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_10' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_11' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_12' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_13' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_14' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_15' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_16' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_33' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_34' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_35' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_36' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_37' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_38' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_39' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_40' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_41' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_42' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_43' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_44' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_45' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_46' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_47' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_53' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_54' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_55' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_56' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_66' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_67' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_68' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_69' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_70' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_71' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_72' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_73' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_78' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_83' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_84' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_85' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_86' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_87' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_88' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_89' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_9' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_90' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r5_91' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Node_r9_3' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_0' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_1' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_17' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_18' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_19' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_2' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_20' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_21' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_22' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_23' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_24' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_25' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_26' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_27' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_28' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_29' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_3' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_30' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_31' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_32' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_4' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_48' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_49' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_5' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_50' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_51' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_52' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_57' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_58' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_59' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_6' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_60' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_61' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_62' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_63' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_64' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_65' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_7' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_74' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_75' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_76' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_77' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_79' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_8' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_80' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_81' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r5_82' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r9_0' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r9_1' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Sub_r9_2' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r10' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r2' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r3' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r4' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r5' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.check_ud11Tree_r6' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r7' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r8' does not depend on any axioms
+'HadwigerNelson.UD11Cert.check_ud11Tree_r9' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.eqNatList_eq_true' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.memNat_eq_true' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.mem_filterWith' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.mem_filterWithout' depends on axioms: [propext]
+'HadwigerNelson.UD11Cert.mem_filterWithoutPair' depends on axioms: [propext]
+'HadwigerNelson.UDPrimeGraph_11_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.UDPrimeGraph_19_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.UDPrimeGraph_23_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.UDPrimeGraph_31_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.UDPrimeGraph_3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.UDPrimeGraph_7_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.biquadK_toReal_mem_InBiquadField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.biquadSqDist_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.blowup_dir_hensel_nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_eq_filter_add_filter_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_le_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_le_one_of_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_le_one_of_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_le_one_of_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_le_sumBounds_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.card_multiSpindleVert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.checkAdjIrr_sound' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.checkAdjSub_sound' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.checkAdjSymm_sound' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.checkCover_split' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.checkIndepBound_branch_eq' depends on axioms: [propext]
+'HadwigerNelson.checkIndepBound_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.checkInducedBiquadZ_chunks' depends on axioms: [propext]
+'HadwigerNelson.checkPrimalCert_split' depends on axioms: [propext]
+'HadwigerNelson.checkUD11Bound_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.check_cycle5Dual' depends on axioms: [propext]
+'HadwigerNelson.check_cycle5Primal' depends on axioms: [propext]
+'HadwigerNelson.check_fu57CombDual' depends on axioms: [propext]
+'HadwigerNelson.check_fu57CombPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDual' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.check_fu57FullDualSub_0' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_1' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_10' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_11' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_12' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_13' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_14' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_15' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_16' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_17' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_18' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_19' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_2' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_20' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_21' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_22' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_23' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_24' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_25' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_26' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_27' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_28' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_29' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_3' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_30' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_31' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_32' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_33' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_34' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_35' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_36' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_37' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_38' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.check_fu57FullDualSub_4' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_5' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_6' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_7' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_8' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullDualSub_9' depends on axioms: [propext]
+'HadwigerNelson.check_fu57FullPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_fu57OutDual' depends on axioms: [propext]
+'HadwigerNelson.check_fu57OutPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_fu57ParDual' depends on axioms: [propext]
+'HadwigerNelson.check_fu57ParPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_g23Dual' depends on axioms: [propext]
+'HadwigerNelson.check_g23Primal' depends on axioms: [propext]
+'HadwigerNelson.check_g26Dual' depends on axioms: [propext]
+'HadwigerNelson.check_g26Primal' depends on axioms: [propext]
+'HadwigerNelson.check_g69Dual' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_0' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_1' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_10' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_11' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_12' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_13' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_14' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_15' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_16' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_17' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_18' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_19' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_2' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_20' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_21' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_22' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_23' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_24' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_25' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_26' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_27' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_28' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_29' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_3' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_30' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_31' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_32' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_33' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_34' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_35' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_36' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_37' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_38' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_39' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_4' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_40' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_41' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_42' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_43' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_44' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_45' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_46' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_47' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_48' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_49' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_5' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_50' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_51' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_52' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_53' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_54' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_55' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_56' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_57' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_58' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_59' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_6' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_60' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_61' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_62' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_7' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_8' depends on axioms: [propext]
+'HadwigerNelson.check_g69DualSub_9' depends on axioms: [propext]
+'HadwigerNelson.check_g69Primal' depends on axioms: [propext]
+'HadwigerNelson.check_g8StarDual' depends on axioms: [propext]
+'HadwigerNelson.check_g8StarPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_g9StarDual' depends on axioms: [propext]
+'HadwigerNelson.check_g9StarPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_golombDual' depends on axioms: [propext]
+'HadwigerNelson.check_golombPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_moserDual' depends on axioms: [propext]
+'HadwigerNelson.check_moserPrimal' depends on axioms: [propext]
+'HadwigerNelson.check_ptsFU57_in_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsFU57_out_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsG10_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsG23_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsG26_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsG27_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsG69_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsM2_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_ptsM7_Z12' depends on axioms: [propext]
+'HadwigerNelson.check_torusMod3Dual' depends on axioms: [propext]
+'HadwigerNelson.check_torusMod3Primal' depends on axioms: [propext]
+'HadwigerNelson.check_ud7BoundTree' depends on axioms: [propext]
+'HadwigerNelson.chi_f_le_seven_halves_of_k4_w5_free_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_cinv11_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_cinv11_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_cinv11_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul11_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul19_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul19_cinv19_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul19_cinv19_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul19_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul19_trans_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul23_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul23_cinv23_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul23_cinv23_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul23_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul31_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul31_cinv31_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul31_cinv31_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cmul31_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv11Nat_le_22888' depends on axioms: [propext]
+'HadwigerNelson.conv11_eq_conv11Nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv11_le_22888' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv11_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv19Nat_le_18315' depends on axioms: [propext]
+'HadwigerNelson.conv19_eq_conv19Nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv19_eq_of_norm19_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv19_le_18315' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv19_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv23Nat_chunk_0' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_chunk_1' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_chunk_2' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_chunk_3' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_chunk_4' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_chunk_5' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_chunk_6' depends on axioms: [propext]
+'HadwigerNelson.conv23Nat_le_185813' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.conv23_eq_conv23Nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv23_le_185813' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv23_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv31Nat_chunk_0' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_1' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_2' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_3' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_4' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_5' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_6' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_7' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_8' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_chunk_9' depends on axioms: [propext]
+'HadwigerNelson.conv31Nat_le_68942' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.conv31_eq_conv31Nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv31_le_68942' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.conv31_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.coverItem_sum_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.cycle5_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.div_mod_unique' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.edgeListAdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.edgeListAdjBool_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.exists_capColors3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.exists_isIndepSet_card_eq_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.exists_padic2_sqrt33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.exists_padic7_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.exists_torus_diamond_mid' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.extended_fractional_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fin121EquivV11_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fin4_no_adj_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fin5_no_adj_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.finset_fin7_two_inter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fractionalCliqueOfTree_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fractionalColoringOfCert_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fractional_hierarchy_and_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fu57CombNbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57CombNbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57FullNbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57FullNbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57OutNbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57OutNbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57ParNbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57ParNbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57_comb_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fu57_full_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fu57_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fu57_layer_subgraphs' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.fu57_out_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fu57_out_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.fu57_par_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g23Nbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.g23Nbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.g23_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g23_in_BiquadK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g23_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g26Nbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.g26Nbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.g26_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g26_in_BiquadK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g26_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g69Nbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.g69Nbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.g69_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g69_in_BiquadK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g69_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g8Star_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.g9Star_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.geomM2_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.geomM2_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.golomb_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.golomb_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.golomb_indep_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.graphOfAdjList_adj' does not depend on any axioms
+'HadwigerNelson.graphOfEdgeList_adj' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.indep_not_both_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.isTorusDiamondStep_unshift' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.isTorusUnitStep_symm' does not depend on any axioms
+'HadwigerNelson.isTorusUnitStep_unshift' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.k3_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.k_plane_four_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.listCover_add_disjoint_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.listIsIndepBool_sound' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.list_map_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mem_ud11Shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49QuotGraph_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49QuotGraph_le_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49QuotProj_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.mod49QuotProj_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49QuotToMod7_comp_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49QuotToMod7_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49QuotToMod7_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49Witness98_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49Witness98_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod49_blowup_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mod_add_k_shift' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.mod_three_of_dvd3' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.mod_three_of_dvd6' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.mod_two_of_dvd2' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.mod_two_of_dvd6' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.moser_alpha_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.moser_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.moser_in_BiquadK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.moser_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mrvzG27_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mrvzG27_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.mrvzG27_three_coloring_valid' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.multiSpindleDual_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.multiSpindlePrimal_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.multiSpindle_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.nat_sq_ne_33_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.nat_sq_ne_prime_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.nat_succ_mod_ne_self' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.ne_of_isTorusUnitStep' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.no_unit_triangle_in_Q_sqrt11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm11_cinv11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm11_cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm11_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm11_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm11_normShellRep11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm19_cinv19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm19_cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm19_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm19_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm19_normShellRep19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm23_cinv23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm23_cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm23_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm23_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm23_normShellRep23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm31_cinv31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm31_cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm31_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm31_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm31_normShellRep31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm3_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm7_cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm7_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm7_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.norm7_rep7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.not_udg_G8Star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.not_udg_G9Star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ofQuadExtPair_injective' depends on axioms: [propext]
+'HadwigerNelson.one_rmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.padic2_biquadK_unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.padic2_unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.padic3_quad3_unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.padic7_unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.padicInt_norm_lt_one_of_toZMod_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.padic_exists_clear_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.prod_idx_lt_sq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.q10AdjZero_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q10AdjZero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q10_alpha_le_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q10_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q_sqrt33_plane_two_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q_sqrt3_plane_three_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q_sqrt_d_plane_hom_ud7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.quadExt_toReal_mem_InQuadField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.quadSqDist_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rat_sq_ne_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rat_sq_ne_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rat_sq_ne_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rat_sq_ne_of_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rigid_diamond_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rmul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rmul_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rmul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rmul_rpow6_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rot49_inv_left' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.rot49_inv_right' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.rot49_sub' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.rpow6_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rpow6_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rpow6_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.rpow6_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scombCapColorSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scombCapColorSet_disj_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scombCapColorSet_disj_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scombCoreColorSet_card' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.scombCoreColorSet_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scombCoreColorSet_disj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scombCoreColorSet_inter_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scomb_torus_even_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scomb_torus_mod3_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scomb_triangular_lattice_exact_of_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.scomb_triangular_lattice_le_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.spindleExtendAdj_symm' depends on axioms: [propext]
+'HadwigerNelson.sqDist_comm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.sqDist_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sqDist_self' depends on axioms: [propext]
+'HadwigerNelson.sqDist_translate' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.sqNorm_rmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_fin3_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_fin_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_fin_mm_add3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_fin_nat_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_g11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_g19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_g23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_g31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod11_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod11_sq_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod19_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod19_sq_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod23_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod23_sq_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod31_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.sum_zmod31_sq_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.three_colorable_of_k4_w5_free_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.toQuadExtPair_injective' depends on axioms: [propext]
+'HadwigerNelson.toZMod_mkPadicInt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.toZMod_mkPadicInt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torus4Witness_card' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torus4Witness_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torus4_alpha_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torus5Witness_card' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torus5Witness_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torus5_alpha_le_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torusDiamondStep_c1_eq' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusDiamondStep_c1_eq_of_dvd3' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusDiamondStep_q_ne' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusEvenGrid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torusEvenShift_avoids_unit_and_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torusEvenShift_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.torusMod3Nbrs_irr' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusMod3Nbrs_symm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusQ_ge_three' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusUnitStep_c1_ne' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusUnitStep_c1_ne_of_dvd3' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusUnitStep_q_ne' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusUnshift_invol' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.torusUnshift_shift_comm' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.triDiamondStep_c1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.triDiamondStep_q_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.triQ_ge_three' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.triUnitStep_c1_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.triUnitStep_q_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.trimListVertex_cover_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.trimListVertex_cover_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.trimListVertex_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.trimListVertex_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.trimListVertex_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.two_circle_color_class_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.two_circles_at_most_two_intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11AdjNat_G121_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11AdjNat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r10_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r2_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r3_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r4_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r5_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r6_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r7_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r8_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Cand_r9_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11CoverItem_card_le_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11FractionalColoring_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11ReflFin_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11ReflFin_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11ReflFin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11ReflFin_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11ReflNat_lt' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.ud11Shift_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11Shift_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_alpha_le_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_alpha_le_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_chi_f_ge_121_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_exceeds_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_neg_one_not_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_shell_case_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud11_witness_28_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19ColorSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19ColorSet_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19WitnessSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19WitnessSet_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_alpha_le_99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_chi_f_ge_361_99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_exceeds_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_neg_one_not_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_step_sum_ne_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud19_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_alpha_le_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_chi_f_ge_529_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_exceeds_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_neg_one_not_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud23_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_alpha_le_240' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_chi_f_ge_961_240' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_exceeds_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_neg_one_not_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud31_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud3_alpha_le_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud3_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud3_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud3_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7AdjNat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7ColorSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7ColorSet_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7FractionalColoring_totalWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7Proj_step_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7Witness14_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7Witness14_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_alpha_le_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_chi_f_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_neg_one_not_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.ud7_vertex_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_C5_in_Q_sqrt11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_C5_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_K3_in_Q_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_K3_in_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_chord_iff_rpow6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_circle_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.unit_circle_same_color_unless_adj_or_antipodal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HadwigerNelson.zmod11_eq_zero_of_ne_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmod19_sq_ne_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmod49_eq_seven_mul_of_cast7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmod49_mul_cast7_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmod49_seven_mul_eq_zero_of_cast7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmod49_seven_mul_val_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmod7_exists_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HadwigerNelson.zmodSqNorm49_neg' depends on axioms: [propext, Quot.sound]
+'HadwigerNelson.zmodSqNorm49_rot49' depends on axioms: [propext, Quot.sound]

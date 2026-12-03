@@ -1,0 +1,1412 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.AdjListGraph",
+      "type": "(n : ℕ) → (ℕ → List ℕ) → SimpleGraph (Fin n)",
+      "value": "fun (n : ℕ) (nbrs : ℕ → List ℕ) => SimpleGraph.fromRel fun (u v : Fin n) => HadwigerNelson.adjListBool nbrs ↑u ↑v = true",
+      "value_typed": "fun (n : ℕ) (nbrs : ℕ → List ℕ) =>\n  SimpleGraph.fromRel fun (u v : Fin n) => HadwigerNelson.adjListBool nbrs (↑u : ℕ) (↑v : ℕ) = true"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.Cycle5GraphSpec",
+      "type": "SimpleGraph (Fin 5)",
+      "value": "HadwigerNelson.EdgeListGraph 5 HadwigerNelson.cycle5Edges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.EdgeListGraph",
+      "type": "(n : ℕ) → List (ℕ × ℕ) → SimpleGraph (Fin n)",
+      "value": "fun (n : ℕ) (edges : List (ℕ × ℕ)) =>\n  SimpleGraph.fromRel fun (u v : Fin n) => HadwigerNelson.edgeListAdjBool edges ↑u ↑v = true",
+      "value_typed": "fun (n : ℕ) (edges : List (ℕ × ℕ)) =>\n  SimpleGraph.fromRel fun (u v : Fin n) => HadwigerNelson.edgeListAdjBool edges (↑u : ℕ) (↑v : ℕ) = true"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "y",
+              "type": "V → ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "∀ (v : V), 0 ≤ y v"
+            },
+            {
+              "binder": "explicit",
+              "name": "indep_le",
+              "type": "∀ (I : Finset V), HadwigerNelson.IsIndepSet G I → ∑ v ∈ I, y v ≤ 1"
+            }
+          ],
+          "name": "HadwigerNelson.FractionalClique.mk",
+          "type": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    (y : V → ℚ) →\n      (∀ (v : V), 0 ≤ y v) →\n        (∀ (I : Finset V), HadwigerNelson.IsIndepSet G I → ∑ v ∈ I, y v ≤ 1) → HadwigerNelson.FractionalClique G"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "y",
+          "projection": "HadwigerNelson.FractionalClique.y",
+          "type": "V → ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "HadwigerNelson.FractionalClique.nonneg",
+          "type": "∀ (v : V), 0 ≤ y v"
+        },
+        {
+          "binder": "explicit",
+          "name": "indep_le",
+          "projection": "HadwigerNelson.FractionalClique.indep_le",
+          "type": "∀ (I : Finset V), HadwigerNelson.IsIndepSet G I → ∑ v ∈ I, y v ≤ 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "HadwigerNelson.FractionalClique",
+      "type": "{V : Type u_1} → SimpleGraph V → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.FractionalClique.totalWeight",
+      "type": "{V : Type u_1} → [Fintype V] → {G : SimpleGraph V} → HadwigerNelson.FractionalClique G → ℚ",
+      "value": "fun {V : Type u_1} [Fintype V] {G : SimpleGraph V} (dq : HadwigerNelson.FractionalClique G) => ∑ v : V, dq.y v"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "numSets",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "sets",
+              "type": "Fin numSets → Finset V"
+            },
+            {
+              "binder": "explicit",
+              "name": "weight",
+              "type": "Fin numSets → ℚ"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "∀ (i : Fin numSets), 0 ≤ weight i"
+            },
+            {
+              "binder": "explicit",
+              "name": "indep",
+              "type": "∀ (i : Fin numSets), HadwigerNelson.IsIndepSet G (sets i)"
+            },
+            {
+              "binder": "explicit",
+              "name": "covers",
+              "type": "∀ (v : V), 1 ≤ ∑ i : Fin numSets, if v ∈ sets i then weight i else 0"
+            }
+          ],
+          "name": "HadwigerNelson.FractionalColoring.mk",
+          "type": "{V : Type u_1} →\n  [inst : DecidableEq V] →\n    {G : SimpleGraph V} →\n      (numSets : ℕ) →\n        (sets : Fin numSets → Finset V) →\n          (weight : Fin numSets → ℚ) →\n            (∀ (i : Fin numSets), 0 ≤ weight i) →\n              (∀ (i : Fin numSets), HadwigerNelson.IsIndepSet G (sets i)) →\n                (∀ (v : V), 1 ≤ ∑ i : Fin numSets, if v ∈ sets i then weight i else 0) →\n                  HadwigerNelson.FractionalColoring G"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "numSets",
+          "projection": "HadwigerNelson.FractionalColoring.numSets",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "sets",
+          "projection": "HadwigerNelson.FractionalColoring.sets",
+          "type": "Fin numSets → Finset V"
+        },
+        {
+          "binder": "explicit",
+          "name": "weight",
+          "projection": "HadwigerNelson.FractionalColoring.weight",
+          "type": "Fin numSets → ℚ"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "HadwigerNelson.FractionalColoring.nonneg",
+          "type": "∀ (i : Fin numSets), 0 ≤ weight i"
+        },
+        {
+          "binder": "explicit",
+          "name": "indep",
+          "projection": "HadwigerNelson.FractionalColoring.indep",
+          "type": "∀ (i : Fin numSets), HadwigerNelson.IsIndepSet G (sets i)"
+        },
+        {
+          "binder": "explicit",
+          "name": "covers",
+          "projection": "HadwigerNelson.FractionalColoring.covers",
+          "type": "∀ (v : V), 1 ≤ ∑ i : Fin numSets, if v ∈ sets i then weight i else 0"
+        }
+      ],
+      "kind": "structure",
+      "name": "HadwigerNelson.FractionalColoring",
+      "type": "{V : Type u_1} → [DecidableEq V] → SimpleGraph V → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.FractionalColoring.totalWeight",
+      "type": "{V : Type u_1} → [inst : DecidableEq V] → {G : SimpleGraph V} → HadwigerNelson.FractionalColoring G → ℚ",
+      "value": "fun {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} (fc : HadwigerNelson.FractionalColoring G) =>\n  ∑ i : Fin fc.numSets, fc.weight i"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G23Spec",
+      "type": "SimpleGraph (Fin 23)",
+      "value": "HadwigerNelson.AdjListGraph 23 HadwigerNelson.g23Nbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G26Spec",
+      "type": "SimpleGraph (Fin 26)",
+      "value": "HadwigerNelson.AdjListGraph 26 HadwigerNelson.g26Nbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G8StarSpec",
+      "type": "SimpleGraph (Fin 8)",
+      "value": "HadwigerNelson.EdgeListGraph 8 HadwigerNelson.g8StarEdges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G9StarSpec",
+      "type": "SimpleGraph (Fin 9)",
+      "value": "HadwigerNelson.EdgeListGraph 9 HadwigerNelson.g9StarEdges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G_AS29_69Spec",
+      "type": "SimpleGraph (Fin 69)",
+      "value": "HadwigerNelson.AdjListGraph 69 HadwigerNelson.g69Nbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G_FU57Spec",
+      "type": "SimpleGraph (Fin 57)",
+      "value": "HadwigerNelson.AdjListGraph 57 HadwigerNelson.fu57FullNbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G_FU57_combSpec",
+      "type": "SimpleGraph (Fin 57)",
+      "value": "HadwigerNelson.AdjListGraph 57 HadwigerNelson.fu57CombNbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G_FU57_outSpec",
+      "type": "SimpleGraph (Fin 57)",
+      "value": "HadwigerNelson.AdjListGraph 57 HadwigerNelson.fu57OutNbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.G_FU57_parSpec",
+      "type": "SimpleGraph (Fin 57)",
+      "value": "HadwigerNelson.AdjListGraph 57 HadwigerNelson.fu57ParNbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.GeomM2Spec",
+      "type": "SimpleGraph (Fin 10)",
+      "value": "HadwigerNelson.EdgeListGraph 10 HadwigerNelson.geomM2Edges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.GolombG10Spec",
+      "type": "SimpleGraph (Fin 10)",
+      "value": "HadwigerNelson.EdgeListGraph 10 HadwigerNelson.golombEdges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.HasFractionalChromaticNumber",
+      "type": "{V : Type u_1} → [DecidableEq V] → SimpleGraph V → ℚ → Prop",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (q : ℚ) =>\n  (∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = q) ∧\n    ∀ (fc : HadwigerNelson.FractionalColoring G), q ≤ fc.totalWeight"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.HasSevenTwoColoring",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Finset (Fin 7)) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (col : V → Finset (Fin 7)) =>\n  (∀ (v : V), (col v).card = 2) ∧ ∀ ⦃u v : V⦄, G.Adj u v → Disjoint (col u) (col v)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Rat.cast : ℚ → ℝ"
+          ],
+          "name": "HadwigerNelson.InBiquadField.eq_1",
+          "statement": "∀ (x : ℝ), HadwigerNelson.InBiquadField x = ∃ (a : ℚ) (b : ℚ) (c : ℚ) (d : ℚ), x = (↑a : ℝ) + (↑b : ℝ) * √3 + (↑c : ℝ) * √11 + (↑d : ℝ) * (√3 * √11)"
+        }
+      ],
+      "kind": "def",
+      "name": "HadwigerNelson.InBiquadField",
+      "type": "ℝ → Prop",
+      "value": "fun (x : ℝ) => ∃ (a : ℚ) (b : ℚ) (c : ℚ) (d : ℚ), x = ↑a + ↑b * √3 + ↑c * √11 + ↑d * (√3 * √11)",
+      "value_typed": "fun (x : ℝ) => ∃ (a : ℚ) (b : ℚ) (c : ℚ) (d : ℚ), x = (↑a : ℝ) + (↑b : ℝ) * √3 + (↑c : ℝ) * √11 + (↑d : ℝ) * (√3 * √11)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "HadwigerNelson.InQuadField",
+      "type": "ℤ → ℝ → Prop",
+      "value": "fun (D : ℤ) (x : ℝ) => ∃ (a : ℚ) (b : ℚ), x = ↑a + ↑b * √↑D",
+      "value_typed": "fun (D : ℤ) (x : ℝ) => ∃ (a : ℚ) (b : ℚ), x = (↑a : ℝ) + (↑b : ℝ) * √(↑D : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.IsIndepSet",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (I : Finset V) => ∀ ⦃u : V⦄, u ∈ I → ∀ ⦃v : V⦄, v ∈ I → ¬G.Adj u v"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.IsInducedUnitDistanceEmbedding",
+      "type": "{V : Type u_1} → {K : Type u_2} → [CommRing K] → SimpleGraph V → (V → K × K) → Prop",
+      "value": "fun {V : Type u_1} {K : Type u_2} [CommRing K] (G : SimpleGraph V) (pts : V → K × K) =>\n  Function.Injective pts ∧ ∀ ⦃u v : V⦄, u ≠ v → (G.Adj u v ↔ HadwigerNelson.sqDist (pts u) (pts v) = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.IsUnitDistanceEmbedding",
+      "type": "{V : Type u_1} → {K : Type u_2} → [CommRing K] → SimpleGraph V → (V → K × K) → Prop",
+      "value": "fun {V : Type u_1} {K : Type u_2} [CommRing K] (G : SimpleGraph V) (pts : V → K × K) =>\n  Function.Injective pts ∧ ∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.sqDist (pts u) (pts v) = 1"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.K23Free",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∀ (p q r₁ r₂ r₃ : V),\n    p ≠ q → r₁ ≠ r₂ → r₁ ≠ r₃ → r₂ ≠ r₃ → ¬(G.Adj p r₁ ∧ G.Adj p r₂ ∧ G.Adj p r₃ ∧ G.Adj q r₁ ∧ G.Adj q r₂ ∧ G.Adj q r₃)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.K3GraphSpec",
+      "type": "SimpleGraph (Fin 3)",
+      "value": "HadwigerNelson.EdgeListGraph 3 HadwigerNelson.k3Edges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.K4Free",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∀ (a b c d : V), ¬(G.Adj a b ∧ G.Adj a c ∧ G.Adj a d ∧ G.Adj b c ∧ G.Adj b d ∧ G.Adj c d)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.MRVZG27Spec",
+      "type": "SimpleGraph (Fin 27)",
+      "value": "HadwigerNelson.EdgeListGraph 27 HadwigerNelson.mrvzG27Edges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.Mod49QuotGraph",
+      "type": "Option (ZMod 7) → SimpleGraph (ZMod 49 × ZMod 7)",
+      "value": "fun (d : Option (ZMod 7)) =>\n  SimpleGraph.fromRel fun (u v : ZMod 49 × ZMod 7) =>\n    ∃ (w : ZMod 49 × ZMod 49), HadwigerNelson.zmodSqNorm 49 w = 1 ∧ HadwigerNelson.mod49QuotProj d w = u - v"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.MoserSpindleSpec",
+      "type": "SimpleGraph (Fin 7)",
+      "value": "HadwigerNelson.EdgeListGraph 7 HadwigerNelson.moserEdges"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.MultiSpindleSpec",
+      "type": "(m : ℕ) → SimpleGraph (HadwigerNelson.MultiSpindleVert m)",
+      "value": "fun (m : ℕ) => SimpleGraph.fromRel (HadwigerNelson.multiSpindleAdj m)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.MultiSpindleVert",
+      "type": "ℕ → Type",
+      "value": "fun (m : ℕ) => Fin 4 ⊕ Fin m × Fin 3"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.SCombSpec",
+      "type": "{n k : ℕ} → (Fin n → ℤ × ℤ) → (Fin k → Fin n × Fin n) → SimpleGraph (HadwigerNelson.SCombVert n k)",
+      "value": "fun {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) =>\n  SimpleGraph.fromRel (HadwigerNelson.scombAdj core caps)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.SCombTorusGraph",
+      "type": "(m k : ℕ) → (Fin k → (Fin m × Fin m) × Fin m × Fin m) → SimpleGraph (Fin m × Fin m ⊕ Fin k × Fin 3)",
+      "value": "fun (m k : ℕ) (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) =>\n  HadwigerNelson.SpindleExtend (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep m)) caps"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.SCombTorusMod3Spec",
+      "type": "SimpleGraph (Fin 90)",
+      "value": "HadwigerNelson.AdjListGraph 90 HadwigerNelson.torusMod3Nbrs"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.SCombVert",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (n k : ℕ) => Fin n ⊕ Fin k × Fin 3"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.SpindleExtend",
+      "type": "{V : Type u_1} → SimpleGraph V → {k : ℕ} → (Fin k → V × V) → SimpleGraph (V ⊕ Fin k × Fin 3)",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) {k : ℕ} (caps : Fin k → V × V) =>\n  SimpleGraph.fromRel (HadwigerNelson.spindleExtendAdj G caps)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.TriLatticeCoreGraph",
+      "type": "{n : ℕ} → (Fin n → ℤ × ℤ) → SimpleGraph (Fin n)",
+      "value": "fun {n : ℕ} (core : Fin n → ℤ × ℤ) =>\n  SimpleGraph.fromRel fun (u v : Fin n) => HadwigerNelson.isTriUnitStep (core u - core v)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.UDPrimeGraph",
+      "type": "(p : ℕ) → SimpleGraph (ZMod p × ZMod p)",
+      "value": "fun (p : ℕ) => SimpleGraph.fromRel fun (u v : ZMod p × ZMod p) => HadwigerNelson.zmodSqNorm p (u - v) = 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "HadwigerNelson.W5Free.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V), HadwigerNelson.W5Free G = ∀ (hub : V) (rim : Fin 5 → V), Function.Injective rim → ¬((∀ (i : Fin 5), G.Adj hub (rim i)) ∧ ∀ (i : Fin 5), G.Adj (rim i) (rim (i + 1)))"
+        }
+      ],
+      "kind": "def",
+      "name": "HadwigerNelson.W5Free",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∀ (hub : V) (rim : Fin 5 → V),\n    Function.Injective rim → ¬((∀ (i : Fin 5), G.Adj hub (rim i)) ∧ ∀ (i : Fin 5), G.Adj (rim i) (rim (i + 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.adjListBool",
+      "type": "(ℕ → List ℕ) → ℕ → ℕ → Bool",
+      "value": "fun (nbrs : ℕ → List ℕ) (u v : ℕ) => (nbrs u).contains v"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.biquadAdd",
+      "type": "ℚ × ℚ × ℚ × ℚ → ℚ × ℚ × ℚ × ℚ → ℚ × ℚ × ℚ × ℚ",
+      "value": "fun (x y : ℚ × ℚ × ℚ × ℚ) => (x.1 + y.1, x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2 + y.2.2.2)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.biquadSq",
+      "type": "ℚ × ℚ × ℚ × ℚ → ℚ × ℚ × ℚ × ℚ",
+      "value": "fun (x : ℚ × ℚ × ℚ × ℚ) =>\n  match x with\n  | (a, b, c, d) =>\n    (a * a + 3 * b * b + 11 * c * c + 33 * d * d, 2 * (a * b + 11 * c * d), 2 * (a * c + 3 * b * d),\n      2 * (a * d + b * c))"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.biquadSqDist",
+      "type": "(ℚ × ℚ × ℚ × ℚ) × ℚ × ℚ × ℚ × ℚ → (ℚ × ℚ × ℚ × ℚ) × ℚ × ℚ × ℚ × ℚ → ℚ × ℚ × ℚ × ℚ",
+      "value": "fun (p q : (ℚ × ℚ × ℚ × ℚ) × ℚ × ℚ × ℚ × ℚ) =>\n  HadwigerNelson.biquadAdd (HadwigerNelson.biquadSq (HadwigerNelson.biquadSub p.1 q.1))\n    (HadwigerNelson.biquadSq (HadwigerNelson.biquadSub p.2 q.2))"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.biquadSub",
+      "type": "ℚ × ℚ × ℚ × ℚ → ℚ × ℚ × ℚ × ℚ → ℚ × ℚ × ℚ × ℚ",
+      "value": "fun (x y : ℚ × ℚ × ℚ × ℚ) => (x.1 - y.1, x.2.1 - y.2.1, x.2.2.1 - y.2.2.1, x.2.2.2 - y.2.2.2)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.cycle5Edges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)]"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.edgeListAdjBool",
+      "type": "List (ℕ × ℕ) → ℕ → ℕ → Bool",
+      "value": "fun (edges : List (ℕ × ℕ)) (u v : ℕ) =>\n  if (u == v) = true then false else edges.any fun (e : ℕ × ℕ) => e.1 == u && e.2 == v || e.1 == v && e.2 == u"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.fu57CombNbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [1, 2, 3, 23, 42, 43]\n  | 1 => [0, 3, 4, 26, 33, 34]\n  | 2 => [0, 3, 5, 6, 14, 35, 45, 46]\n  | 3 => [0, 1, 2, 4, 6, 7, 17, 39, 40, 51, 52]\n  | 4 => [1, 3, 7, 8, 20, 30, 31, 44]\n  | 5 => [2, 6, 9, 41, 48, 49]\n  | 6 => [2, 3, 5, 7, 9, 10, 21, 22, 32, 54, 55]\n  | 7 => [3, 4, 6, 8, 10, 11, 24, 25, 36, 37, 47]\n  | 8 => [4, 7, 11, 27, 28, 53]\n  | 9 => [5, 6, 10, 12, 13, 38]\n  | 10 => [6, 7, 9, 11, 15, 16, 29, 50]\n  | 11 => [7, 8, 10, 18, 19, 56]\n  | 12 => [9, 13, 14]\n  | 13 => [9, 12, 14]\n  | 14 => [2, 12, 13]\n  | 15 => [10, 16, 17]\n  | 16 => [10, 15, 17]\n  | 17 => [3, 15, 16]\n  | 18 => [11, 19, 20]\n  | 19 => [11, 18, 20]\n  | 20 => [4, 18, 19]\n  | 21 => [6, 22, 23]\n  | 22 => [6, 21, 23]\n  | 23 => [0, 21, 22]\n  | 24 => [7, 25, 26]\n  | 25 => [7, 24, 26]\n  | 26 => [1, 24, 25]\n  | 27 => [8, 28, 29]\n  | 28 => [8, 27, 29]\n  | 29 => [10, 27, 28]\n  | 30 => [4, 31, 32]\n  | 31 => [4, 30, 32]\n  | 32 => [6, 30, 31]\n  | 33 => [1, 34, 35]\n  | 34 => [1, 33, 35]\n  | 35 => [2, 33, 34]\n  | 36 => [7, 37, 38]\n  | 37 => [7, 36, 38]\n  | 38 => [9, 36, 37]\n  | 39 => [3, 40, 41]\n  | 40 => [3, 39, 41]\n  | 41 => [5, 39, 40]\n  | 42 => [0, 43, 44]\n  | 43 => [0, 42, 44]\n  | 44 => [4, 42, 43]\n  | 45 => [2, 46, 47]\n  | 46 => [2, 45, 47]\n  | 47 => [7, 45, 46]\n  | 48 => [5, 49, 50]\n  | 49 => [5, 48, 50]\n  | 50 => [10, 48, 49]\n  | 51 => [3, 52, 53]\n  | 52 => [3, 51, 53]\n  | 53 => [8, 51, 52]\n  | 54 => [6, 55, 56]\n  | 55 => [6, 54, 56]\n  | 56 => [11, 54, 55]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.fu57FullNbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [1, 2, 3, 23, 42, 43]\n  | 1 => [0, 3, 4, 26, 33, 34]\n  | 2 => [0, 3, 5, 6, 14, 35, 45, 46]\n  | 3 => [0, 1, 2, 4, 6, 7, 17, 39, 40, 51, 52]\n  | 4 => [1, 3, 7, 8, 20, 30, 31, 44]\n  | 5 => [2, 6, 9, 41, 48, 49]\n  | 6 => [2, 3, 5, 7, 9, 10, 21, 22, 32, 54, 55]\n  | 7 => [3, 4, 6, 8, 10, 11, 24, 25, 36, 37, 47]\n  | 8 => [4, 7, 11, 27, 28, 53]\n  | 9 => [5, 6, 10, 12, 13, 38]\n  | 10 => [6, 7, 9, 11, 15, 16, 29, 50]\n  | 11 => [7, 8, 10, 18, 19, 56]\n  | 12 => [9, 13, 14, 15, 21]\n  | 13 => [9, 12, 14, 16, 22, 37, 46]\n  | 14 => [2, 12, 13, 17, 23]\n  | 15 => [10, 12, 16, 17, 18, 21, 24, 39, 48]\n  | 16 => [10, 13, 15, 17, 19, 22, 25, 28, 52]\n  | 17 => [3, 14, 15, 16, 20, 23, 26]\n  | 18 => [11, 15, 19, 20, 24, 30, 54]\n  | 19 => [11, 16, 18, 20, 25]\n  | 20 => [4, 17, 18, 19, 26]\n  | 21 => [6, 12, 15, 22, 23, 24]\n  | 22 => [6, 13, 16, 21, 23, 25, 31, 43, 54]\n  | 23 => [0, 14, 17, 21, 22, 26]\n  | 24 => [7, 15, 18, 21, 25, 26, 33, 37, 45]\n  | 25 => [7, 16, 19, 22, 24, 26]\n  | 26 => [1, 17, 20, 23, 24, 25]\n  | 27 => [8, 28, 29, 30, 36]\n  | 28 => [8, 16, 27, 29, 31, 37, 52]\n  | 29 => [10, 27, 28, 32, 38]\n  | 30 => [4, 18, 27, 31, 32, 33, 36, 39, 54]\n  | 31 => [4, 22, 28, 30, 32, 34, 37, 40, 43]\n  | 32 => [6, 29, 30, 31, 35, 38, 41]\n  | 33 => [1, 24, 30, 34, 35, 39, 45]\n  | 34 => [1, 31, 33, 35, 40]\n  | 35 => [2, 32, 33, 34, 41]\n  | 36 => [7, 27, 30, 37, 38, 39]\n  | 37 => [7, 13, 24, 28, 31, 36, 38, 40, 46]\n  | 38 => [9, 29, 32, 36, 37, 41]\n  | 39 => [3, 15, 30, 33, 36, 40, 41, 48, 52]\n  | 40 => [3, 31, 34, 37, 39, 41]\n  | 41 => [5, 32, 35, 38, 39, 40]\n  | 42 => [0, 43, 44, 45, 51]\n  | 43 => [0, 22, 31, 42, 44, 46, 52]\n  | 44 => [4, 42, 43, 47, 53]\n  | 45 => [2, 24, 33, 42, 46, 47, 48, 51, 54]\n  | 46 => [2, 13, 37, 43, 45, 47, 49, 52, 55]\n  | 47 => [7, 44, 45, 46, 50, 53, 56]\n  | 48 => [5, 15, 39, 45, 49, 50, 54]\n  | 49 => [5, 46, 48, 50, 55]\n  | 50 => [10, 47, 48, 49, 56]\n  | 51 => [3, 42, 45, 52, 53, 54]\n  | 52 => [3, 16, 28, 39, 43, 46, 51, 53, 55]\n  | 53 => [8, 44, 47, 51, 52, 56]\n  | 54 => [6, 18, 22, 30, 45, 48, 51, 55, 56]\n  | 55 => [6, 46, 49, 52, 54, 56]\n  | 56 => [11, 47, 50, 53, 54, 55]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.fu57OutNbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [1, 2, 3, 21, 22, 44]\n  | 1 => [0, 3, 4, 24, 25, 35]\n  | 2 => [0, 3, 5, 6, 12, 13, 33, 34, 47]\n  | 3 => [0, 1, 2, 4, 6, 7, 15, 16, 41, 53]\n  | 4 => [1, 3, 7, 8, 18, 19, 32, 42, 43]\n  | 5 => [2, 6, 9, 39, 40, 50]\n  | 6 => [2, 3, 5, 7, 9, 10, 23, 30, 31, 56]\n  | 7 => [3, 4, 6, 8, 10, 11, 26, 38, 45, 46]\n  | 8 => [4, 7, 11, 29, 51, 52]\n  | 9 => [5, 6, 10, 14, 36, 37]\n  | 10 => [6, 7, 9, 11, 17, 27, 28, 48, 49]\n  | 11 => [7, 8, 10, 20, 54, 55]\n  | 12 => [2, 13, 14, 15, 21]\n  | 13 => [2, 12, 14, 16, 22, 33, 37, 46]\n  | 14 => [9, 12, 13, 17, 23]\n  | 15 => [3, 12, 16, 17, 18, 21, 24, 39, 48]\n  | 16 => [3, 13, 15, 17, 19, 22, 25, 28, 52]\n  | 17 => [10, 14, 15, 16, 20, 23, 26]\n  | 18 => [4, 15, 19, 20, 24, 30, 43, 54]\n  | 19 => [4, 16, 18, 20, 25]\n  | 20 => [11, 17, 18, 19, 26]\n  | 21 => [0, 12, 15, 22, 23, 24]\n  | 22 => [0, 13, 16, 21, 23, 25, 31, 43]\n  | 23 => [6, 14, 17, 21, 22, 26]\n  | 24 => [1, 15, 18, 21, 25, 26, 33, 45]\n  | 25 => [1, 16, 19, 22, 24, 26]\n  | 26 => [7, 17, 20, 23, 24, 25]\n  | 27 => [10, 28, 29, 30, 36]\n  | 28 => [10, 16, 27, 29, 31, 37, 48, 52]\n  | 29 => [8, 27, 28, 32, 38]\n  | 30 => [6, 18, 27, 31, 32, 33, 36, 39, 54]\n  | 31 => [6, 22, 28, 30, 32, 34, 37, 40, 43]\n  | 32 => [4, 29, 30, 31, 35, 38, 41]\n  | 33 => [2, 13, 24, 30, 34, 35, 39, 45]\n  | 34 => [2, 31, 33, 35, 40]\n  | 35 => [1, 32, 33, 34, 41]\n  | 36 => [9, 27, 30, 37, 38, 39]\n  | 37 => [9, 13, 28, 31, 36, 38, 40, 46]\n  | 38 => [7, 29, 32, 36, 37, 41]\n  | 39 => [5, 15, 30, 33, 36, 40, 41, 48]\n  | 40 => [5, 31, 34, 37, 39, 41]\n  | 41 => [3, 32, 35, 38, 39, 40]\n  | 42 => [4, 43, 44, 45, 51]\n  | 43 => [4, 18, 22, 31, 42, 44, 46, 52]\n  | 44 => [0, 42, 43, 47, 53]\n  | 45 => [7, 24, 33, 42, 46, 47, 48, 51, 54]\n  | 46 => [7, 13, 37, 43, 45, 47, 49, 52, 55]\n  | 47 => [2, 44, 45, 46, 50, 53, 56]\n  | 48 => [10, 15, 28, 39, 45, 49, 50, 54]\n  | 49 => [10, 46, 48, 50, 55]\n  | 50 => [5, 47, 48, 49, 56]\n  | 51 => [8, 42, 45, 52, 53, 54]\n  | 52 => [8, 16, 28, 43, 46, 51, 53, 55]\n  | 53 => [3, 44, 47, 51, 52, 56]\n  | 54 => [11, 18, 30, 45, 48, 51, 55, 56]\n  | 55 => [11, 46, 49, 52, 54, 56]\n  | 56 => [6, 47, 50, 53, 54, 55]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.fu57ParNbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [1, 2, 3, 23, 42, 43]\n  | 1 => [0, 3, 4, 26, 33, 34]\n  | 2 => [0, 3, 5, 6, 14, 35, 45, 46]\n  | 3 => [0, 1, 2, 4, 6, 7, 17, 39, 40, 51, 52]\n  | 4 => [1, 3, 7, 8, 20, 30, 31, 44]\n  | 5 => [2, 6, 9, 41, 48, 49]\n  | 6 => [2, 3, 5, 7, 9, 10, 21, 22, 32, 54, 55]\n  | 7 => [3, 4, 6, 8, 10, 11, 24, 25, 36, 37, 47]\n  | 8 => [4, 7, 11, 27, 28, 53]\n  | 9 => [5, 6, 10, 12, 13, 38]\n  | 10 => [6, 7, 9, 11, 15, 16, 29, 50]\n  | 11 => [7, 8, 10, 18, 19, 56]\n  | 12 => [9, 13, 14, 15, 21]\n  | 13 => [9, 12, 14, 16, 22]\n  | 14 => [2, 12, 13, 17, 23]\n  | 15 => [10, 12, 16, 17, 18, 21, 24]\n  | 16 => [10, 13, 15, 17, 19, 22, 25]\n  | 17 => [3, 14, 15, 16, 20, 23, 26]\n  | 18 => [11, 15, 19, 20, 24]\n  | 19 => [11, 16, 18, 20, 25]\n  | 20 => [4, 17, 18, 19, 26]\n  | 21 => [6, 12, 15, 22, 23, 24]\n  | 22 => [6, 13, 16, 21, 23, 25]\n  | 23 => [0, 14, 17, 21, 22, 26]\n  | 24 => [7, 15, 18, 21, 25, 26]\n  | 25 => [7, 16, 19, 22, 24, 26]\n  | 26 => [1, 17, 20, 23, 24, 25]\n  | 27 => [8, 28, 29, 30, 36]\n  | 28 => [8, 27, 29, 31, 37]\n  | 29 => [10, 27, 28, 32, 38]\n  | 30 => [4, 27, 31, 32, 33, 36, 39]\n  | 31 => [4, 28, 30, 32, 34, 37, 40]\n  | 32 => [6, 29, 30, 31, 35, 38, 41]\n  | 33 => [1, 30, 34, 35, 39]\n  | 34 => [1, 31, 33, 35, 40]\n  | 35 => [2, 32, 33, 34, 41]\n  | 36 => [7, 27, 30, 37, 38, 39]\n  | 37 => [7, 28, 31, 36, 38, 40]\n  | 38 => [9, 29, 32, 36, 37, 41]\n  | 39 => [3, 30, 33, 36, 40, 41]\n  | 40 => [3, 31, 34, 37, 39, 41]\n  | 41 => [5, 32, 35, 38, 39, 40]\n  | 42 => [0, 43, 44, 45, 51]\n  | 43 => [0, 42, 44, 46, 52]\n  | 44 => [4, 42, 43, 47, 53]\n  | 45 => [2, 42, 46, 47, 48, 51, 54]\n  | 46 => [2, 43, 45, 47, 49, 52, 55]\n  | 47 => [7, 44, 45, 46, 50, 53, 56]\n  | 48 => [5, 45, 49, 50, 54]\n  | 49 => [5, 46, 48, 50, 55]\n  | 50 => [10, 47, 48, 49, 56]\n  | 51 => [3, 42, 45, 52, 53, 54]\n  | 52 => [3, 43, 46, 51, 53, 55]\n  | 53 => [8, 44, 47, 51, 52, 56]\n  | 54 => [6, 45, 48, 51, 55, 56]\n  | 55 => [6, 46, 49, 52, 54, 56]\n  | 56 => [11, 47, 50, 53, 54, 55]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.g23Nbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [16, 17, 18, 21]\n  | 1 => [6, 12, 15, 19, 22]\n  | 2 => [3, 4, 7, 9, 14]\n  | 3 => [2, 5, 8, 10, 15]\n  | 4 => [2, 9, 11, 13, 18]\n  | 5 => [3, 10, 12, 13, 18]\n  | 6 => [1, 9, 13, 16, 21]\n  | 7 => [2, 14, 16, 18, 19]\n  | 8 => [3, 15, 17, 18, 19]\n  | 9 => [2, 4, 6, 10, 16, 22]\n  | 10 => [3, 5, 9, 17, 22]\n  | 11 => [4, 14, 18, 20]\n  | 12 => [1, 5, 15, 18, 20]\n  | 13 => [4, 5, 6, 18, 21]\n  | 14 => [2, 7, 11, 15, 21]\n  | 15 => [1, 3, 8, 12, 14, 21]\n  | 16 => [0, 6, 7, 9, 18]\n  | 17 => [0, 8, 10, 18]\n  | 18 => [0, 4, 5, 7, 8, 11, 12, 13, 16, 17, 19, 20]\n  | 19 => [1, 7, 8, 18, 22]\n  | 20 => [11, 12, 18, 22]\n  | 21 => [0, 6, 13, 14, 15]\n  | 22 => [1, 9, 10, 19, 20]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.g26Nbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [1, 3, 9, 10]\n  | 1 => [0, 2, 3, 4, 12, 13, 25]\n  | 2 => [1, 4, 5, 19]\n  | 3 => [0, 1, 4, 6, 15, 16, 18]\n  | 4 => [1, 2, 3, 5, 6, 7, 11, 20, 21]\n  | 5 => [2, 4, 7, 8, 14]\n  | 6 => [3, 4, 7, 23, 24]\n  | 7 => [4, 5, 6, 8, 17]\n  | 8 => [5, 7, 22]\n  | 9 => [0, 10, 11, 12, 15]\n  | 10 => [0, 9, 11, 13, 16]\n  | 11 => [4, 9, 10, 14, 17]\n  | 12 => [1, 9, 13, 14, 15, 20]\n  | 13 => [1, 10, 12, 14, 16, 21, 24]\n  | 14 => [5, 11, 12, 13, 17, 22]\n  | 15 => [3, 9, 12, 16, 17, 18, 19, 20]\n  | 16 => [3, 10, 13, 15, 17, 21]\n  | 17 => [7, 11, 14, 15, 16, 22]\n  | 18 => [3, 15, 19, 24]\n  | 19 => [2, 15, 18]\n  | 20 => [4, 12, 15, 21, 22]\n  | 21 => [4, 13, 16, 20, 22]\n  | 22 => [8, 14, 17, 20, 21]\n  | 23 => [6, 24, 25]\n  | 24 => [6, 13, 18, 23, 25]\n  | 25 => [1, 23, 24]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.g69Nbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [2, 4, 5]\n  | 1 => [3, 16, 23, 40, 59]\n  | 2 => [0, 4, 16, 24, 41, 57, 59]\n  | 3 => [1, 4, 10, 17, 25, 41, 42, 58]\n  | 4 => [0, 2, 3, 7, 41, 43, 50]\n  | 5 => [0, 12, 27, 43, 57]\n  | 6 => [15, 18, 46, 47, 53, 61]\n  | 7 => [4, 17, 29, 50, 63]\n  | 8 => [13, 15, 29, 38, 61, 63, 68]\n  | 9 => [13, 30, 39, 62, 68]\n  | 10 => [3, 17, 18, 31, 33, 50, 61, 62, 68]\n  | 11 => [19, 20, 27, 28, 31, 40, 41, 59]\n  | 12 => [5, 21, 27, 29, 32, 41]\n  | 13 => [8, 9, 15, 18, 36, 60, 68]\n  | 14 => [28, 30, 39, 45, 55, 56, 64, 65, 66]\n  | 15 => [6, 8, 13, 47, 49]\n  | 16 => [1, 2, 17, 28, 35, 55, 59]\n  | 17 => [3, 7, 10, 16, 29, 30, 36, 55, 68]\n  | 18 => [6, 10, 13, 25, 34, 36, 61, 62]\n  | 19 => [11, 22, 25, 31, 34, 65]\n  | 20 => [11, 21, 23, 24, 31, 35, 44, 50, 59]\n  | 21 => [12, 20, 25, 32, 33, 36, 43, 45, 50, 65]\n  | 22 => [19, 26, 34, 40, 52]\n  | 23 => [1, 20, 25, 35, 37, 40, 52]\n  | 24 => [2, 20, 35, 38, 41, 53, 63, 67]\n  | 25 => [3, 18, 19, 21, 23, 34, 36, 39, 41, 42, 53, 54, 65]\n  | 26 => [22, 42, 54]\n  | 27 => [5, 11, 12, 41, 55, 65]\n  | 28 => [11, 14, 16, 30, 34, 35, 40, 41, 46, 61]\n  | 29 => [7, 8, 12, 17, 36, 41, 47, 61]\n  | 30 => [9, 14, 17, 28, 36, 42, 62]\n  | 31 => [10, 11, 19, 20, 33, 44, 46, 52, 53, 55]\n  | 32 => [12, 21, 45, 47, 48, 53, 55, 57]\n  | 33 => [10, 21, 31, 45, 54, 56, 58]\n  | 34 => [18, 19, 22, 25, 28, 46]\n  | 35 => [16, 20, 23, 24, 28, 36, 46, 51, 66]\n  | 36 => [13, 17, 18, 21, 25, 29, 30, 35, 47, 66]\n  | 37 => [23, 39, 44, 51, 52]\n  | 38 => [8, 24, 44, 49, 51, 53, 60]\n  | 39 => [9, 14, 25, 37, 45, 53, 54, 60]\n  | 40 => [1, 11, 22, 23, 28, 42, 52]\n  | 41 => [2, 3, 4, 11, 12, 24, 25, 27, 28, 29, 53, 61, 64]\n  | 42 => [3, 25, 26, 30, 40, 54, 62]\n  | 43 => [4, 5, 21, 57, 58, 64, 65]\n  | 44 => [20, 31, 37, 38, 45, 51, 61]\n  | 45 => [14, 21, 32, 33, 39, 44, 48, 61, 64]\n  | 46 => [6, 28, 31, 34, 35, 51, 52, 53]\n  | 47 => [6, 15, 29, 32, 36, 53]\n  | 48 => [32, 45, 60, 66, 67]\n  | 49 => [15, 38, 60]\n  | 50 => [4, 7, 10, 20, 21, 61, 63]\n  | 51 => [35, 37, 38, 44, 46]\n  | 52 => [22, 23, 31, 37, 40, 46, 54]\n  | 53 => [6, 24, 25, 31, 32, 38, 39, 41, 46, 47, 55, 60, 68]\n  | 54 => [25, 26, 33, 39, 42, 52, 56]\n  | 55 => [14, 16, 17, 27, 31, 32, 53, 57, 65, 66]\n  | 56 => [14, 33, 54, 58, 65]\n  | 57 => [2, 5, 32, 43, 55, 64, 67]\n  | 58 => [3, 33, 43, 56, 64]\n  | 59 => [1, 2, 11, 16, 20]\n  | 60 => [13, 38, 39, 48, 49, 53, 66]\n  | 61 => [6, 8, 10, 18, 28, 29, 41, 44, 45, 50]\n  | 62 => [9, 10, 18, 30, 42]\n  | 63 => [7, 8, 24, 50, 68]\n  | 64 => [14, 41, 43, 45, 57, 58, 67]\n  | 65 => [14, 19, 21, 25, 27, 43, 55, 56]\n  | 66 => [14, 35, 36, 48, 55, 60, 67]\n  | 67 => [24, 48, 57, 64, 66]\n  | 68 => [8, 9, 10, 13, 17, 53, 63]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.g8StarEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 2), (0, 3), (0, 5), (0, 6), (1, 3), (1, 4), (1, 6), (1, 7), (2, 4), (2, 5), (2, 7), (3, 5), (3, 6), (4, 6), (4, 7),\n  (5, 7)]"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.g9StarEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 3), (0, 4), (0, 6), (0, 7), (1, 4), (1, 5), (1, 6), (1, 8), (2, 5), (2, 7), (2, 8), (3, 7), (3, 8), (4, 6), (4, 7),\n  (5, 6), (5, 8), (7, 8)]"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.geomM2Edges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (0, 2), (0, 4), (0, 5), (0, 7), (0, 8), (1, 2), (1, 3), (2, 3), (3, 6), (3, 9), (4, 5), (4, 6), (5, 6), (7, 8),\n  (7, 9), (8, 9)]"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.golombEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 2), (1, 6), (1, 7), (2, 3), (3, 4), (3, 8), (4, 5), (5, 6), (5, 9),\n  (7, 8), (7, 9), (8, 9)]"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.isTorusDiamondStep",
+      "type": "(m : ℕ) → Fin m × Fin m → Fin m × Fin m → Prop",
+      "value": "fun (m : ℕ) (p q : Fin m × Fin m) =>\n  (↑p.1 + 1) % m = ↑q.1 ∧ (↑p.2 + 1) % m = ↑q.2 ∨\n    (↑q.1 + 1) % m = ↑p.1 ∧ (↑q.2 + 1) % m = ↑p.2 ∨\n      (↑q.1 + 1) % m = ↑p.1 ∧ (↑p.2 + 2) % m = ↑q.2 ∨\n        (↑p.1 + 1) % m = ↑q.1 ∧ (↑q.2 + 2) % m = ↑p.2 ∨\n          (↑p.1 + 2) % m = ↑q.1 ∧ (↑q.2 + 1) % m = ↑p.2 ∨ (↑q.1 + 2) % m = ↑p.1 ∧ (↑p.2 + 1) % m = ↑q.2",
+      "value_typed": "fun (m : ℕ) (p q : Fin m × Fin m) =>\n  ((↑p.1 : ℕ) + 1) % m = (↑q.1 : ℕ) ∧ ((↑p.2 : ℕ) + 1) % m = (↑q.2 : ℕ) ∨\n    ((↑q.1 : ℕ) + 1) % m = (↑p.1 : ℕ) ∧ ((↑q.2 : ℕ) + 1) % m = (↑p.2 : ℕ) ∨\n      ((↑q.1 : ℕ) + 1) % m = (↑p.1 : ℕ) ∧ ((↑p.2 : ℕ) + 2) % m = (↑q.2 : ℕ) ∨\n        ((↑p.1 : ℕ) + 1) % m = (↑q.1 : ℕ) ∧ ((↑q.2 : ℕ) + 2) % m = (↑p.2 : ℕ) ∨\n          ((↑p.1 : ℕ) + 2) % m = (↑q.1 : ℕ) ∧ ((↑q.2 : ℕ) + 1) % m = (↑p.2 : ℕ) ∨\n            ((↑q.1 : ℕ) + 2) % m = (↑p.1 : ℕ) ∧ ((↑p.2 : ℕ) + 1) % m = (↑q.2 : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.isTorusUnitStep",
+      "type": "(m : ℕ) → Fin m × Fin m → Fin m × Fin m → Prop",
+      "value": "fun (m : ℕ) (p q : Fin m × Fin m) =>\n  (↑p.1 + 1) % m = ↑q.1 ∧ ↑p.2 = ↑q.2 ∨\n    (↑q.1 + 1) % m = ↑p.1 ∧ ↑p.2 = ↑q.2 ∨\n      ↑p.1 = ↑q.1 ∧ (↑p.2 + 1) % m = ↑q.2 ∨\n        ↑p.1 = ↑q.1 ∧ (↑q.2 + 1) % m = ↑p.2 ∨\n          (↑p.1 + 1) % m = ↑q.1 ∧ (↑q.2 + 1) % m = ↑p.2 ∨ (↑q.1 + 1) % m = ↑p.1 ∧ (↑p.2 + 1) % m = ↑q.2",
+      "value_typed": "fun (m : ℕ) (p q : Fin m × Fin m) =>\n  ((↑p.1 : ℕ) + 1) % m = (↑q.1 : ℕ) ∧ (↑p.2 : ℕ) = (↑q.2 : ℕ) ∨\n    ((↑q.1 : ℕ) + 1) % m = (↑p.1 : ℕ) ∧ (↑p.2 : ℕ) = (↑q.2 : ℕ) ∨\n      (↑p.1 : ℕ) = (↑q.1 : ℕ) ∧ ((↑p.2 : ℕ) + 1) % m = (↑q.2 : ℕ) ∨\n        (↑p.1 : ℕ) = (↑q.1 : ℕ) ∧ ((↑q.2 : ℕ) + 1) % m = (↑p.2 : ℕ) ∨\n          ((↑p.1 : ℕ) + 1) % m = (↑q.1 : ℕ) ∧ ((↑q.2 : ℕ) + 1) % m = (↑p.2 : ℕ) ∨\n            ((↑q.1 : ℕ) + 1) % m = (↑p.1 : ℕ) ∧ ((↑p.2 : ℕ) + 1) % m = (↑q.2 : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.isTriDiamondStep",
+      "type": "ℤ × ℤ → Prop",
+      "value": "fun (d : ℤ × ℤ) => d.1 ^ 2 + d.1 * d.2 + d.2 ^ 2 = 3"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.isTriUnitStep",
+      "type": "ℤ × ℤ → Prop",
+      "value": "fun (d : ℤ × ℤ) => d.1 ^ 2 + d.1 * d.2 + d.2 ^ 2 = 1"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.k3Edges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (0, 2), (1, 2)]"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod 49"
+      ],
+      "equations": [
+        {
+          "name": "HadwigerNelson.mod49QuotProj.eq_1",
+          "statement": "∀ (p : ZMod 49 × ZMod 49), HadwigerNelson.mod49QuotProj none p = (p.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7) : ZMod 49 → ZMod 7) p.1)"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ZMod 49"
+          ],
+          "name": "HadwigerNelson.mod49QuotProj.eq_2",
+          "statement": "∀ (p : ZMod 49 × ZMod 49) (a : ZMod 7), HadwigerNelson.mod49QuotProj (some a) p = (p.1 - (↑a.val : ZMod 49) * p.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7) : ZMod 49 → ZMod 7) p.2)"
+        }
+      ],
+      "kind": "def",
+      "name": "HadwigerNelson.mod49QuotProj",
+      "type": "Option (ZMod 7) → ZMod 49 × ZMod 49 → ZMod 49 × ZMod 7",
+      "value": "fun (d : Option (ZMod 7)) (p : ZMod 49 × ZMod 49) =>\n  match d with\n  | none => (p.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7)) p.1)\n  | some a => (p.1 - ↑a.val * p.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7)) p.2)",
+      "value_typed": "fun (d : Option (ZMod 7)) (p : ZMod 49 × ZMod 49) =>\n  match d with\n  | none => (p.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7) : ZMod 49 → ZMod 7) p.1)\n  | some a =>\n    (p.1 - (↑a.val : ZMod 49) * p.2,\n      (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7) : ZMod 49 → ZMod 7) p.2)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.mod49QuotToMod7",
+      "type": "Option (ZMod 7) → ZMod 49 × ZMod 7 → ZMod 7 × ZMod 7",
+      "value": "fun (d : Option (ZMod 7)) (u : ZMod 49 × ZMod 7) =>\n  match d with\n  | none => (u.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7)) u.1)\n  | some a => ((ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7)) u.1 + a * u.2, u.2)",
+      "value_typed": "fun (d : Option (ZMod 7)) (u : ZMod 49 × ZMod 7) =>\n  match d with\n  | none => (u.2, (ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7) : ZMod 49 → ZMod 7) u.1)\n  | some a => ((ZMod.castHom HadwigerNelson.mod49QuotProj._proof_1 (ZMod 7) : ZMod 49 → ZMod 7) u.1 + a * u.2, u.2)"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.moserEdges",
+      "type": "List (ℕ × ℕ)",
+      "value": "[(0, 1), (0, 2), (0, 4), (0, 5), (1, 2), (1, 3), (2, 3), (3, 6), (4, 5), (4, 6), (5, 6)]"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.mrvzG27Edges",
+      "type": "List (ℕ × ℕ)",
+      "value": "have y :=\n  have y :=\n    have y := [(21, 26), (22, 23), (22, 24), (23, 24), (23, 25), (24, 25), (24, 26)];\n    (16, 20) :: (18, 23) :: (19, 20) :: (19, 21) :: (20, 21) :: (20, 23) :: y;\n  have y := (13, 24) :: (13, 26) :: (14, 15) :: (14, 25) :: (16, 17) :: (16, 18) :: y;\n  (9, 13) :: (9, 24) :: (11, 13) :: (11, 23) :: (12, 13) :: (12, 15) :: y;\nhave y :=\n  have y := (7, 8) :: (8, 9) :: (8, 11) :: (8, 15) :: (8, 18) :: (8, 23) :: y;\n  (4, 20) :: (5, 6) :: (5, 13) :: (5, 21) :: (6, 10) :: (6, 17) :: y;\nhave y := (4, 5) :: (4, 6) :: (4, 8) :: (4, 12) :: (4, 15) :: (4, 16) :: y;\n(0, 6) :: (1, 3) :: (1, 9) :: (2, 3) :: (3, 5) :: (3, 13) :: y"
+    },
+    {
+      "equations": [
+        {
+          "name": "HadwigerNelson.multiSpindleAdj.eq_1",
+          "statement": "∀ (m : ℕ) (i j : Fin 4), HadwigerNelson.multiSpindleAdj m (Sum.inl i) (Sum.inl j) = (i ≠ j ∧ ¬(i = 0 ∧ j = 3 ∨ i = 3 ∧ j = 0))"
+        },
+        {
+          "name": "HadwigerNelson.multiSpindleAdj.eq_2",
+          "statement": "∀ (m : ℕ) (i : Fin 4) (fst : Fin m) (t : Fin 3), HadwigerNelson.multiSpindleAdj m (Sum.inl i) (Sum.inr (fst, t)) = (i = 0 ∧ (t = 0 ∨ t = 1) ∨ i = 3 ∧ t = 2)"
+        },
+        {
+          "name": "HadwigerNelson.multiSpindleAdj.eq_3",
+          "statement": "∀ (m : ℕ) (fst : Fin m) (t : Fin 3) (i : Fin 4), HadwigerNelson.multiSpindleAdj m (Sum.inr (fst, t)) (Sum.inl i) = (i = 0 ∧ (t = 0 ∨ t = 1) ∨ i = 3 ∧ t = 2)"
+        },
+        {
+          "name": "HadwigerNelson.multiSpindleAdj.eq_4",
+          "statement": "∀ (m : ℕ) (j₁ : Fin m) (t₁ : Fin 3) (j₂ : Fin m) (t₂ : Fin 3), HadwigerNelson.multiSpindleAdj m (Sum.inr (j₁, t₁)) (Sum.inr (j₂, t₂)) = (j₁ = j₂ ∧ t₁ ≠ t₂)"
+        }
+      ],
+      "kind": "def",
+      "name": "HadwigerNelson.multiSpindleAdj",
+      "type": "(m : ℕ) → HadwigerNelson.MultiSpindleVert m → HadwigerNelson.MultiSpindleVert m → Prop",
+      "value": "fun (m : ℕ) (x x_1 : HadwigerNelson.MultiSpindleVert m) =>\n  match x, x_1 with\n  | Sum.inl i, Sum.inl j => i ≠ j ∧ ¬(i = 0 ∧ j = 3 ∨ i = 3 ∧ j = 0)\n  | Sum.inl i, Sum.inr (fst, t) => i = 0 ∧ (t = 0 ∨ t = 1) ∨ i = 3 ∧ t = 2\n  | Sum.inr (fst, t), Sum.inl i => i = 0 ∧ (t = 0 ∨ t = 1) ∨ i = 3 ∧ t = 2\n  | Sum.inr (j₁, t₁), Sum.inr (j₂, t₂) => j₁ = j₂ ∧ t₁ ≠ t₂"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "kind": "def",
+      "name": "HadwigerNelson.quadSqDist",
+      "type": "ℤ → (ℚ × ℚ) × ℚ × ℚ → (ℚ × ℚ) × ℚ × ℚ → ℚ × ℚ",
+      "value": "fun (D : ℤ) (p q : (ℚ × ℚ) × ℚ × ℚ) =>\n  have dx0 := p.1.1 - q.1.1;\n  have dx1 := p.1.2 - q.1.2;\n  have dy0 := p.2.1 - q.2.1;\n  have dy1 := p.2.2 - q.2.2;\n  (dx0 ^ 2 + ↑D * dx1 ^ 2 + dy0 ^ 2 + ↑D * dy1 ^ 2, 2 * (dx0 * dx1 + dy0 * dy1))",
+      "value_typed": "fun (D : ℤ) (p q : (ℚ × ℚ) × ℚ × ℚ) =>\n  have dx0 := p.1.1 - q.1.1;\n  have dx1 := p.1.2 - q.1.2;\n  have dy0 := p.2.1 - q.2.1;\n  have dy1 := p.2.2 - q.2.2;\n  (dx0 ^ 2 + (↑D : ℚ) * dx1 ^ 2 + dy0 ^ 2 + (↑D : ℚ) * dy1 ^ 2, 2 * (dx0 * dx1 + dy0 * dy1))"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.scombAdj",
+      "type": "{n k : ℕ} →\n  (Fin n → ℤ × ℤ) → (Fin k → Fin n × Fin n) → HadwigerNelson.SCombVert n k → HadwigerNelson.SCombVert n k → Prop",
+      "value": "fun {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) (x x_1 : HadwigerNelson.SCombVert n k) =>\n  match x, x_1 with\n  | Sum.inl u, Sum.inl v => HadwigerNelson.isTriUnitStep (core u - core v)\n  | Sum.inl u, Sum.inr (j, t) => u = (caps j).1 ∧ (t = 0 ∨ t = 1) ∨ u = (caps j).2 ∧ t = 2\n  | Sum.inr (j, t), Sum.inl u => u = (caps j).1 ∧ (t = 0 ∨ t = 1) ∨ u = (caps j).2 ∧ t = 2\n  | Sum.inr (j₁, t₁), Sum.inr (j₂, t₂) => j₁ = j₂ ∧ t₁ ≠ t₂"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.spindleExtendAdj",
+      "type": "{V : Type u_1} → SimpleGraph V → {k : ℕ} → (Fin k → V × V) → V ⊕ Fin k × Fin 3 → V ⊕ Fin k × Fin 3 → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) {k : ℕ} (caps : Fin k → V × V) (x x_1 : V ⊕ Fin k × Fin 3) =>\n  match x, x_1 with\n  | Sum.inl u, Sum.inl v => G.Adj u v\n  | Sum.inl u, Sum.inr (j, t) => u = (caps j).1 ∧ (t = 0 ∨ t = 1) ∨ u = (caps j).2 ∧ t = 2\n  | Sum.inr (j, t), Sum.inl u => u = (caps j).1 ∧ (t = 0 ∨ t = 1) ∨ u = (caps j).2 ∧ t = 2\n  | Sum.inr (j₁, t₁), Sum.inr (j₂, t₂) => j₁ = j₂ ∧ t₁ ≠ t₂"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.sqDist",
+      "type": "{K : Type u_1} → [CommRing K] → K × K → K × K → K",
+      "value": "fun {K : Type u_1} [CommRing K] (p q : K × K) => (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.torusMod3Nbrs",
+      "type": "ℕ → List ℕ",
+      "value": "fun (x : ℕ) =>\n  match x with\n  | 0 => [1, 2, 3, 5, 6, 7, 9, 10, 12, 13, 15, 16, 50, 53, 83]\n  | 1 => [0, 2, 3, 4, 7, 8, 18, 19, 21, 22, 24, 25, 59, 62, 65]\n  | 2 => [0, 1, 4, 5, 6, 8, 27, 28, 30, 31, 33, 34, 41, 44, 74]\n  | 3 => [0, 1, 4, 5, 6, 8, 29, 36, 37, 39, 40, 42, 43, 77, 80]\n  | 4 => [1, 2, 3, 5, 6, 7, 11, 45, 46, 48, 49, 51, 52, 86, 89]\n  | 5 => [0, 2, 3, 4, 7, 8, 20, 54, 55, 57, 58, 60, 61, 68, 71]\n  | 6 => [0, 2, 3, 4, 7, 8, 23, 26, 56, 63, 64, 66, 67, 69, 70]\n  | 7 => [0, 1, 4, 5, 6, 8, 32, 35, 38, 72, 73, 75, 76, 78, 79]\n  | 8 => [1, 2, 3, 5, 6, 7, 14, 17, 47, 81, 82, 84, 85, 87, 88]\n  | 9 => [0, 10, 11]\n  | 10 => [0, 9, 11]\n  | 11 => [4, 9, 10]\n  | 12 => [0, 13, 14]\n  | 13 => [0, 12, 14]\n  | 14 => [8, 12, 13]\n  | 15 => [0, 16, 17]\n  | 16 => [0, 15, 17]\n  | 17 => [8, 15, 16]\n  | 18 => [1, 19, 20]\n  | 19 => [1, 18, 20]\n  | 20 => [5, 18, 19]\n  | 21 => [1, 22, 23]\n  | 22 => [1, 21, 23]\n  | 23 => [6, 21, 22]\n  | 24 => [1, 25, 26]\n  | 25 => [1, 24, 26]\n  | 26 => [6, 24, 25]\n  | 27 => [2, 28, 29]\n  | 28 => [2, 27, 29]\n  | 29 => [3, 27, 28]\n  | 30 => [2, 31, 32]\n  | 31 => [2, 30, 32]\n  | 32 => [7, 30, 31]\n  | 33 => [2, 34, 35]\n  | 34 => [2, 33, 35]\n  | 35 => [7, 33, 34]\n  | 36 => [3, 37, 38]\n  | 37 => [3, 36, 38]\n  | 38 => [7, 36, 37]\n  | 39 => [3, 40, 41]\n  | 40 => [3, 39, 41]\n  | 41 => [2, 39, 40]\n  | 42 => [3, 43, 44]\n  | 43 => [3, 42, 44]\n  | 44 => [2, 42, 43]\n  | 45 => [4, 46, 47]\n  | 46 => [4, 45, 47]\n  | 47 => [8, 45, 46]\n  | 48 => [4, 49, 50]\n  | 49 => [4, 48, 50]\n  | 50 => [0, 48, 49]\n  | 51 => [4, 52, 53]\n  | 52 => [4, 51, 53]\n  | 53 => [0, 51, 52]\n  | 54 => [5, 55, 56]\n  | 55 => [5, 54, 56]\n  | 56 => [6, 54, 55]\n  | 57 => [5, 58, 59]\n  | 58 => [5, 57, 59]\n  | 59 => [1, 57, 58]\n  | 60 => [5, 61, 62]\n  | 61 => [5, 60, 62]\n  | 62 => [1, 60, 61]\n  | 63 => [6, 64, 65]\n  | 64 => [6, 63, 65]\n  | 65 => [1, 63, 64]\n  | 66 => [6, 67, 68]\n  | 67 => [6, 66, 68]\n  | 68 => [5, 66, 67]\n  | 69 => [6, 70, 71]\n  | 70 => [6, 69, 71]\n  | 71 => [5, 69, 70]\n  | 72 => [7, 73, 74]\n  | 73 => [7, 72, 74]\n  | 74 => [2, 72, 73]\n  | 75 => [7, 76, 77]\n  | 76 => [7, 75, 77]\n  | 77 => [3, 75, 76]\n  | 78 => [7, 79, 80]\n  | 79 => [7, 78, 80]\n  | 80 => [3, 78, 79]\n  | 81 => [8, 82, 83]\n  | 82 => [8, 81, 83]\n  | 83 => [0, 81, 82]\n  | 84 => [8, 85, 86]\n  | 85 => [8, 84, 86]\n  | 86 => [4, 84, 85]\n  | 87 => [8, 88, 89]\n  | 88 => [8, 87, 89]\n  | 89 => [4, 87, 88]\n  | x => []"
+    },
+    {
+      "kind": "def",
+      "name": "HadwigerNelson.zmodSqNorm",
+      "type": "(p : ℕ) → ZMod p × ZMod p → ZMod p",
+      "value": "fun (p : ℕ) (u : ZMod p × ZMod p) => u.1 ^ 2 + u.2 ^ 2"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "HadwigerNelson.InBiquadField",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HadwigerNelson.InQuadField",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "HadwigerNelson.IsIndepSet",
+      "details": [
+        "SimpleGraph.IsIndepSet"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "HadwigerNelson.benchmarks_k3_moser_golomb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.clique_cutset_bfold_gluing",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.cycle5_chi_f_exact_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.fu57_full_induced_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.fu57_out_induced_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.fu57_par_chi_f_exact_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.g23_induced_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.g26_induced_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.g69_induced_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.g9Star_chi_f_exact_and_non_udg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.geomM2_induced_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.isTorusDiamondStep",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.isTorusUnitStep",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.mod49_quot_blowup_classification",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.mod49_quot_exceptional_iso_q10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.multiSpindle_chi_f_exact_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_torus_div6_le_seven_halves",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.spindle_cap_extension_invariant",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.torus_m9_ub_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.torus_odd_mult3_ub_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud11_alpha_28_and_chi_f_exact",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud11_alpha_le_34_and_witness_28",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud19_chi_f_ge_361_99_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud23_alpha_le_131_and_gt_four",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud31_alpha_le_240_and_gt_four",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.ud7_chi_f_exact_spec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.weil_hoffman_exceeds_four",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "HadwigerNelson.weil_hoffman_exceeds_four",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "HadwigerNelson.benchmarks_k3_moser_golomb",
+      "statement": "((∃ (pts : Fin 3 → ℝ × ℝ), (∀ (v : Fin 3), HadwigerNelson.InQuadField 3 (pts v).1 ∧ HadwigerNelson.InQuadField 3 (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.K3GraphSpec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.K3GraphSpec 3) ∧ ((∃ (pts : Fin 7 → ℝ × ℝ), (∀ (v : Fin 7), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.MoserSpindleSpec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.MoserSpindleSpec (7 / 2)) ∧ (∃ (pts : Fin 10 → ℝ × ℝ), (∀ (v : Fin 10), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.GolombG10Spec pts) ∧ (∃ (I : Finset (Fin 10)), HadwigerNelson.IsIndepSet HadwigerNelson.GolombG10Spec I ∧ I.card = 4) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.GolombG10Spec (10 / 3)",
+      "statement_sha256": "3349c8bf21001695552f1df0da3930d3de523bd746881072a3725b1af4f66568"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "HadwigerNelson.clique_cutset_bfold_gluing",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {G : SimpleGraph V} {k b : ℕ}, 0 < b → ∀ (V₁ V₂ : Finset V), (∀ (v : V), v ∈ V₁ ∨ v ∈ V₂) → (∀ u ∈ V₁, ∀ v ∈ V₂, G.Adj u v → u ∈ V₂ ∨ v ∈ V₁) → (∀ u ∈ V₁ ∩ V₂, ∀ v ∈ V₁ ∩ V₂, u ≠ v → G.Adj u v) → ∀ (col₁ : V → Finset (Fin k)), (∀ v ∈ V₁, (col₁ v).card = b) → (∀ u ∈ V₁, ∀ v ∈ V₁, G.Adj u v → Disjoint (col₁ u) (col₁ v)) → ∀ (col₂ : V → Finset (Fin k)), (∀ v ∈ V₂, (col₂ v).card = b) → (∀ u ∈ V₂, ∀ v ∈ V₂, G.Adj u v → Disjoint (col₂ u) (col₂ v)) → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = ↑k / ↑b",
+      "statement_sha256": "c64920a202f4c28118a5693751ac9fb055cbf334fab6bee066e923df8fd5c3c8",
+      "statement_typed": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {G : SimpleGraph V} {k b : ℕ}, 0 < b → ∀ (V₁ V₂ : Finset V), (∀ (v : V), v ∈ V₁ ∨ v ∈ V₂) → (∀ u ∈ V₁, ∀ v ∈ V₂, G.Adj u v → u ∈ V₂ ∨ v ∈ V₁) → (∀ u ∈ V₁ ∩ V₂, ∀ v ∈ V₁ ∩ V₂, u ≠ v → G.Adj u v) → ∀ (col₁ : V → Finset (Fin k)), (∀ v ∈ V₁, (col₁ v).card = b) → (∀ u ∈ V₁, ∀ v ∈ V₁, G.Adj u v → Disjoint (col₁ u) (col₁ v)) → ∀ (col₂ : V → Finset (Fin k)), (∀ v ∈ V₂, (col₂ v).card = b) → (∀ u ∈ V₂, ∀ v ∈ V₂, G.Adj u v → Disjoint (col₂ u) (col₂ v)) → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = (↑k : ℚ) / (↑b : ℚ)"
+    },
+    {
+      "name": "HadwigerNelson.cycle5_chi_f_exact_spec",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.Cycle5GraphSpec (5 / 2)",
+      "statement_sha256": "1ac4eff33464a3669b0a8db835016b5cdf1099c4f7b8fe14f6c6b02b9c5262cb"
+    },
+    {
+      "name": "HadwigerNelson.degree_two_deletion_invariance",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v₀ : V), G.degree v₀ ≤ 2 → ∀ (fc : HadwigerNelson.FractionalColoring (SimpleGraph.induce {v : V | v ≠ v₀} G)), ∃ (fc' : HadwigerNelson.FractionalColoring G), fc'.totalWeight = max 3 fc.totalWeight",
+      "statement_sha256": "5e8c6c658ecc6e94724f652009cf6ea1c9291292c6451defca28edc117b15914"
+    },
+    {
+      "name": "HadwigerNelson.exists_coset_shift_map",
+      "statement": "∀ {A : Type u_1} {H : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup H] (S : AddSubgroup A) (φ : ↥S →+ H), ∃ (Φ : A → H), ∀ (x y : A) (h : x - y ∈ S), Φ x - Φ y = φ ⟨x - y, h⟩",
+      "statement_sha256": "548d99826da067bc252a5d2f62c31bab049da37958756cc08bd14cf9a8cac75d",
+      "statement_typed": "∀ {A : Type u_1} {H : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup H] (S : AddSubgroup A) (φ : ↥S →+ H), ∃ (Φ : A → H), ∀ (x y : A) (h : x - y ∈ S), Φ x - Φ y = (φ : ↥S → H) ⟨x - y, h⟩"
+    },
+    {
+      "name": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
+      "statement": "7 / 2 < 39 / 11 ∧ 39 / 11 < 32 / 9 ∧ 32 / 9 < 25 / 7 ∧ 25 / 7 < 311 / 86 ∧ 311 / 86 < 361 / 99 ∧ 361 / 99 < 202 / 55 ∧ 202 / 55 < 15 / 4 ∧ 311 / 86 - 32 / 9 = 47 / 774 ∧ 311 / 86 - 7 / 2 = 5 / 43",
+      "statement_sha256": "18f74fa42e3301bd57abe3f06ffdc700671a4cb4faf9eb1c31c96e185c985c17"
+    },
+    {
+      "name": "HadwigerNelson.fractional_weak_duality",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} (fc : HadwigerNelson.FractionalColoring G) (dq : HadwigerNelson.FractionalClique G), dq.totalWeight ≤ fc.totalWeight",
+      "statement_sha256": "f627141666d872790f2a753cb67246d335d860373ed6f95d2eb73f5032aa9184"
+    },
+    {
+      "name": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_combSpec (7 / 2)",
+      "statement_sha256": "c74937245eb12923e752fd160f9563f34b0a81a57c84da7048970ce205a44761"
+    },
+    {
+      "name": "HadwigerNelson.fu57_full_induced_and_chi_f_exact",
+      "statement": "(∃ (pts : Fin 57 → ℝ × ℝ), (∀ (v : Fin 57), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_FU57Spec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57Spec (311 / 86)",
+      "statement_sha256": "0c5a2dc2d344fcf96d8f8370752b6ec18ec62395fbbd7fc79478090e145f94fd"
+    },
+    {
+      "name": "HadwigerNelson.fu57_layer_subgraphs_spec",
+      "statement": "HadwigerNelson.G_FU57_combSpec ≤ HadwigerNelson.G_FU57_parSpec ∧ HadwigerNelson.G_FU57_parSpec ≤ HadwigerNelson.G_FU57Spec",
+      "statement_sha256": "617d797c009a21bed4706f0902a8bd8b36bb6d07cc8d4d35c87e32b6ab42be52"
+    },
+    {
+      "name": "HadwigerNelson.fu57_out_induced_and_chi_f_exact",
+      "statement": "(∃ (pts : Fin 57 → ℝ × ℝ), (∀ (v : Fin 57), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_FU57_outSpec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_outSpec (32 / 9)",
+      "statement_sha256": "3476057949a9d5dd62cdc6d2636bba17b8fd5b1c4b792c8318b81ff94c23e8d7"
+    },
+    {
+      "name": "HadwigerNelson.fu57_par_chi_f_exact_spec",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_parSpec (32 / 9)",
+      "statement_sha256": "3ad67c1f5d7ba3bbe23d55ec6f64925c982eec8a74a1ce5c1076d7f63ef03ecd"
+    },
+    {
+      "name": "HadwigerNelson.g23_induced_and_chi_f_exact",
+      "statement": "(∃ (pts : Fin 23 → ℝ × ℝ), (∀ (v : Fin 23), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G23Spec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G23Spec (25 / 7)",
+      "statement_sha256": "b2d78b0f45d5f4df83debe53fc04b6b673db0907b84c3ef4c75c9457904e67da"
+    },
+    {
+      "name": "HadwigerNelson.g26_induced_and_chi_f_exact",
+      "statement": "(∃ (pts : Fin 26 → ℝ × ℝ), (∀ (v : Fin 26), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G26Spec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G26Spec (39 / 11)",
+      "statement_sha256": "cf387f81fa2abbef4d88d48abb5e99339ed8939ea81db5f890182eea9248d67f"
+    },
+    {
+      "name": "HadwigerNelson.g69_induced_and_chi_f_exact",
+      "statement": "(∃ (pts : Fin 69 → ℝ × ℝ), (∀ (v : Fin 69), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_AS29_69Spec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_AS29_69Spec (202 / 55)",
+      "statement_sha256": "8f44de09e27a21b65aeb63dd176eef779bde6f3be60eeaf718ef26cfbc72ca86"
+    },
+    {
+      "name": "HadwigerNelson.g8Star_chi_f_exact_and_non_udg",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G8StarSpec 4 ∧ ¬∃ (pts : Fin 8 → ℝ × ℝ), HadwigerNelson.IsUnitDistanceEmbedding HadwigerNelson.G8StarSpec pts",
+      "statement_sha256": "ab30c1dd6377995a050e9a960d8916698b57600de83854afd86358f65511cf63"
+    },
+    {
+      "name": "HadwigerNelson.g9Star_chi_f_exact_and_non_udg",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G9StarSpec (11 / 3) ∧ ¬∃ (pts : Fin 9 → ℝ × ℝ), HadwigerNelson.IsUnitDistanceEmbedding HadwigerNelson.G9StarSpec pts",
+      "statement_sha256": "cf827da7d72af7ad3d14276872cbc0bde404f637ce0622d8713c6a8ace5d5e78"
+    },
+    {
+      "name": "HadwigerNelson.geomM2_induced_and_chi_f_exact",
+      "statement": "(∃ (pts : Fin 10 → ℝ × ℝ), (∀ (v : Fin 10), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.GeomM2Spec pts) ∧ Nonempty (HadwigerNelson.GeomM2Spec ≃g HadwigerNelson.MultiSpindleSpec 2) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.GeomM2Spec (7 / 2)",
+      "statement_sha256": "e098ee501a360d5e43673ca21b785e1f5b9ae9c2d6baf11552112f1b902c9728"
+    },
+    {
+      "name": "HadwigerNelson.golomb10_indepNum_eq_4",
+      "statement": "(∀ (I : Finset (Fin 10)), HadwigerNelson.IsIndepSet HadwigerNelson.GolombG10Spec I → I.card ≤ 4) ∧ ∃ (I : Finset (Fin 10)), HadwigerNelson.IsIndepSet HadwigerNelson.GolombG10Spec I ∧ I.card = 4",
+      "statement_sha256": "d8748fa8cacac3fea852c93c8a76c637413f4433434b5622139be3dd7920ef00"
+    },
+    {
+      "name": "HadwigerNelson.hasFractionalChromaticNumber_of_primal_dual",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} {q : ℚ} (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = q → ∀ (dq : HadwigerNelson.FractionalClique G), dq.totalWeight = q → HadwigerNelson.HasFractionalChromaticNumber G q",
+      "statement_sha256": "023385e8374fa19d8fb047197f0a124a19a186a6d63661d0dd04ed96172b8d02"
+    },
+    {
+      "name": "HadwigerNelson.hasFractionalChromaticNumber_unique",
+      "statement": "∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {q₁ q₂ : ℚ}, HadwigerNelson.HasFractionalChromaticNumber G q₁ → HadwigerNelson.HasFractionalChromaticNumber G q₂ → q₁ = q₂",
+      "statement_sha256": "17f91106d23e4e24da2dbbaf18b98e1833baba23c4d52d9dff78c2a7fda00be7"
+    },
+    {
+      "name": "HadwigerNelson.k_plane_four_colorable_spec",
+      "statement": "∃ (c : (ℚ × ℚ × ℚ × ℚ) × ℚ × ℚ × ℚ × ℚ → Fin 4), ∀ (p q : (ℚ × ℚ × ℚ × ℚ) × ℚ × ℚ × ℚ × ℚ), HadwigerNelson.biquadSqDist p q = (1, 0, 0, 0) → c p ≠ c q",
+      "statement_sha256": "9d7d73630ed81a9c258eea141e84038ac104ab9cbf2bae36dd48e6c2da4481ac"
+    },
+    {
+      "name": "HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact",
+      "statement": "∀ (d : Option (ZMod 7)), (∀ (I : Finset (ZMod 49 × ZMod 7)), HadwigerNelson.IsIndepSet (HadwigerNelson.Mod49QuotGraph d) I → I.card ≤ 98) ∧ (∃ (I : Finset (ZMod 49 × ZMod 7)), HadwigerNelson.IsIndepSet (HadwigerNelson.Mod49QuotGraph d) I ∧ I.card = 98) ∧ HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.Mod49QuotGraph d) (7 / 2)",
+      "statement_sha256": "d098c77e7a2530578e38d7b7047664ea3db47f8e49b20c93a5cb2e62ab764086"
+    },
+    {
+      "name": "HadwigerNelson.mod49_quot_blowup_classification",
+      "statement": "∀ (d : Option (ZMod 7)), d = some 2 ∨ d = some 3 ∨ d = some 4 ∨ d = some 5 → (∀ (u v : ZMod 49 × ZMod 7), (HadwigerNelson.Mod49QuotGraph d).Adj u v ↔ (HadwigerNelson.UDPrimeGraph 7).Adj (HadwigerNelson.mod49QuotToMod7 d u) (HadwigerNelson.mod49QuotToMod7 d v)) ∧ (∀ (q : ZMod 7 × ZMod 7), {u : ZMod 49 × ZMod 7 | HadwigerNelson.mod49QuotToMod7 d u = q}.card = 7) ∧ (∀ (u : ZMod 49 × ZMod 7), ∃ (S : Finset (ZMod 49 × ZMod 7)), S.card = 56 ∧ ∀ (v : ZMod 49 × ZMod 7), v ∈ S ↔ (HadwigerNelson.Mod49QuotGraph d).Adj u v) ∧ HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.Mod49QuotGraph d) (7 / 2)",
+      "statement_sha256": "eaebb1c6dbd123e9d94f279bf68ae59c93b72f7bcdcd1c8f4315b338622cd926"
+    },
+    {
+      "name": "HadwigerNelson.mod49_quot_exceptional_iso_q10",
+      "statement": "∀ (d : Option (ZMod 7)), d = none ∨ d = some 0 ∨ d = some 1 ∨ d = some 6 → Nonempty (HadwigerNelson.Mod49QuotGraph none ≃g HadwigerNelson.Mod49QuotGraph d) ∧ (∀ (u : ZMod 49 × ZMod 7), ∃ (S : Finset (ZMod 49 × ZMod 7)), S.card = 44 ∧ ∀ (v : ZMod 49 × ZMod 7), v ∈ S ↔ (HadwigerNelson.Mod49QuotGraph d).Adj u v) ∧ ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.Mod49QuotGraph d)), fc.totalWeight = 7 / 2",
+      "statement_sha256": "b4472196fe77d7326db44430e303b85da0512496a2094f1187f81936d5050c88"
+    },
+    {
+      "name": "HadwigerNelson.mrvzG27_induced_in_biquad_real",
+      "statement": "∃ (pts : Fin 27 → ℝ × ℝ), (∀ (v : Fin 27), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.MRVZG27Spec pts",
+      "statement_sha256": "e7b794da926ddebe2882bf0c717d4f29a2fe4b5e5a1935262e6db62cc77707ff"
+    },
+    {
+      "name": "HadwigerNelson.mrvzG27_three_colorable_and_chi_f_three",
+      "statement": "(∃ (c : Fin 27 → Fin 3), ∀ (u v : Fin 27), HadwigerNelson.MRVZG27Spec.Adj u v → c u ≠ c v) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.MRVZG27Spec 3",
+      "statement_sha256": "77796822f015bf3bfc354dc6894eeb3354e340dab5aa15d1ed80e4a59fda4752"
+    },
+    {
+      "name": "HadwigerNelson.multiSpindle_chi_f_exact_spec",
+      "statement": "∀ (m : ℕ), 1 ≤ m → HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.MultiSpindleSpec m) (7 / 2)",
+      "statement_sha256": "97e9d5d7b4ec5ecfa8bef39931620bffad3bb529aef4959364487f8848d39810"
+    },
+    {
+      "name": "HadwigerNelson.no_unit_triangle_in_Q_sqrt11_spec",
+      "statement": "∀ (p q r : (ℚ × ℚ) × ℚ × ℚ), HadwigerNelson.quadSqDist 11 p q = (1, 0) → HadwigerNelson.quadSqDist 11 p r = (1, 0) → HadwigerNelson.quadSqDist 11 q r ≠ (1, 0)",
+      "statement_sha256": "9900a255861084f9340c5d1a41291bfce5faa76be4a1877febb42b3240e0de9d"
+    },
+    {
+      "name": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V ≤ 9 → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = 7 / 2",
+      "statement_sha256": "395b8773581a4ca85d5dd4ac9c69a20eb648cd7396213ba5f54c8701cf3e8073"
+    },
+    {
+      "name": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V = 7 → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = 7 / 2",
+      "statement_sha256": "6b01612da5fff329353e499586e19a226363202fb3c40a78c3c81158cd119d8f"
+    },
+    {
+      "name": "HadwigerNelson.planar_udg_chi_f_le_three_of_le_six",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V ≤ 6 → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = 3",
+      "statement_sha256": "07ec014a5bc6819894152b85f3ea08fd71d966629b1c20564303bc67c196eb6a"
+    },
+    {
+      "name": "HadwigerNelson.q_plane_two_colorable",
+      "statement": "∃ (c : ℚ × ℚ → Fin 2), ∀ (p q : ℚ × ℚ), HadwigerNelson.sqDist p q = 1 → c p ≠ c q",
+      "statement_sha256": "7f41fd5a3a84fcb707dd258b9c063da42d6119212e578ad99168d5b8b43f026f"
+    },
+    {
+      "name": "HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {G : SimpleGraph V} (pts : V → (ℚ × ℚ) × ℚ × ℚ), Function.Injective pts → (∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist 11 (pts u) (pts v) = (1, 0)) → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = 7 / 2",
+      "statement_sha256": "8d34db23964a52e509be1ab8359900144773cb8b46399a19ca08a80a88aaad6c"
+    },
+    {
+      "name": "HadwigerNelson.q_sqrt33_plane_two_colorable_spec",
+      "statement": "∃ (c : (ℚ × ℚ) × ℚ × ℚ → Fin 2), ∀ (p q : (ℚ × ℚ) × ℚ × ℚ), HadwigerNelson.quadSqDist 33 p q = (1, 0) → c p ≠ c q",
+      "statement_sha256": "7180adcf1cc860ce51d303614d4cb822567a71c5e54b543a1947253b41b29dc1"
+    },
+    {
+      "name": "HadwigerNelson.q_sqrt3_plane_three_colorable_spec",
+      "statement": "∃ (c : (ℚ × ℚ) × ℚ × ℚ → Fin 3), ∀ (p q : (ℚ × ℚ) × ℚ × ℚ), HadwigerNelson.quadSqDist 3 p q = (1, 0) → c p ≠ c q",
+      "statement_sha256": "27c26d7fefdbc75f147a50e83ed965200414780da7a728aabafedcbfaf768616"
+    },
+    {
+      "name": "HadwigerNelson.q_sqrt_d_plane_hom_ud7_spec",
+      "statement": "∀ (d t : ℤ), 7 ∣ t ^ 2 - d → ¬7 ∣ t → ∃ (Φ : (ℚ × ℚ) × ℚ × ℚ → ZMod 7 × ZMod 7), ∀ (p q : (ℚ × ℚ) × ℚ × ℚ), HadwigerNelson.quadSqDist d p q = (1, 0) → (HadwigerNelson.UDPrimeGraph 7).Adj (Φ p) (Φ q)",
+      "statement_sha256": "1e6edabbc4917a68178d0417e88ea9b11bccb134b654d0ef8967fa61f5c29df3"
+    },
+    {
+      "name": "HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {G : SimpleGraph V} (d t : ℤ), 7 ∣ t ^ 2 - d → ¬7 ∣ t → ∀ (pts : V → (ℚ × ℚ) × ℚ × ℚ), Function.Injective pts → (∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist d (pts u) (pts v) = (1, 0)) → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = 7 / 2",
+      "statement_sha256": "ca034d68b7a753c66ee4397d1380ea775f9b257097037a956e7a989ffea4396f"
+    },
+    {
+      "name": "HadwigerNelson.scomb_torus_div6_le_seven_halves",
+      "statement": "∀ {m k : ℕ}, 6 ∣ m → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m), (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), fc.totalWeight = 7 / 2",
+      "statement_sha256": "59c00693aee9a6dd575b9b52b5056583eb812a154a40c6c3cd4e63ec463c10a5"
+    },
+    {
+      "name": "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap",
+      "statement": "∀ {m k : ℕ}, 3 ≤ m → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) (j₀ : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j₀).1 (caps j₀).2 → ∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), 7 / 2 ≤ fc.totalWeight",
+      "statement_sha256": "26d27aca3c1eeab6a62b9b302df27c68ec8ba40ba8d8d0bc5b31c260a10dea82"
+    },
+    {
+      "name": "HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.SCombTorusMod3Spec (15 / 4)",
+      "statement_sha256": "2f33ad1703d3b7910f70a725ab0178304c89e7ed15afbec1f811cbf50c6adc11"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "statement": "∀ {m k : ℕ}, 3 ∣ m → m % 2 = 1 → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m), (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), fc.totalWeight = (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2)",
+      "statement_sha256": "6da44638915d242b245e25bcb619d9ca834b49a9e50e1202fcc1e9ffd312286b",
+      "statement_typed": "∀ {m k : ℕ}, 3 ∣ m → m % 2 = 1 → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m), (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), fc.totalWeight = (7 * (↑m : ℚ) ^ 2 + 18 * (↑m : ℚ) - 9) / (2 * (↑m : ℚ) ^ 2 + 4 * (↑m : ℚ) - 2)"
+    },
+    {
+      "name": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
+      "statement": "∀ {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n), (∀ (j : Fin k), HadwigerNelson.isTriDiamondStep (core (caps j).2 - core (caps j).1)) → ∀ (j₀ : Fin k) (b c : Fin n), HadwigerNelson.isTriUnitStep (core (caps j₀).1 - core b) → HadwigerNelson.isTriUnitStep (core (caps j₀).1 - core c) → HadwigerNelson.isTriUnitStep (core b - core c) → HadwigerNelson.isTriUnitStep (core b - core (caps j₀).2) → HadwigerNelson.isTriUnitStep (core c - core (caps j₀).2) → HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.SCombSpec core caps) (7 / 2)",
+      "statement_sha256": "3a877c6c0c6c05c5cef0f34cf6f7f4e3603afd274097eaaa0520f32d307f9edf"
+    },
+    {
+      "name": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
+      "statement": "∀ {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n), (∀ (j : Fin k), HadwigerNelson.isTriDiamondStep (core (caps j).2 - core (caps j).1)) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombSpec core caps)), fc.totalWeight = 7 / 2",
+      "statement_sha256": "2aad38d194f2cc448299785c3874652da8809e2e4ec70f8de93408400b927740"
+    },
+    {
+      "name": "HadwigerNelson.spindle_cap_extension_invariant",
+      "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) (col : V → Finset (Fin 7)), HadwigerNelson.HasSevenTwoColoring G col → ∀ {k : ℕ} (caps : Fin k → V × V), (∀ (j : Fin k), (col (caps j).1 ∩ col (caps j).2).card = 1) → ∃ (col' : V ⊕ Fin k × Fin 3 → Finset (Fin 7)), HadwigerNelson.HasSevenTwoColoring (HadwigerNelson.SpindleExtend G caps) col' ∧ (∀ (v : V), col' (Sum.inl v) = col v) ∧ (∀ (j : Fin k), (col' (Sum.inl (caps j).1) ∩ col' (Sum.inr (j, 2))).card = 1) ∧ ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SpindleExtend G caps)), fc.totalWeight = 7 / 2",
+      "statement_sha256": "3b3302f7ebff392d9962cb4b4744dd3c0c974623cc6b0dde793c1a4a712fd03a"
+    },
+    {
+      "name": "HadwigerNelson.torus_m9_ub_eq",
+      "statement": "(7 * 9 ^ 2 + 18 * 9 - 9) / (2 * 9 ^ 2 + 4 * 9 - 2) = 180 / 49",
+      "statement_sha256": "0d6f6798f3accb6a8baa46ef927b4f7e62c669af5145c62d2ae605d97d26b0f7"
+    },
+    {
+      "name": "HadwigerNelson.torus_mod4_alpha_and_even_four_colorable",
+      "statement": "(∀ (I : Finset (Fin 4 × Fin 4)), HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 4)) I → I.card ≤ 4) ∧ (∃ (I : Finset (Fin 4 × Fin 4)), HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 4)) I ∧ I.card = 4) ∧ (∀ {m k : ℕ}, 2 ∣ m → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m), ∃ (c : Fin m × Fin m ⊕ Fin k × Fin 3 → Fin 4), ∀ (u v : Fin m × Fin m ⊕ Fin k × Fin 3), (HadwigerNelson.SCombTorusGraph m k caps).Adj u v → c u ≠ c v) ∧ ∀ {k : ℕ} (caps : Fin k → (Fin 4 × Fin 4) × Fin 4 × Fin 4), HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.SCombTorusGraph 4 k caps) 4",
+      "statement_sha256": "55e6cf9b49f79b70e13bc1b8a9ca62eb17331871dcb7d4e90af78df6abb80c68"
+    },
+    {
+      "name": "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact",
+      "statement": "∀ {k : ℕ} (caps : Fin k → (Fin 5 × Fin 5) × Fin 5 × Fin 5), (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep 5 (caps j).1 (caps j).2) → (∀ (I : Finset (Fin 5 × Fin 5)), HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 5)) I → I.card ≤ 7) ∧ (∃ (I : Finset (Fin 5 × Fin 5)), HadwigerNelson.IsIndepSet (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 5)) I ∧ I.card = 7) ∧ HadwigerNelson.HasFractionalChromaticNumber (SimpleGraph.fromRel (HadwigerNelson.isTorusUnitStep 5)) (25 / 7) ∧ HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.SCombTorusGraph 5 k caps) (25 / 7)",
+      "statement_sha256": "d7ca19995d868ce566b94bbdb2fe0f119e81d459d5ae9d70185c92527093ff9c"
+    },
+    {
+      "name": "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond",
+      "statement": "∀ {m : ℕ} {p q : Fin m × Fin m}, ↑p.1 % 2 = 0 → ↑p.1 + 1 < m → ↑p.2 % 2 = 0 → ↑p.2 + 1 < m → ↑q.1 % 2 = 0 → ↑q.1 + 1 < m → ↑q.2 % 2 = 0 → ↑q.2 + 1 < m → ¬HadwigerNelson.isTorusUnitStep m p q ∧ ¬HadwigerNelson.isTorusDiamondStep m p q",
+      "statement_sha256": "f8db197d3226b661d229ae61697cd4bed5a8a0cbb3996f0a01ba6265e9efd6ca",
+      "statement_typed": "∀ {m : ℕ} {p q : Fin m × Fin m}, (↑p.1 : ℕ) % 2 = 0 → (↑p.1 : ℕ) + 1 < m → (↑p.2 : ℕ) % 2 = 0 → (↑p.2 : ℕ) + 1 < m → (↑q.1 : ℕ) % 2 = 0 → (↑q.1 : ℕ) + 1 < m → (↑q.2 : ℕ) % 2 = 0 → (↑q.2 : ℕ) + 1 < m → ¬HadwigerNelson.isTorusUnitStep m p q ∧ ¬HadwigerNelson.isTorusDiamondStep m p q"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "HadwigerNelson.torus_odd_mult3_ub_bounds",
+      "statement": "∀ (m : ℕ), 9 ≤ m → 7 / 2 < (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2) ∧ (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2) < 15 / 4",
+      "statement_sha256": "e21d3583437a3e8add94aa0df7d609548511130b502a38c056514724e6f0ddb8",
+      "statement_typed": "∀ (m : ℕ), 9 ≤ m → 7 / 2 < (7 * (↑m : ℚ) ^ 2 + 18 * (↑m : ℚ) - 9) / (2 * (↑m : ℚ) ^ 2 + 4 * (↑m : ℚ) - 2) ∧ (7 * (↑m : ℚ) ^ 2 + 18 * (↑m : ℚ) - 9) / (2 * (↑m : ℚ) ^ 2 + 4 * (↑m : ℚ) - 2) < 15 / 4"
+    },
+    {
+      "name": "HadwigerNelson.triLattice_base_sevenTwo_invariant",
+      "statement": "∀ {n : ℕ} (core : Fin n → ℤ × ℤ), ∃ (col : Fin n → Finset (Fin 7)), HadwigerNelson.HasSevenTwoColoring (HadwigerNelson.TriLatticeCoreGraph core) col ∧ ∀ (a d : Fin n), HadwigerNelson.isTriDiamondStep (core d - core a) → (col a ∩ col d).card = 1",
+      "statement_sha256": "086327957800dbdc06e64d7987c3b2629eaf2d5868baeb03295a18cd2d8aa138"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "name": "HadwigerNelson.triLattice_three_colorable",
+      "statement": "∀ {o e₁ e₂ : ℝ × ℝ},\n  e₁.1 ^ 2 + e₁.2 ^ 2 = 1 →\n    e₂.1 ^ 2 + e₂.2 ^ 2 = 1 →\n      (e₁.1 - e₂.1) ^ 2 + (e₁.2 - e₂.2) ^ 2 = 1 →\n        ∃ (c : ℝ × ℝ → Fin 3),\n          ∀ (a₁ b₁ a₂ b₂ : ℤ),\n            have p₁ := (o.1 + ↑a₁ * e₁.1 + ↑b₁ * e₂.1, o.2 + ↑a₁ * e₁.2 + ↑b₁ * e₂.2);\n            have p₂ := (o.1 + ↑a₂ * e₁.1 + ↑b₂ * e₂.1, o.2 + ↑a₂ * e₁.2 + ↑b₂ * e₂.2);\n            HadwigerNelson.sqDist p₁ p₂ = 1 → c p₁ ≠ c p₂",
+      "statement_sha256": "bd51756e1cca3bbbd6845ea72d622205d87f181f49920efd44018a21acf8b524",
+      "statement_typed": "∀ {o e₁ e₂ : ℝ × ℝ},\n  e₁.1 ^ 2 + e₁.2 ^ 2 = 1 →\n    e₂.1 ^ 2 + e₂.2 ^ 2 = 1 →\n      (e₁.1 - e₂.1) ^ 2 + (e₁.2 - e₂.2) ^ 2 = 1 →\n        ∃ (c : ℝ × ℝ → Fin 3),\n          ∀ (a₁ b₁ a₂ b₂ : ℤ),\n            have p₁ := (o.1 + (↑a₁ : ℝ) * e₁.1 + (↑b₁ : ℝ) * e₂.1, o.2 + (↑a₁ : ℝ) * e₁.2 + (↑b₁ : ℝ) * e₂.2);\n            have p₂ := (o.1 + (↑a₂ : ℝ) * e₁.1 + (↑b₂ : ℝ) * e₂.1, o.2 + (↑a₂ : ℝ) * e₁.2 + (↑b₂ : ℝ) * e₂.2);\n            HadwigerNelson.sqDist p₁ p₂ = 1 → c p₁ ≠ c p₂"
+    },
+    {
+      "name": "HadwigerNelson.two_circle_color_class_obstruction_spec",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} {pts : V → ℝ × ℝ}, HadwigerNelson.IsInducedUnitDistanceEmbedding G pts → ∀ (c : G.Coloring (Fin 4)) (dq : HadwigerNelson.FractionalClique G), dq.totalWeight < 4 ∨ dq.totalWeight = 4 ∧ ∀ (i : Fin 4), 3 ≤ {v : V | 0 < dq.y v ∧ c v = i}.card",
+      "statement_sha256": "650f7eccad6e4897f4a9e33cbb43d52ef26c4de9bcaefc0239d1d3c7459b85bc",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} {pts : V → ℝ × ℝ}, HadwigerNelson.IsInducedUnitDistanceEmbedding G pts → ∀ (c : G.Coloring (Fin 4)) (dq : HadwigerNelson.FractionalClique G), dq.totalWeight < 4 ∨ dq.totalWeight = 4 ∧ ∀ (i : Fin 4), 3 ≤ {v : V | 0 < dq.y v ∧ (c : V → Fin 4) v = i}.card"
+    },
+    {
+      "name": "HadwigerNelson.two_circle_n_le_11_strict_lt_four",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → Fintype.card V ≤ 11 → ∀ (cInd : (SimpleGraph.fromRel fun (u v : V) => u ≠ v ∧ HadwigerNelson.sqDist (pts u) (pts v) = 1).Coloring (Fin 4)) (dq : HadwigerNelson.FractionalClique G), dq.totalWeight < 4",
+      "statement_sha256": "bb24b3ed8b26a3b31af3edb799333e5d3f7c261051d80fca313a3faab28c5dca"
+    },
+    {
+      "name": "HadwigerNelson.ud11_alpha_28_and_chi_f_exact",
+      "statement": "(∀ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I → I.card ≤ 28) ∧ (∃ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I ∧ I.card = 28) ∧ HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 11) (121 / 28) ∧ 4 < 121 / 28",
+      "statement_sha256": "9f9deb5d577b777c74c348e52b9a32100d0f0b12c63634ba704f39bdc8bbf3be"
+    },
+    {
+      "name": "HadwigerNelson.ud11_alpha_le_34_and_witness_28",
+      "statement": "(∀ (u : ZMod 11 × ZMod 11), ∃ (S : Finset (ZMod 11 × ZMod 11)), S.card = 12 ∧ ∀ (v : ZMod 11 × ZMod 11), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 11).Adj u v) ∧ (∀ (u v : ZMod 11 × ZMod 11), ∃ (φ : HadwigerNelson.UDPrimeGraph 11 ≃g HadwigerNelson.UDPrimeGraph 11), φ u = v) ∧ (∀ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I → I.card ≤ 34) ∧ (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 11)), 121 / 34 ≤ fc.totalWeight) ∧ 7 / 2 < 121 / 34 ∧ ∃ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I ∧ I.card = 28",
+      "statement_sha256": "02da0445471a4085b4440741b35aa0d5f39119f9350dc63b028d584d8c862a17",
+      "statement_typed": "(∀ (u : ZMod 11 × ZMod 11), ∃ (S : Finset (ZMod 11 × ZMod 11)), S.card = 12 ∧ ∀ (v : ZMod 11 × ZMod 11), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 11).Adj u v) ∧ (∀ (u v : ZMod 11 × ZMod 11), ∃ (φ : HadwigerNelson.UDPrimeGraph 11 ≃g HadwigerNelson.UDPrimeGraph 11), (φ : ZMod 11 × ZMod 11 → ZMod 11 × ZMod 11) u = v) ∧ (∀ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I → I.card ≤ 34) ∧ (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 11)), 121 / 34 ≤ fc.totalWeight) ∧ 7 / 2 < 121 / 34 ∧ ∃ (I : Finset (ZMod 11 × ZMod 11)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 11) I ∧ I.card = 28"
+    },
+    {
+      "name": "HadwigerNelson.ud19_alpha_le_99_spec",
+      "statement": "∀ (I : Finset (ZMod 19 × ZMod 19)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 19) I → I.card ≤ 99",
+      "statement_sha256": "ce9d838798ec69354e12fe0ca48ed47302fe49333e49991eab01f07d8671924c"
+    },
+    {
+      "name": "HadwigerNelson.ud19_chi_f_ge_361_99_spec",
+      "statement": "∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 19)), 361 / 99 ≤ fc.totalWeight ∧ 7 / 2 < 361 / 99",
+      "statement_sha256": "05a2ef847f56cdb6790d0d930df7f35e1c8ed95d10560c24fb6ffd31b6fd3445"
+    },
+    {
+      "name": "HadwigerNelson.ud19_regular_and_vertex_transitive",
+      "statement": "(∀ (u : ZMod 19 × ZMod 19), ∃ (S : Finset (ZMod 19 × ZMod 19)), S.card = 20 ∧ ∀ (v : ZMod 19 × ZMod 19), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 19).Adj u v) ∧ ∀ (u v : ZMod 19 × ZMod 19), ∃ (φ : HadwigerNelson.UDPrimeGraph 19 ≃g HadwigerNelson.UDPrimeGraph 19), φ u = v",
+      "statement_sha256": "bd295c027900394420edfccbbc93a83149e23338e31fb2c5b7cb738a6efac414",
+      "statement_typed": "(∀ (u : ZMod 19 × ZMod 19), ∃ (S : Finset (ZMod 19 × ZMod 19)), S.card = 20 ∧ ∀ (v : ZMod 19 × ZMod 19), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 19).Adj u v) ∧ ∀ (u v : ZMod 19 × ZMod 19), ∃ (φ : HadwigerNelson.UDPrimeGraph 19 ≃g HadwigerNelson.UDPrimeGraph 19), (φ : ZMod 19 × ZMod 19 → ZMod 19 × ZMod 19) u = v"
+    },
+    {
+      "name": "HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4",
+      "statement": "(∃ (I : Finset (ZMod 19 × ZMod 19)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 19) I ∧ I.card = 76) ∧ ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 19)), fc.totalWeight = 19 / 4",
+      "statement_sha256": "a28e697a580e6d1d272297559340927e4715012cf4e3de7c99519a456f71d179"
+    },
+    {
+      "name": "HadwigerNelson.ud23_alpha_le_131_and_gt_four",
+      "statement": "(∀ (u : ZMod 23 × ZMod 23), ∃ (S : Finset (ZMod 23 × ZMod 23)), S.card = 24 ∧ ∀ (v : ZMod 23 × ZMod 23), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 23).Adj u v) ∧ (∀ (u v : ZMod 23 × ZMod 23), ∃ (φ : HadwigerNelson.UDPrimeGraph 23 ≃g HadwigerNelson.UDPrimeGraph 23), φ u = v) ∧ (∀ (I : Finset (ZMod 23 × ZMod 23)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 23) I → I.card ≤ 131) ∧ (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 23)), 529 / 131 ≤ fc.totalWeight) ∧ 4 < 529 / 131",
+      "statement_sha256": "3436945383092e8ed7c9d3f7afa02e1304cf047c86bdde7f6b673ecfc2b61ea5",
+      "statement_typed": "(∀ (u : ZMod 23 × ZMod 23), ∃ (S : Finset (ZMod 23 × ZMod 23)), S.card = 24 ∧ ∀ (v : ZMod 23 × ZMod 23), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 23).Adj u v) ∧ (∀ (u v : ZMod 23 × ZMod 23), ∃ (φ : HadwigerNelson.UDPrimeGraph 23 ≃g HadwigerNelson.UDPrimeGraph 23), (φ : ZMod 23 × ZMod 23 → ZMod 23 × ZMod 23) u = v) ∧ (∀ (I : Finset (ZMod 23 × ZMod 23)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 23) I → I.card ≤ 131) ∧ (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 23)), 529 / 131 ≤ fc.totalWeight) ∧ 4 < 529 / 131"
+    },
+    {
+      "name": "HadwigerNelson.ud31_alpha_le_240_and_gt_four",
+      "statement": "(∀ (u : ZMod 31 × ZMod 31), ∃ (S : Finset (ZMod 31 × ZMod 31)), S.card = 32 ∧ ∀ (v : ZMod 31 × ZMod 31), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 31).Adj u v) ∧ (∀ (u v : ZMod 31 × ZMod 31), ∃ (φ : HadwigerNelson.UDPrimeGraph 31 ≃g HadwigerNelson.UDPrimeGraph 31), φ u = v) ∧ (∀ (I : Finset (ZMod 31 × ZMod 31)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 31) I → I.card ≤ 240) ∧ (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 31)), 961 / 240 ≤ fc.totalWeight) ∧ 4 < 961 / 240",
+      "statement_sha256": "f803bbd1136d7cba673fd267d92387a82f83e01bd9dc24350d9ac070fc726672",
+      "statement_typed": "(∀ (u : ZMod 31 × ZMod 31), ∃ (S : Finset (ZMod 31 × ZMod 31)), S.card = 32 ∧ ∀ (v : ZMod 31 × ZMod 31), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 31).Adj u v) ∧ (∀ (u v : ZMod 31 × ZMod 31), ∃ (φ : HadwigerNelson.UDPrimeGraph 31 ≃g HadwigerNelson.UDPrimeGraph 31), (φ : ZMod 31 × ZMod 31 → ZMod 31 × ZMod 31) u = v) ∧ (∀ (I : Finset (ZMod 31 × ZMod 31)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 31) I → I.card ≤ 240) ∧ (∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.UDPrimeGraph 31)), 961 / 240 ≤ fc.totalWeight) ∧ 4 < 961 / 240"
+    },
+    {
+      "name": "HadwigerNelson.ud3_chi_f_exact_spec",
+      "statement": "(∀ (u : ZMod 3 × ZMod 3), ∃ (S : Finset (ZMod 3 × ZMod 3)), S.card = 4 ∧ ∀ (v : ZMod 3 × ZMod 3), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 3).Adj u v) ∧ (∀ (u v : ZMod 3 × ZMod 3), ∃ (φ : HadwigerNelson.UDPrimeGraph 3 ≃g HadwigerNelson.UDPrimeGraph 3), φ u = v) ∧ HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 3) 3",
+      "statement_sha256": "097df82889d8c8dfdf176edd861093314a76fbd22c0a5fb1121b44851e9ce0f5",
+      "statement_typed": "(∀ (u : ZMod 3 × ZMod 3), ∃ (S : Finset (ZMod 3 × ZMod 3)), S.card = 4 ∧ ∀ (v : ZMod 3 × ZMod 3), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 3).Adj u v) ∧ (∀ (u v : ZMod 3 × ZMod 3), ∃ (φ : HadwigerNelson.UDPrimeGraph 3 ≃g HadwigerNelson.UDPrimeGraph 3), (φ : ZMod 3 × ZMod 3 → ZMod 3 × ZMod 3) u = v) ∧ HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 3) 3"
+    },
+    {
+      "name": "HadwigerNelson.ud7_alpha_le_14_spec",
+      "statement": "∀ (I : Finset (ZMod 7 × ZMod 7)), HadwigerNelson.IsIndepSet (HadwigerNelson.UDPrimeGraph 7) I → I.card ≤ 14",
+      "statement_sha256": "d3844e764070f0d3c1b612cf9b73c326934522643959c3806177ea5a60986162"
+    },
+    {
+      "name": "HadwigerNelson.ud7_chi_f_exact_spec",
+      "statement": "HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.UDPrimeGraph 7) (7 / 2)",
+      "statement_sha256": "6d960c5dc2ac9c222c9824ec6eca839555971e87c92fe1d99937974d690eb34d"
+    },
+    {
+      "name": "HadwigerNelson.ud7_regular_and_vertex_transitive",
+      "statement": "(∀ (u : ZMod 7 × ZMod 7), ∃ (S : Finset (ZMod 7 × ZMod 7)), S.card = 8 ∧ ∀ (v : ZMod 7 × ZMod 7), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 7).Adj u v) ∧ (∀ (u v : ZMod 7 × ZMod 7), ∃ (φ : HadwigerNelson.UDPrimeGraph 7 ≃g HadwigerNelson.UDPrimeGraph 7), φ u = v) ∧ ∀ (u v w : ZMod 7 × ZMod 7), (HadwigerNelson.UDPrimeGraph 7).Adj u v → (HadwigerNelson.UDPrimeGraph 7).Adj v w → ¬(HadwigerNelson.UDPrimeGraph 7).Adj u w",
+      "statement_sha256": "452903596be0a5684576a3f9fb0ecfb4397a51cdb9203441cd90770443c77bc5",
+      "statement_typed": "(∀ (u : ZMod 7 × ZMod 7), ∃ (S : Finset (ZMod 7 × ZMod 7)), S.card = 8 ∧ ∀ (v : ZMod 7 × ZMod 7), v ∈ S ↔ (HadwigerNelson.UDPrimeGraph 7).Adj u v) ∧ (∀ (u v : ZMod 7 × ZMod 7), ∃ (φ : HadwigerNelson.UDPrimeGraph 7 ≃g HadwigerNelson.UDPrimeGraph 7), (φ : ZMod 7 × ZMod 7 → ZMod 7 × ZMod 7) u = v) ∧ ∀ (u v w : ZMod 7 × ZMod 7), (HadwigerNelson.UDPrimeGraph 7).Adj u v → (HadwigerNelson.UDPrimeGraph 7).Adj v w → ¬(HadwigerNelson.UDPrimeGraph 7).Adj u w"
+    },
+    {
+      "name": "HadwigerNelson.udg_k23_free",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → HadwigerNelson.K23Free G",
+      "statement_sha256": "1face78e7018db78b1b4a5695a138e310f42616769fd0ee75e047b4ce485ae75"
+    },
+    {
+      "name": "HadwigerNelson.udg_k4_free",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → HadwigerNelson.K4Free G",
+      "statement_sha256": "4a426510259f6542c73e0fd3912fb51ab78e5847b4e34e17849a2f9be70acabf"
+    },
+    {
+      "name": "HadwigerNelson.udg_w5_free",
+      "statement": "∀ {V : Type u_1} {G : SimpleGraph V} {pts : V → ℝ × ℝ}, HadwigerNelson.IsUnitDistanceEmbedding G pts → HadwigerNelson.W5Free G",
+      "statement_sha256": "ce2647e35a3346ffaa36678a3cb129b982b8c150fc4115d179f1df405bbe5885"
+    },
+    {
+      "name": "HadwigerNelson.unit_C5_in_Q_sqrt11_and_real",
+      "statement": "(∃ (pts : Fin 5 → (ℚ × ℚ) × ℚ × ℚ), Function.Injective pts ∧ ∀ ⦃u v : Fin 5⦄, u ≠ v → (HadwigerNelson.Cycle5GraphSpec.Adj u v ↔ HadwigerNelson.quadSqDist 11 (pts u) (pts v) = (1, 0))) ∧ ∃ (pts : Fin 5 → ℝ × ℝ), (∀ (v : Fin 5), HadwigerNelson.InQuadField 11 (pts v).1 ∧ HadwigerNelson.InQuadField 11 (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.Cycle5GraphSpec pts",
+      "statement_sha256": "5d7ccb7e3ce8cc11ae1c1d9fcdd88d8145d2219be674655989908da39e245f27"
+    },
+    {
+      "name": "HadwigerNelson.unit_circle_bipartite",
+      "statement": "∀ (v : ℝ × ℝ), ∃ (f : ℝ × ℝ → Fin 2), ∀ (x y : ℝ × ℝ), HadwigerNelson.sqDist x v = 1 → HadwigerNelson.sqDist y v = 1 → HadwigerNelson.sqDist x y = 1 → f x ≠ f y",
+      "statement_sha256": "62ba9f6a96f6840254ba33c7bbefd7d741f6f27637649ac5000d8d49743854f7"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "HadwigerNelson.weil_hoffman_exceeds_four",
+      "statement": "∀ (p : ℕ), 34 ≤ p → 4 < 1 + (↑p + 1) / (2 * √↑p)",
+      "statement_sha256": "6dcbcedc03a28b11dce6648472867b05e030e05dd6253f2f7119a716c0f9302f",
+      "statement_typed": "∀ (p : ℕ), 34 ≤ p → 4 < 1 + ((↑p : ℝ) + 1) / (2 * √(↑p : ℝ))"
+    },
+    {
+      "name": "HadwigerNelson.weil_hoffman_int_threshold",
+      "statement": "∀ (p : ℕ), 34 ≤ p → 36 * p < (p + 1) ^ 2",
+      "statement_sha256": "72f3ed67eaed1e277271ae49bff15c82e425c590630eeb0b51394e379e6c7584"
+    }
+  ]
+}

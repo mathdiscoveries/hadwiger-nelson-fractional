@@ -1,0 +1,1248 @@
+{
+  "schema_version": 2,
+  "target": "HadwigerNelson",
+  "spec_module": "Challenge",
+  "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
+  "auditors": [
+    {
+      "round": 1,
+      "date": "2026-12-03",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "locked_sandbox": true
+    }
+  ],
+  "scope": {
+    "unit": "numbered canonical claim",
+    "total_claims": 75,
+    "compared_theorems": 73,
+    "exact": 73,
+    "weaker": 0,
+    "different": 0,
+    "unformalized": 2,
+    "public_definitions": 75,
+    "kernel_footguns": 47,
+    "spec_footguns": 56,
+    "nonvacuity_witnesses": 39,
+    "affirmative_tests": 73,
+    "negative_tests": 73,
+    "sanity_theorems": 185,
+    "axiom_reports": 1155
+  },
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "id": "C01",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `SimpleGraph V` `G`, every `fc : FractionalColoring G`, and every `dq : FractionalClique G`, we have `dq.totalWeight ≤ fc.totalWeight`.",
+      "lean_theorem": "HadwigerNelson.fractional_weak_duality",
+      "lean_statement_sha256": "f627141666d872790f2a753cb67246d335d860373ed6f95d2eb73f5032aa9184",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 6,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.fractional_weak_duality_nonvacuous"
+    },
+    {
+      "id": "C02",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, and every `q : ℚ`, if `fc : FractionalColoring G` has `fc.totalWeight = q` and `dq : FractionalClique G` has `dq.totalWeight = q`, then `HasFractionalChromaticNumber G q`.",
+      "lean_theorem": "HadwigerNelson.hasFractionalChromaticNumber_of_primal_dual",
+      "lean_statement_sha256": "023385e8374fa19d8fb047197f0a124a19a186a6d63661d0dd04ed96172b8d02",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 9,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.hasFractionalChromaticNumber_of_primal_dual_nonvacuous"
+    },
+    {
+      "id": "C03",
+      "informal_statement": "For every type `V` with `[DecidableEq V]`, every `G : SimpleGraph V`, and all `q₁, q₂ : ℚ`, if `HasFractionalChromaticNumber G q₁` and `HasFractionalChromaticNumber G q₂`, then `q₁ = q₂`.",
+      "lean_theorem": "HadwigerNelson.hasFractionalChromaticNumber_unique",
+      "lean_statement_sha256": "17f91106d23e4e24da2dbbaf18b98e1833baba23c4d52d9dff78c2a7fda00be7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 7,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.hasFractionalChromaticNumber_unique_nonvacuous"
+    },
+    {
+      "id": "C04",
+      "informal_statement": "For every finite type `V` with `[DecidableEq V]` and `[Fintype V]`, every `G : SimpleGraph V` with `[DecidableRel G.Adj]`, every vertex `v₀ : V` with `G.degree v₀ ≤ 2`, and every `fc : FractionalColoring (G.induce {v : V | v ≠ v₀})`, there exists `fc' : FractionalColoring G` with `fc'.totalWeight = max 3 fc.totalWeight`.",
+      "lean_theorem": "HadwigerNelson.degree_two_deletion_invariance",
+      "lean_statement_sha256": "5e8c6c658ecc6e94724f652009cf6ea1c9291292c6451defca28edc117b15914",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 8,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.degree_two_deletion_invariance_nonvacuous",
+      "audit_note": "Upper-bound transfer only (existence of a 7/2 coloring); the companion claim list words it as an upper bound."
+    },
+    {
+      "id": "C05",
+      "informal_statement": "For any additive abelian groups `A, H`, any additive subgroup `S : AddSubgroup A`, and any additive homomorphism `φ : S →+ H`, there exists `Φ : A → H` such that for all `x, y : A` with `h : x - y ∈ S`, `Φ x - Φ y = φ ⟨x - y, h⟩`.",
+      "lean_theorem": "HadwigerNelson.exists_coset_shift_map",
+      "lean_statement_sha256": "548d99826da067bc252a5d2f62c31bab049da37958756cc08bd14cf9a8cac75d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 6,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous",
+      "audit_note": "The map is an arbitrary function on cosets, as stated."
+    },
+    {
+      "id": "C06",
+      "informal_statement": "There exists a 2-coloring `c : (ℚ × ℚ) → Fin 2` such that for all `p, q : ℚ × ℚ`, `sqDist p q = 1 → c p ≠ c q`.",
+      "lean_theorem": "HadwigerNelson.q_plane_two_colorable",
+      "lean_statement_sha256": "7f41fd5a3a84fcb707dd258b9c063da42d6119212e578ad99168d5b8b43f026f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C07",
+      "informal_statement": "There exists a 2-coloring `c : ((ℚ × ℚ) × (ℚ × ℚ)) → Fin 2` such that for all `p, q : (ℚ × ℚ) × (ℚ × ℚ)`, `quadSqDist 33 p q = (1, 0) → c p ≠ c q`.",
+      "lean_theorem": "HadwigerNelson.q_sqrt33_plane_two_colorable_spec",
+      "lean_statement_sha256": "7180adcf1cc860ce51d303614d4cb822567a71c5e54b543a1947253b41b29dc1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C08",
+      "informal_statement": "There exists a 3-coloring `c : ((ℚ × ℚ) × (ℚ × ℚ)) → Fin 3` such that for all `p, q : (ℚ × ℚ) × (ℚ × ℚ)`, `quadSqDist 3 p q = (1, 0) → c p ≠ c q`.",
+      "lean_theorem": "HadwigerNelson.q_sqrt3_plane_three_colorable_spec",
+      "lean_statement_sha256": "27c26d7fefdbc75f147a50e83ed965200414780da7a728aabafedcbfaf768616",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C09",
+      "informal_statement": "There exists a 4-coloring `c : ((ℚ × ℚ × ℚ × ℚ) × (ℚ × ℚ × ℚ × ℚ)) → Fin 4` such that for all `p, q`, `biquadSqDist p q = (1, 0, 0, 0) → c p ≠ c q`.",
+      "lean_theorem": "HadwigerNelson.k_plane_four_colorable_spec",
+      "lean_statement_sha256": "9d7d73630ed81a9c258eea141e84038ac104ab9cbf2bae36dd48e6c2da4481ac",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C10",
+      "informal_statement": "There exists `pts : Fin 27 → ℝ × ℝ` such that every vertex `v : Fin 27` satisfies `InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding MRVZG27Spec pts`.",
+      "lean_theorem": "HadwigerNelson.mrvzG27_induced_in_biquad_real",
+      "lean_statement_sha256": "e7b794da926ddebe2882bf0c717d4f29a2fe4b5e5a1935262e6db62cc77707ff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C11",
+      "informal_statement": "There exists a proper 3-coloring `c : Fin 27 → Fin 3` of `MRVZG27Spec` (`∀ u v, MRVZG27Spec.Adj u v → c u ≠ c v`), and `HasFractionalChromaticNumber MRVZG27Spec 3`.",
+      "lean_theorem": "HadwigerNelson.mrvzG27_three_colorable_and_chi_f_three",
+      "lean_statement_sha256": "77796822f015bf3bfc354dc6894eeb3354e340dab5aa15d1ed80e4a59fda4752",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C12",
+      "informal_statement": "`UDPrimeGraph 7` on `ZMod 7 × ZMod 7` is 8-regular (`∀ u, ∃ S, S.card = 8 ∧ ∀ v, v ∈ S ↔ (UDPrimeGraph 7).Adj u v`), vertex-transitive (`∀ u v, ∃ φ : UDPrimeGraph 7 ≃g UDPrimeGraph 7, φ u = v`), and triangle-free (`∀ u v w, Adj u v → Adj v w → ¬ Adj u w`).",
+      "lean_theorem": "HadwigerNelson.ud7_regular_and_vertex_transitive",
+      "lean_statement_sha256": "452903596be0a5684576a3f9fb0ecfb4397a51cdb9203441cd90770443c77bc5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C13",
+      "informal_statement": "For every `I : Finset (ZMod 7 × ZMod 7)`, if `IsIndepSet (UDPrimeGraph 7) I`, then `I.card ≤ 14`.",
+      "lean_theorem": "HadwigerNelson.ud7_alpha_le_14_spec",
+      "lean_statement_sha256": "d3844e764070f0d3c1b612cf9b73c326934522643959c3806177ea5a60986162",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.ud7_alpha_le_14_spec_nonvacuous"
+    },
+    {
+      "id": "C14",
+      "informal_statement": "`HasFractionalChromaticNumber (UDPrimeGraph 7) (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.ud7_chi_f_exact_spec",
+      "lean_statement_sha256": "6d960c5dc2ac9c222c9824ec6eca839555971e87c92fe1d99937974d690eb34d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C15",
+      "informal_statement": "For all `d, t : ℤ` satisfying `(7 : ℤ) ∣ t ^ 2 - d` and `¬ (7 : ℤ) ∣ t`, there exists `Φ : ((ℚ × ℚ) × (ℚ × ℚ)) → (ZMod 7 × ZMod 7)` such that for all `p, q`, `quadSqDist d p q = (1, 0) → (UDPrimeGraph 7).Adj (Φ p) (Φ q)`.",
+      "lean_theorem": "HadwigerNelson.q_sqrt_d_plane_hom_ud7_spec",
+      "lean_statement_sha256": "1e6edabbc4917a68178d0417e88ea9b11bccb134b654d0ef8967fa61f5c29df3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 4,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt_d_plane_hom_ud7_spec_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, all `d, t : ℤ` with `(7 : ℤ) ∣ t ^ 2 - d` and `¬ (7 : ℤ) ∣ t`, and every injective `pts : V → (ℚ × ℚ) × (ℚ × ℚ)` satisfying `∀ ⦃u v⦄, G.Adj u v → quadSqDist d (pts u) (pts v) = (1, 0)`, there exists `fc : FractionalColoring G` with `fc.totalWeight = 7 / 2`.",
+      "lean_theorem": "HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec",
+      "lean_statement_sha256": "ca034d68b7a753c66ee4397d1380ea775f9b257097037a956e7a989ffea4396f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 11,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous",
+      "audit_note": "Upper bound only (exists fc of weight 7/2), as worded."
+    },
+    {
+      "id": "C17",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, and every injective `pts : V → (ℚ × ℚ) × (ℚ × ℚ)` satisfying `∀ ⦃u v⦄, G.Adj u v → quadSqDist 11 (pts u) (pts v) = (1, 0)`, there exists `fc : FractionalColoring G` with `fc.totalWeight = 7 / 2`.",
+      "lean_theorem": "HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec",
+      "lean_statement_sha256": "8d34db23964a52e509be1ab8359900144773cb8b46399a19ca08a80a88aaad6c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 7,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt11_udg_chi_f_le_seven_halves_spec_nonvacuous",
+      "audit_note": "Upper bound only (exists fc of weight 7/2), as worded."
+    },
+    {
+      "id": "C18",
+      "informal_statement": "For all `p, q, r : (ℚ × ℚ) × (ℚ × ℚ)`, if `quadSqDist 11 p q = (1, 0)` and `quadSqDist 11 p r = (1, 0)`, then `quadSqDist 11 q r ≠ (1, 0)`.",
+      "lean_theorem": "HadwigerNelson.no_unit_triangle_in_Q_sqrt11_spec",
+      "lean_statement_sha256": "9900a255861084f9340c5d1a41291bfce5faa76be4a1877febb42b3240e0de9d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 5,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.no_unit_triangle_in_Q_sqrt11_spec_nonvacuous"
+    },
+    {
+      "id": "C19",
+      "informal_statement": "Both (1) there exists an injective `pts : Fin 5 → (ℚ × ℚ) × (ℚ × ℚ)` such that for all `u ≠ v : Fin 5`, `Cycle5GraphSpec.Adj u v ↔ quadSqDist 11 (pts u) (pts v) = (1, 0)`, and (2) there exists `pts : Fin 5 → ℝ × ℝ` with `∀ v, InQuadField 11 (pts v).1 ∧ InQuadField 11 (pts v).2` and `IsInducedUnitDistanceEmbedding Cycle5GraphSpec pts`.",
+      "lean_theorem": "HadwigerNelson.unit_C5_in_Q_sqrt11_and_real",
+      "lean_statement_sha256": "5d7ccb7e3ce8cc11ae1c1d9fcdd88d8145d2219be674655989908da39e245f27",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C20",
+      "informal_statement": "`HasFractionalChromaticNumber Cycle5GraphSpec (5 / 2)`.",
+      "lean_theorem": "HadwigerNelson.cycle5_chi_f_exact_spec",
+      "lean_statement_sha256": "1ac4eff33464a3669b0a8db835016b5cdf1099c4f7b8fe14f6c6b02b9c5262cb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C21",
+      "informal_statement": "`UDPrimeGraph 3` on `ZMod 3 × ZMod 3` is 4-regular (`∀ u, ∃ S, S.card = 4 ∧ ∀ v, v ∈ S ↔ Adj u v`), vertex-transitive (`∀ u v, ∃ φ : UDPrimeGraph 3 ≃g UDPrimeGraph 3, φ u = v`), and satisfies `HasFractionalChromaticNumber (UDPrimeGraph 3) 3`.",
+      "lean_theorem": "HadwigerNelson.ud3_chi_f_exact_spec",
+      "lean_statement_sha256": "097df82889d8c8dfdf176edd861093314a76fbd22c0a5fb1121b44851e9ce0f5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C22",
+      "informal_statement": "`UDPrimeGraph 11` on `ZMod 11 × ZMod 11` is 12-regular and vertex-transitive, every independent set `I` satisfies `I.card ≤ 34`, every `fc : FractionalColoring (UDPrimeGraph 11)` satisfies `(121 : ℚ) / 34 ≤ fc.totalWeight`, `(7 : ℚ) / 2 < 121 / 34`, and there exists an independent set `I` of `UDPrimeGraph 11` with `I.card = 28`.",
+      "lean_theorem": "HadwigerNelson.ud11_alpha_le_34_and_witness_28",
+      "lean_statement_sha256": "02da0445471a4085b4440741b35aa0d5f39119f9350dc63b028d584d8c862a17",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Lower bound 121/34 plus an independent set of size 28; no exact value claimed here (exact value is C71)."
+    },
+    {
+      "id": "C23",
+      "informal_statement": "`UDPrimeGraph 19` on `ZMod 19 × ZMod 19` is 20-regular (`∀ u, ∃ S, S.card = 20 ∧ ∀ v, v ∈ S ↔ Adj u v`) and vertex-transitive (`∀ u v, ∃ φ : UDPrimeGraph 19 ≃g UDPrimeGraph 19, φ u = v`).",
+      "lean_theorem": "HadwigerNelson.ud19_regular_and_vertex_transitive",
+      "lean_statement_sha256": "bd295c027900394420edfccbbc93a83149e23338e31fb2c5b7cb738a6efac414",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C24",
+      "informal_statement": "For every `I : Finset (ZMod 19 × ZMod 19)`, if `IsIndepSet (UDPrimeGraph 19) I`, then `I.card ≤ 99`.",
+      "lean_theorem": "HadwigerNelson.ud19_alpha_le_99_spec",
+      "lean_statement_sha256": "ce9d838798ec69354e12fe0ca48ed47302fe49333e49991eab01f07d8671924c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.ud19_alpha_le_99_spec_nonvacuous"
+    },
+    {
+      "id": "C25",
+      "informal_statement": "For every `fc : FractionalColoring (UDPrimeGraph 19)`, `(361 : ℚ) / 99 ≤ fc.totalWeight ∧ (7 : ℚ) / 2 < 361 / 99`.",
+      "lean_theorem": "HadwigerNelson.ud19_chi_f_ge_361_99_spec",
+      "lean_statement_sha256": "05a2ef847f56cdb6790d0d930df7f35e1c8ed95d10560c24fb6ffd31b6fd3445",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 1,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.ud19_chi_f_ge_361_99_spec_nonvacuous",
+      "audit_note": "Lower bound only; public docs give 361/99 <= chi_f <= 19/4."
+    },
+    {
+      "id": "C26",
+      "informal_statement": "`UDPrimeGraph 23` on `ZMod 23 × ZMod 23` is 24-regular and vertex-transitive, every independent set `I` satisfies `I.card ≤ 131`, every `fc : FractionalColoring (UDPrimeGraph 23)` satisfies `(529 : ℚ) / 131 ≤ fc.totalWeight`, and `(4 : ℚ) < 529 / 131`.",
+      "lean_theorem": "HadwigerNelson.ud23_alpha_le_131_and_gt_four",
+      "lean_statement_sha256": "3436945383092e8ed7c9d3f7afa02e1304cf047c86bdde7f6b673ecfc2b61ea5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Lower bound only (> 4), as worded."
+    },
+    {
+      "id": "C27",
+      "informal_statement": "`UDPrimeGraph 31` on `ZMod 31 × ZMod 31` is 32-regular and vertex-transitive, every independent set `I` satisfies `I.card ≤ 240`, every `fc : FractionalColoring (UDPrimeGraph 31)` satisfies `(961 : ℚ) / 240 ≤ fc.totalWeight`, and `(4 : ℚ) < 961 / 240`.",
+      "lean_theorem": "HadwigerNelson.ud31_alpha_le_240_and_gt_four",
+      "lean_statement_sha256": "f803bbd1136d7cba673fd267d92387a82f83e01bd9dc24350d9ac070fc726672",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Lower bound only (> 4), as worded."
+    },
+    {
+      "id": "C28",
+      "informal_statement": "For every `p : ℕ` with `34 ≤ p`, `36 * p < (p + 1) ^ 2`.",
+      "lean_theorem": "HadwigerNelson.weil_hoffman_int_threshold",
+      "lean_statement_sha256": "72f3ed67eaed1e277271ae49bff15c82e425c590630eeb0b51394e379e6c7584",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous",
+      "audit_note": "Pure arithmetic threshold; sharp at p = 34 (1188 > 1156 at p = 33, 1224 < 1225 at p = 34)."
+    },
+    {
+      "id": "C29",
+      "informal_statement": "For every `p : ℕ` with `34 ≤ p`, `(4 : ℝ) < 1 + ((p : ℝ) + 1) / (2 * Real.sqrt (p : ℝ))`.",
+      "lean_theorem": "HadwigerNelson.weil_hoffman_exceeds_four",
+      "lean_statement_sha256": "6dcbcedc03a28b11dce6648472867b05e030e05dd6253f2f7119a716c0f9302f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous",
+      "audit_note": "Pure real inequality; the graph-level bound for p >= 43 is the outside-Lean barrier E3."
+    },
+    {
+      "id": "C30",
+      "informal_statement": "For every type `V`, `G : SimpleGraph V`, and `pts : V → ℝ × ℝ`, if `IsUnitDistanceEmbedding G pts`, then `K4Free G`.",
+      "lean_theorem": "HadwigerNelson.udg_k4_free",
+      "lean_statement_sha256": "4a426510259f6542c73e0fd3912fb51ab78e5847b4e34e17849a2f9be70acabf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 8,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.udg_k4_free_nonvacuous"
+    },
+    {
+      "id": "C31",
+      "informal_statement": "For every type `V`, `G : SimpleGraph V`, and `pts : V → ℝ × ℝ`, if `IsUnitDistanceEmbedding G pts`, then `K23Free G`.",
+      "lean_theorem": "HadwigerNelson.udg_k23_free",
+      "lean_statement_sha256": "1face78e7018db78b1b4a5695a138e310f42616769fd0ee75e047b4ce485ae75",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 13,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.udg_k23_free_nonvacuous"
+    },
+    {
+      "id": "C32",
+      "informal_statement": "For every type `V`, `G : SimpleGraph V`, and `pts : V → ℝ × ℝ`, if `IsUnitDistanceEmbedding G pts`, then `W5Free G`.",
+      "lean_theorem": "HadwigerNelson.udg_w5_free",
+      "lean_statement_sha256": "ce2647e35a3346ffaa36678a3cb129b982b8c150fc4115d179f1df405bbe5885",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 7,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.udg_w5_free_nonvacuous"
+    },
+    {
+      "id": "C33",
+      "informal_statement": "For every `v : ℝ × ℝ`, there exists `f : ℝ × ℝ → Fin 2` such that for all `x, y : ℝ × ℝ`, if `sqDist x v = 1`, `sqDist y v = 1`, and `sqDist x y = 1`, then `f x ≠ f y`.",
+      "lean_theorem": "HadwigerNelson.unit_circle_bipartite",
+      "lean_statement_sha256": "62ba9f6a96f6840254ba33c7bbefd7d741f6f27637649ac5000d8d49743854f7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 1,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.unit_circle_bipartite_nonvacuous"
+    },
+    {
+      "id": "C34",
+      "informal_statement": "For all `o, e₁, e₂ : ℝ × ℝ` satisfying `e₁.1 ^ 2 + e₁.2 ^ 2 = 1`, `e₂.1 ^ 2 + e₂.2 ^ 2 = 1`, and `(e₁.1 - e₂.1) ^ 2 + (e₁.2 - e₂.2) ^ 2 = 1`, there exists `c : ℝ × ℝ → Fin 3` such that for all `a₁, b₁, a₂, b₂ : ℤ`, letting `p₁ := (o.1 + a₁ * e₁.1 + b₁ * e₂.1, o.2 + a₁ * e₁.2 + b₁ * e₂.2)` and `p₂ := (o.1 + a₂ * e₁.1 + b₂ * e₂.1, o.2 + a₂ * e₁.2 + b₂ * e₂.2)`, `sqDist p₁ p₂ = 1 → c p₁ ≠ c p₂`.",
+      "lean_theorem": "HadwigerNelson.triLattice_three_colorable",
+      "lean_statement_sha256": "bd51756e1cca3bbbd6845ea72d622205d87f181f49920efd44018a21acf8b524",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 6,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.triLattice_three_colorable_nonvacuous"
+    },
+    {
+      "id": "C35",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V` with `[DecidableRel G.Adj]`, and every `pts : V → ℝ × ℝ` satisfying `IsUnitDistanceEmbedding G pts` and `Fintype.card V ≤ 6`, there exists `fc : FractionalColoring G` with `fc.totalWeight = 3`.",
+      "lean_theorem": "HadwigerNelson.planar_udg_chi_f_le_three_of_le_six",
+      "lean_statement_sha256": "07ec014a5bc6819894152b85f3ea08fd71d966629b1c20564303bc67c196eb6a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 8,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_three_of_le_six_nonvacuous",
+      "audit_note": "Upper bound only, as worded."
+    },
+    {
+      "id": "C36",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V` with `[DecidableRel G.Adj]`, and every `pts : V → ℝ × ℝ` satisfying `IsUnitDistanceEmbedding G pts` and `Fintype.card V = 7`, there exists `fc : FractionalColoring G` with `fc.totalWeight = 7 / 2`.",
+      "lean_theorem": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven",
+      "lean_statement_sha256": "6b01612da5fff329353e499586e19a226363202fb3c40a78c3c81158cd119d8f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 8,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_seven_nonvacuous",
+      "audit_note": "Upper bound only, as worded."
+    },
+    {
+      "id": "C37",
+      "informal_statement": "`HasFractionalChromaticNumber G8StarSpec 4` and `¬ ∃ pts : Fin 8 → ℝ × ℝ, IsUnitDistanceEmbedding G8StarSpec pts`.",
+      "lean_theorem": "HadwigerNelson.g8Star_chi_f_exact_and_non_udg",
+      "lean_statement_sha256": "ab30c1dd6377995a050e9a960d8916698b57600de83854afd86358f65511cf63",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C38",
+      "informal_statement": "`HasFractionalChromaticNumber G9StarSpec (11 / 3)` and `¬ ∃ pts : Fin 9 → ℝ × ℝ, IsUnitDistanceEmbedding G9StarSpec pts`.",
+      "lean_theorem": "HadwigerNelson.g9Star_chi_f_exact_and_non_udg",
+      "lean_statement_sha256": "cf827da7d72af7ad3d14276872cbc0bde404f637ce0622d8713c6a8ace5d5e78",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C39",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, every `pts : V → ℝ × ℝ` with `IsInducedUnitDistanceEmbedding G pts`, every proper 4-coloring `c : G.Coloring (Fin 4)`, and every `dq : FractionalClique G`, either `dq.totalWeight < 4`, or `dq.totalWeight = 4 ∧ ∀ i : Fin 4, 3 ≤ (Finset.univ.filter fun v : V => 0 < dq.y v ∧ c v = i).card`.",
+      "lean_theorem": "HadwigerNelson.two_circle_color_class_obstruction_spec",
+      "lean_statement_sha256": "650f7eccad6e4897f4a9e33cbb43d52ef26c4de9bcaefc0239d1d3c7459b85bc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 8,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.two_circle_color_class_obstruction_spec_nonvacuous",
+      "audit_note": "Stated about fractional cliques (weak duality side), as worded."
+    },
+    {
+      "id": "C40",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, every `pts : V → ℝ × ℝ` satisfying `IsUnitDistanceEmbedding G pts` and `Fintype.card V ≤ 11`, and every proper 4-coloring `cInd : (SimpleGraph.fromRel (fun u v => u ≠ v ∧ sqDist (pts u) (pts v) = 1)).Coloring (Fin 4)` of the induced unit-distance graph on `pts`, every `dq : FractionalClique G` satisfies `dq.totalWeight < 4`.",
+      "lean_theorem": "HadwigerNelson.two_circle_n_le_11_strict_lt_four",
+      "lean_statement_sha256": "bb24b3ed8b26a3b31af3edb799333e5d3f7c261051d80fca313a3faab28c5dca",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 9,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.two_circle_n_le_11_strict_lt_four_nonvacuous",
+      "audit_note": "Carries the 4-colorability hypothesis cInd and bounds fractional cliques; removing both is E2."
+    },
+    {
+      "id": "C41",
+      "informal_statement": "Three-part benchmark bundle: (1) `K3GraphSpec` admits an induced planar unit-distance embedding in `ℝ × ℝ` with coordinates in `InQuadField 3` and satisfies `HasFractionalChromaticNumber K3GraphSpec 3`; (2) `MoserSpindleSpec` admits an induced planar unit-distance embedding in `ℝ × ℝ` with coordinates in `InBiquadField` and satisfies `HasFractionalChromaticNumber MoserSpindleSpec (7 / 2)`; and (3) `GolombG10Spec` admits an induced planar unit-distance embedding in `ℝ × ℝ` with coordinates in `InBiquadField`, has an independent set `I : Finset (Fin 10)` of cardinality `4`, and satisfies `HasFractionalChromaticNumber GolombG10Spec (10 / 3)`.",
+      "lean_theorem": "HadwigerNelson.benchmarks_k3_moser_golomb",
+      "lean_statement_sha256": "3349c8bf21001695552f1df0da3930d3de523bd746881072a3725b1af4f66568",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Gives alpha(Golomb) >= 4 only; exact value is C72."
+    },
+    {
+      "id": "C42",
+      "informal_statement": "There exists `pts : Fin 26 → ℝ × ℝ` with `∀ v, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding G26Spec pts`, and `HasFractionalChromaticNumber G26Spec (39 / 11)`.",
+      "lean_theorem": "HadwigerNelson.g26_induced_and_chi_f_exact",
+      "lean_statement_sha256": "cf387f81fa2abbef4d88d48abb5e99339ed8939ea81db5f890182eea9248d67f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C43",
+      "informal_statement": "There exists `pts : Fin 23 → ℝ × ℝ` with `∀ v, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding G23Spec pts`, and `HasFractionalChromaticNumber G23Spec (25 / 7)`.",
+      "lean_theorem": "HadwigerNelson.g23_induced_and_chi_f_exact",
+      "lean_statement_sha256": "b2d78b0f45d5f4df83debe53fc04b6b673db0907b84c3ef4c75c9457904e67da",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C44",
+      "informal_statement": "`HasFractionalChromaticNumber G_FU57_combSpec (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
+      "lean_statement_sha256": "c74937245eb12923e752fd160f9563f34b0a81a57c84da7048970ce205a44761",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C45",
+      "informal_statement": "`HasFractionalChromaticNumber G_FU57_parSpec (32 / 9)`.",
+      "lean_theorem": "HadwigerNelson.fu57_par_chi_f_exact_spec",
+      "lean_statement_sha256": "3ad67c1f5d7ba3bbe23d55ec6f64925c982eec8a74a1ce5c1076d7f63ef03ecd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C46",
+      "informal_statement": "`G_FU57_combSpec ≤ G_FU57_parSpec ∧ G_FU57_parSpec ≤ G_FU57Spec`.",
+      "lean_theorem": "HadwigerNelson.fu57_layer_subgraphs_spec",
+      "lean_statement_sha256": "617d797c009a21bed4706f0902a8bd8b36bb6d07cc8d4d35c87e32b6ab42be52",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C47",
+      "informal_statement": "There exists `pts : Fin 57 → ℝ × ℝ` with `∀ v, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding G_FU57Spec pts`, and `HasFractionalChromaticNumber G_FU57Spec (311 / 86)`.",
+      "lean_theorem": "HadwigerNelson.fu57_full_induced_and_chi_f_exact",
+      "lean_statement_sha256": "0c5a2dc2d344fcf96d8f8370752b6ec18ec62395fbbd7fc79478090e145f94fd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C48",
+      "informal_statement": "There exists `pts : Fin 57 → ℝ × ℝ` with `∀ v, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding G_FU57_outSpec pts`, and `HasFractionalChromaticNumber G_FU57_outSpec (32 / 9)`.",
+      "lean_theorem": "HadwigerNelson.fu57_out_induced_and_chi_f_exact",
+      "lean_statement_sha256": "3476057949a9d5dd62cdc6d2636bba17b8fd5b1c4b792c8318b81ff94c23e8d7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C49",
+      "informal_statement": "There exists `pts : Fin 69 → ℝ × ℝ` with `∀ v, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding G_AS29_69Spec pts`, and `HasFractionalChromaticNumber G_AS29_69Spec (202 / 55)`.",
+      "lean_theorem": "HadwigerNelson.g69_induced_and_chi_f_exact",
+      "lean_statement_sha256": "8f44de09e27a21b65aeb63dd176eef779bde6f3be60eeaf718ef26cfbc72ca86",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C50",
+      "informal_statement": "Over `ℚ`, `(7 : ℚ) / 2 < 39 / 11`, `(39 : ℚ) / 11 < 32 / 9`, `(32 : ℚ) / 9 < 25 / 7`, `(25 : ℚ) / 7 < 311 / 86`, `(311 : ℚ) / 86 < 361 / 99`, `(361 : ℚ) / 99 < 202 / 55`, `(202 : ℚ) / 55 < 15 / 4`, `(311 : ℚ) / 86 - 32 / 9 = 47 / 774`, and `(311 : ℚ) / 86 - 7 / 2 = 5 / 43`.",
+      "lean_theorem": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
+      "lean_statement_sha256": "18f74fa42e3301bd57abe3f06ffdc700671a4cb4faf9eb1c31c96e185c985c17",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C51",
+      "informal_statement": "For every `m : ℕ` with `1 ≤ m`, `HasFractionalChromaticNumber (MultiSpindleSpec m) (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.multiSpindle_chi_f_exact_spec",
+      "lean_statement_sha256": "97e9d5d7b4ec5ecfa8bef39931620bffad3bb529aef4959364487f8848d39810",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.multiSpindle_chi_f_exact_spec_nonvacuous"
+    },
+    {
+      "id": "C52",
+      "informal_statement": "There exists `pts : Fin 10 → ℝ × ℝ` with `∀ v, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2` and `IsInducedUnitDistanceEmbedding GeomM2Spec pts`, `Nonempty (GeomM2Spec ≃g MultiSpindleSpec 2)`, and `HasFractionalChromaticNumber GeomM2Spec (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.geomM2_induced_and_chi_f_exact",
+      "lean_statement_sha256": "e098ee501a360d5e43673ca21b785e1f5b9ae9c2d6baf11552112f1b902c9728",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C53",
+      "informal_statement": "For all `n, k : ℕ`, every `core : Fin n → ℤ × ℤ`, and every `caps : Fin k → Fin n × Fin n` satisfying `∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1)`, there exists `fc : FractionalColoring (SCombSpec core caps)` with `fc.totalWeight = 7 / 2`.",
+      "lean_theorem": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
+      "lean_statement_sha256": "2aad38d194f2cc448299785c3874652da8809e2e4ec70f8de93408400b927740",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 5,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_triangular_lattice_le_seven_halves_spec_nonvacuous",
+      "audit_note": "Upper bound only, as worded."
+    },
+    {
+      "id": "C54",
+      "informal_statement": "For all `n, k : ℕ`, `core : Fin n → ℤ × ℤ`, `caps : Fin k → Fin n × Fin n` satisfying `∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1)`, and any `j₀ : Fin k`, `b, c : Fin n` satisfying `isTriUnitStep (core (caps j₀).1 - core b)`, `isTriUnitStep (core (caps j₀).1 - core c)`, `isTriUnitStep (core b - core c)`, `isTriUnitStep (core b - core (caps j₀).2)`, and `isTriUnitStep (core c - core (caps j₀).2)`, we have `HasFractionalChromaticNumber (SCombSpec core caps) (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
+      "lean_statement_sha256": "3a877c6c0c6c05c5cef0f34cf6f7f4e3603afd274097eaaa0520f32d307f9edf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 13,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_triangular_lattice_exact_of_diamond_spec_nonvacuous",
+      "audit_note": "Vacuous for k = 0 (j0 : Fin k), as stated."
+    },
+    {
+      "id": "C55",
+      "informal_statement": "`HasFractionalChromaticNumber SCombTorusMod3Spec (15 / 4)`.",
+      "lean_theorem": "HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec",
+      "lean_statement_sha256": "2f33ad1703d3b7910f70a725ab0178304c89e7ed15afbec1f811cbf50c6adc11",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C56",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, every `col : V → Finset (Fin 7)` with `HasSevenTwoColoring G col`, every `k : ℕ`, and every `caps : Fin k → V × V` satisfying `∀ j : Fin k, (col (caps j).1 ∩ col (caps j).2).card = 1`, there exists `col' : (V ⊕ (Fin k × Fin 3)) → Finset (Fin 7)` such that `HasSevenTwoColoring (SpindleExtend G caps) col'`, `∀ v : V, col' (.inl v) = col v`, `∀ j : Fin k, (col' (.inl (caps j).1) ∩ col' (.inr (j, 2))).card = 1`, and `∃ fc : FractionalColoring (SpindleExtend G caps), fc.totalWeight = 7 / 2`.",
+      "lean_theorem": "HadwigerNelson.spindle_cap_extension_invariant",
+      "lean_statement_sha256": "3b3302f7ebff392d9962cb4b4744dd3c0c974623cc6b0dde793c1a4a712fd03a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 9,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous",
+      "audit_note": "Upper bound only (invariance of a 7/2 coloring), as worded."
+    },
+    {
+      "id": "C57",
+      "informal_statement": "For every `n : ℕ` and `core : Fin n → ℤ × ℤ`, there exists `col : Fin n → Finset (Fin 7)` satisfying `HasSevenTwoColoring (TriLatticeCoreGraph core) col` and `∀ a d : Fin n, isTriDiamondStep (core d - core a) → (col a ∩ col d).card = 1`.",
+      "lean_theorem": "HadwigerNelson.triLattice_base_sevenTwo_invariant",
+      "lean_statement_sha256": "086327957800dbdc06e64d7987c3b2629eaf2d5868baeb03295a18cd2d8aa138",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.triLattice_base_sevenTwo_invariant_nonvacuous"
+    },
+    {
+      "id": "C58",
+      "informal_statement": "For all `m, k : ℕ` with `6 ∣ m` and every `caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)` satisfying `∀ j : Fin k, isTorusDiamondStep m (caps j).1 (caps j).2`, there exists `fc : FractionalColoring (SCombTorusGraph m k caps)` with `fc.totalWeight = 7 / 2`.",
+      "lean_theorem": "HadwigerNelson.scomb_torus_div6_le_seven_halves",
+      "lean_statement_sha256": "59c00693aee9a6dd575b9b52b5056583eb812a154a40c6c3cd4e63ec463c10a5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 5,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_div6_le_seven_halves_nonvacuous",
+      "audit_note": "Upper bound only; allows m = 0, as stated."
+    },
+    {
+      "id": "C59",
+      "informal_statement": "For every `m : ℕ` and all `p, q : Fin m × Fin m` satisfying `p.1.val % 2 = 0`, `p.1.val + 1 < m`, `p.2.val % 2 = 0`, `p.2.val + 1 < m`, `q.1.val % 2 = 0`, `q.1.val + 1 < m`, `q.2.val % 2 = 0`, and `q.2.val + 1 < m`, we have `¬ isTorusUnitStep m p q ∧ ¬ isTorusDiamondStep m p q`.",
+      "lean_theorem": "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond",
+      "lean_statement_sha256": "f8db197d3226b661d229ae61697cd4bed5a8a0cbb3996f0a01ba6265e9efd6ca",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 11,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.torus_odd_grid_avoids_unit_and_diamond_nonvacuous",
+      "audit_note": "No oddness hypothesis on m, and none claimed."
+    },
+    {
+      "id": "C60",
+      "informal_statement": "For every `m : ℕ` with `9 ≤ m`, over `ℚ`, `(7 : ℚ) / 2 < (7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ) - 2)` and `(7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ) - 2) < 15 / 4`.",
+      "lean_theorem": "HadwigerNelson.torus_odd_mult3_ub_bounds",
+      "lean_statement_sha256": "e21d3583437a3e8add94aa0df7d609548511130b502a38c056514724e6f0ddb8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.torus_odd_mult3_ub_bounds_nonvacuous"
+    },
+    {
+      "id": "C61",
+      "informal_statement": "Over `ℚ`, `(7 * (9 : ℚ) ^ 2 + 18 * (9 : ℚ) - 9) / (2 * (9 : ℚ) ^ 2 + 4 * (9 : ℚ) - 2) = 180 / 49`.",
+      "lean_theorem": "HadwigerNelson.torus_m9_ub_eq",
+      "lean_statement_sha256": "0d6f6798f3accb6a8baa46ef927b4f7e62c669af5145c62d2ae605d97d26b0f7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C62",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V`, all `k, b : ℕ` with `0 < b`, finite subsets `V₁, V₂ : Finset V` covering `V` (`∀ v, v ∈ V₁ ∨ v ∈ V₂`) with no cross-edges outside `V₁ ∩ V₂` (`∀ u ∈ V₁, ∀ v ∈ V₂, G.Adj u v → u ∈ V₂ ∨ v ∈ V₁`) whose intersection `V₁ ∩ V₂` is a clique (`∀ u ∈ V₁ ∩ V₂, ∀ v ∈ V₁ ∩ V₂, u ≠ v → G.Adj u v`), and `(k : b)`-fold colorings `col₁, col₂ : V → Finset (Fin k)` on `V₁` and `V₂` respectively (`∀ v ∈ Vᵢ, (colᵢ v).card = b` and adjacent vertices in `Vᵢ` receive disjoint color sets), there exists `fc : FractionalColoring G` with `fc.totalWeight = (k : ℚ) / (b : ℚ)`.",
+      "lean_theorem": "HadwigerNelson.clique_cutset_bfold_gluing",
+      "lean_statement_sha256": "c64920a202f4c28118a5693751ac9fb055cbf334fab6bee066e923df8fd5c3c8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting",
+      "binders": 18,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.clique_cutset_bfold_gluing_nonvacuous",
+      "audit_note": "No compatibility hypothesis on the two colorings beyond what is stated; mirrors the Lean statement."
+    },
+    {
+      "id": "C63",
+      "informal_statement": "For every odd multiple of `3` (`3 ∣ m`, `m % 2 = 1`) and every diamond-cap attachment `caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)` (`∀ j, isTorusDiamondStep m (caps j).1 (caps j).2`), `SCombTorusGraph m k caps` admits a fractional coloring of total weight `(7m² + 18m - 9) / (2m² + 4m - 2)` (which is strictly `< 15 / 4` for all `m ≥ 9` by `C60` and equals `180 / 49` at `m = 9` by `C61`).",
+      "lean_theorem": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "lean_statement_sha256": "6da44638915d242b245e25bcb619d9ca834b49a9e50e1202fcc1e9ffd312286b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 6,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_odd_mult3_ub_nonvacuous",
+      "audit_note": "Upper bound only; 3 | m and m odd force m >= 3."
+    },
+    {
+      "id": "C64",
+      "informal_statement": "For every `m ≥ 3`, every `caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)` with at least one diamond cap `j₀` (`isTorusDiamondStep m (caps j₀).1 (caps j₀).2`), and every `fc : FractionalColoring (SCombTorusGraph m k caps)`, we have `(7 : ℚ) / 2 ≤ fc.totalWeight` (if in addition `6 ∣ m` and every cap is a diamond, `C58` gives exact equality `χ_f = 7 / 2`).",
+      "lean_theorem": "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap",
+      "lean_statement_sha256": "26d27aca3c1eeab6a62b9b302df27c68ec8ba40ba8d8d0bc5b31c260a10dea82",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 7,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_ge_seven_halves_of_cap_nonvacuous",
+      "audit_note": "Lower bound only; hypotheses m >= 3 and one diamond cap j0 (other caps arbitrary), as stated."
+    },
+    {
+      "id": "C65",
+      "informal_statement": "There exists an independent set `I : Finset (ZMod 19 × ZMod 19)` of `UDPrimeGraph 19` of cardinality `76`, and there exists `fc : FractionalColoring (UDPrimeGraph 19)` of total weight `19 / 4` (certifying the fractional upper bound `χ_f(UD(𝔽₁₉²)) ≤ 19 / 4`, not an ordinary `4`-coloring).",
+      "lean_theorem": "HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4",
+      "lean_statement_sha256": "a28e697a580e6d1d272297559340927e4715012cf4e3de7c99519a456f71d179",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Upper bound 19/4 plus independent set of size 76; the companion claim list says it is not an ordinary 4-coloring."
+    },
+    {
+      "id": "C66",
+      "informal_statement": "For every `d : Option (ZMod 7)` with `d ∈ {some 2, some 3, some 4, some 5}`, `Mod49QuotGraph d` is an exact `7`-blowup of `UDPrimeGraph 7` via `mod49QuotToMod7 d`, every fiber has cardinality `7`, `Mod49QuotGraph d` is `56`-regular, and `HasFractionalChromaticNumber (Mod49QuotGraph d) (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.mod49_quot_blowup_classification",
+      "lean_statement_sha256": "eaebb1c6dbd123e9d94f279bf68ae59c93b72f7bcdcd1c8f4315b338622cd926",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.mod49_quot_blowup_classification_nonvacuous"
+    },
+    {
+      "id": "C67",
+      "informal_statement": "For every remaining `d : Option (ZMod 7)` with `d ∈ {none, some 0, some 1, some 6}`, `Mod49QuotGraph d` is graph-isomorphic (`Nonempty (Mod49QuotGraph none ≃g Mod49QuotGraph d)`) to `Mod49QuotGraph none` (`Q_{1,0}`), `44`-regular, and admits a fractional coloring of total weight `7 / 2`.",
+      "lean_theorem": "HadwigerNelson.mod49_quot_exceptional_iso_q10",
+      "lean_statement_sha256": "b4472196fe77d7326db44430e303b85da0512496a2094f1187f81936d5050c88",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 2,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.mod49_quot_exceptional_iso_q10_nonvacuous",
+      "audit_note": "Part 3 is an upper bound, as worded."
+    },
+    {
+      "id": "C68",
+      "informal_statement": "For every `k : ℕ` and every diamond-cap attachment `caps` on `T / 5T`, every independent set of `SimpleGraph.fromRel (isTorusUnitStep 5)` has cardinality `≤ 7`, there exists an independent set of cardinality `7` (so exact `α(T / 5T) = 7`), `HasFractionalChromaticNumber (SimpleGraph.fromRel (isTorusUnitStep 5)) (25 / 7)`, and `HasFractionalChromaticNumber (SCombTorusGraph 5 k caps) (25 / 7)`.",
+      "lean_theorem": "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact",
+      "lean_statement_sha256": "d7ca19995d868ce566b94bbdb2fe0f119e81d459d5ae9d70185c92527093ff9c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 3,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.torus_mod5_alpha_and_scomb_chi_f_exact_nonvacuous"
+    },
+    {
+      "id": "C69",
+      "informal_statement": "Every independent set of `SimpleGraph.fromRel (isTorusUnitStep 4)` has cardinality `≤ 4` with a `4`-vertex witness (exact `α(T / 4T) = 4`); for every even `m` (`2 ∣ m`) and every `caps`, `SCombTorusGraph m k caps` admits a proper `4`-coloring; and for every `caps` on `T / 4T`, `HasFractionalChromaticNumber (SCombTorusGraph 4 k caps) 4`.",
+      "lean_theorem": "HadwigerNelson.torus_mod4_alpha_and_even_four_colorable",
+      "lean_statement_sha256": "55e6cf9b49f79b70e13bc1b8a9ca62eb17331871dcb7d4e90af78df6abb80c68",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Includes m = 0, 2 and arbitrary caps, as stated."
+    },
+    {
+      "id": "C70",
+      "informal_statement": "For every order-`7` direction `d : Option (ZMod 7)` in `ℙ¹(𝔽₇)` (all `8` mod-49 order-7 quotients, both the `4` blowup directions and the `4` exceptional `44`-regular directions isomorphic to `Q_{1,0}`), every independent set `I : Finset (ZMod 49 × ZMod 7)` of `Mod49QuotGraph d` has `I.card ≤ 98`, there exists an independent set of cardinality `98` (exact `α(Mod49QuotGraph d) = 98`), and `HasFractionalChromaticNumber (Mod49QuotGraph d) (7 / 2)`.",
+      "lean_theorem": "HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact",
+      "lean_statement_sha256": "d098c77e7a2530578e38d7b7047664ea3db47f8e49b20c93a5cb2e62ab764086",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 1,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.mod49_quot_all_alpha_98_and_chi_f_exact_nonvacuous"
+    },
+    {
+      "id": "C71",
+      "informal_statement": "Every independent set `I : Finset (ZMod 11 × ZMod 11)` of `UDPrimeGraph 11` has `I.card ≤ 28`, there exists an independent set of cardinality `28` (exact `α(UD(𝔽₁₁²)) = 28`), `HasFractionalChromaticNumber (UDPrimeGraph 11) (121 / 28)`, and `(4 : ℚ) < 121 / 28`.",
+      "lean_theorem": "HadwigerNelson.ud11_alpha_28_and_chi_f_exact",
+      "lean_statement_sha256": "9f9deb5d577b777c74c348e52b9a32100d0f0b12c63634ba704f39bdc8bbf3be",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C72",
+      "informal_statement": "Every independent set `I : Finset (Fin 10)` of `GolombG10Spec` has `I.card ≤ 4`, and there exists an independent set `I : Finset (Fin 10)` of `GolombG10Spec` with `I.card = 4` (exact `α(G₁₀) = 4`).",
+      "lean_theorem": "HadwigerNelson.golomb10_indepNum_eq_4",
+      "lean_statement_sha256": "d8748fa8cacac3fea852c93c8a76c637413f4433434b5622139be3dd7920ef00",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 0,
+      "nonvacuous_witness": "",
+      "audit_note": "Closed exact statement (0 binders): alpha(Golomb graph) = 4."
+    },
+    {
+      "id": "C73",
+      "informal_statement": "For every finite type `V` with `[Fintype V]` and `[DecidableEq V]`, every `G : SimpleGraph V` with `[DecidableRel G.Adj]`, and every `pts : V → ℝ × ℝ` satisfying `IsUnitDistanceEmbedding G pts` and `Fintype.card V ≤ 9`, there exists `fc : FractionalColoring G` with `fc.totalWeight = 7 / 2` (closing former barrier `E1` completely in pure-kernel Lean 4 and proving `Φ(8) = Φ(9) = 7 / 2` and `n* ≥ 10`, matched by `M₇` in `C41`).",
+      "lean_theorem": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine",
+      "lean_statement_sha256": "395b8773581a4ca85d5dd4ac9c69a20eb648cd7396213ba5f54c8701cf3e8073",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "binders": 8,
+      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_le_nine_nonvacuous",
+      "audit_note": "Closes former barrier E1: every planar UDG on n <= 9 vertices admits a fractional coloring of weight 7/2."
+    },
+    {
+      "id": "E2",
+      "informal_statement": "Removing the explicit 4-colorability hypothesis `cInd` from `C40` (`two_circle_n_le_11_strict_lt_four`) and converting its dual bound `∀ dq : FractionalClique G, dq.totalWeight < 4` into `∃ fc : FractionalColoring G, fc.totalWeight < 4` requires Pritikin (1998), *All unit-distance graphs of order 6197 are 6-colorable* (`v₅ ≥ 13`, establishing that every planar UDG on `≤ 12` vertices is 4-colorable, an external published theorem absent from Mathlib v4.35.0) together with finite rational linear programming strong duality (Farkas's lemma over `ℚ`, not assembled in Mathlib v4.35.0 in the `SimpleGraph` primal-dual form).",
+      "lean_theorem": "",
+      "lean_statement_sha256": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": false,
+      "role": "outside_lean_barrier",
+      "nonvacuous_witness": "",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Pritikin (1998), \"All unit-distance graphs of order 6197 are 6-colorable\", which gives 4-colorability of every planar unit-distance graph on at most 12 vertices and so would discharge the cInd hypothesis of C40; together with finite rational linear-programming strong duality (Farkas lemma over Q) in the SimpleGraph primal-dual form. Neither is available in Mathlib v4.35.0."
+    },
+    {
+      "id": "E3",
+      "informal_statement": "Closing all infinitely many primes `p ≥ 43` (`p ≡ 3 (mod 4)`) to prove `χ_f(UD(𝔽_p²)) > 4` relies on Weil's 1948 bound `|K(a, b; p)| ≤ 2√p` for the nontrivial Kloosterman terms (`(a, b) ≠ (0, 0)`) in the nonconstant eigenmodes, with the constant mode handled separately (giving `|λ_min(UD(𝔽_p²))| ≤ 2√p` via Iosevich–Rudnev 2007), which depends on the Riemann Hypothesis for algebraic curves over finite fields / `ℓ`-adic étale cohomology (absent from Mathlib v4.35.0).",
+      "lean_theorem": "",
+      "lean_statement_sha256": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": false,
+      "role": "outside_lean_barrier",
+      "nonvacuous_witness": "",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Weil's 1948 Kloosterman-sum bound |K(a,b;p)| <= 2 sqrt(p) (a consequence of the Riemann Hypothesis for curves over finite fields), used via Iosevich-Rudnev (2007) to get |lambda_min(UD(F_p^2))| <= 2 sqrt(p) and, with the arithmetic threshold C29, chi_f(UD(F_p^2)) > 4 for all primes p >= 43 with p = 3 (mod 4). Not available in Mathlib v4.35.0."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "HadwigerNelson.InBiquadField",
+      "justification": "Real.sqrt is applied only to the positive literals 3 and 11, where it is the true square root; no junk value."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "HadwigerNelson.InQuadField",
+      "justification": "Real.sqrt D is used in the spec only at D = 3 (C41) and D = 11 (C19), both positive; no junk value is reachable."
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "HadwigerNelson.IsIndepSet",
+      "justification": "HadwigerNelson.IsIndepSet lives in its own namespace and is defined directly (no two members of I adjacent). Because SimpleGraph adjacency is irreflexive this agrees with the Mathlib notion; no theorem mixes the two."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.TriLatticeCoreGraph",
+      "justification": "False positive: core u - core v is computed in Z x Z, so it does not truncate."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.UDPrimeGraph",
+      "justification": "False positive: u - v is subtraction in ZMod p x ZMod p (a ring), not truncated natural subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.benchmarks_k3_moser_golomb",
+      "justification": "Division occurs only in rational literals (7/2 (Moser spindle), 10/3 (Golomb graph)) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.clique_cutset_bfold_gluing",
+      "justification": "Division (k : Q) / (b : Q) in Q; the statement assumes 0 < b, so the denominator is nonzero and no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.cycle5_chi_f_exact_spec",
+      "justification": "Division occurs only in rational literals (5/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
+      "justification": "Division occurs only in rational literals (7/2, 39/11, 32/9, 25/7, 311/86, 361/99, 202/55, 15/4, 47/774, 5/43) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.fu57_full_induced_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (311/86) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.fu57_out_induced_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (32/9) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.fu57_par_chi_f_exact_spec",
+      "justification": "Division occurs only in rational literals (32/9) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.g23_induced_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (25/7) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.g26_induced_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (39/11) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.g69_induced_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (202/55) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.g9Star_chi_f_exact_and_non_udg",
+      "justification": "Division occurs only in rational literals (11/3) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.geomM2_induced_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HadwigerNelson.isTorusDiamondStep",
+      "justification": "Intended cyclic arithmetic (x + 1) % m and (x + 2) % m on Fin m values, giving the diamond steps +-(1,1), +-(-1,2), +-(2,-1) mod m. Degenerate m have empty or loop-free graphs via fromRel; matches the stated model."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HadwigerNelson.isTorusUnitStep",
+      "justification": "Intended cyclic successor (x + 1) % m on Fin m values, i.e. the steps +-(1,0), +-(0,1), +-(1,-1) on the m x m torus. For m = 0, Fin 0 is empty; for m = 1, 2 any self-loops are removed by SimpleGraph.fromRel. Matches the stated torus model."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.mod49_quot_blowup_classification",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.mod49_quot_exceptional_iso_q10",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.multiSpindle_chi_f_exact_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.scombAdj",
+      "justification": "False positive: the subtraction core u - core v is in Z x Z (core : Fin n -> Z x Z), not N, so it does not truncate."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.scomb_torus_div6_le_seven_halves",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec",
+      "justification": "Division occurs only in rational literals (15/4) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "justification": "Division in Q by 2m^2 + 4m - 2 (m cast to Q). The hypotheses 3 | m and m % 2 = 1 force m >= 3, so the denominator is at least 28 > 0 (value 27/7 at m = 3); no division by zero."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "justification": "m % 2 = 1 is the standard oddness hypothesis on m : N; correct."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
+      "justification": "False positive: the \"- 9\" and \"- 2\" act on (m : Q) after the cast in a Q-valued expression; no truncation."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
+      "justification": "False positive: the only subtraction is between core points in Z x Z; no natural subtraction occurs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
+      "justification": "False positive: the only subtraction is between core points in Z x Z; no natural subtraction occurs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.spindle_cap_extension_invariant",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.torus_m9_ub_eq",
+      "justification": "Closed rational identity (7*81 + 162 - 9)/(162 + 36 - 2) = 720/196 = 180/49 in Q; denominators 196 and 49 are nonzero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact",
+      "justification": "Division occurs only in rational literals (25/7) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond",
+      "justification": "Uses % 2 to describe even-coordinate grid points on the torus; this is the intended parity test, matching the informal claim statement."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.torus_odd_mult3_ub_bounds",
+      "justification": "Division in Q by 2m^2 + 4m - 2 with m >= 9 (denominator >= 196 > 0) and by the literals 2 and 4 (7/2, 15/4); no division by zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.torus_odd_mult3_ub_bounds",
+      "justification": "False positive: the subtractions act on (m : Q) after the cast in a Q-valued expression; no truncation."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.triLattice_base_sevenTwo_invariant",
+      "justification": "False positive: the subtraction is between core points in Z x Z; no natural subtraction occurs."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HadwigerNelson.triLattice_three_colorable",
+      "justification": "False positive: the subtraction is between points of R x R in the unit-distance condition; no natural subtraction occurs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud11_alpha_28_and_chi_f_exact",
+      "justification": "Division occurs only in rational literals (121/28) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud11_alpha_le_34_and_witness_28",
+      "justification": "Division occurs only in rational literals (121/34, 7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud19_chi_f_ge_361_99_spec",
+      "justification": "Division occurs only in rational literals (361/99, 7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4",
+      "justification": "Division occurs only in rational literals (19/4) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud23_alpha_le_131_and_gt_four",
+      "justification": "Division occurs only in rational literals (529/131) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud31_alpha_le_240_and_gt_four",
+      "justification": "Division occurs only in rational literals (961/240) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.ud7_chi_f_exact_spec",
+      "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HadwigerNelson.weil_hoffman_exceeds_four",
+      "justification": "Division in R by 2*sqrt(p) with p >= 34, so sqrt(p) > 0 and the denominator is nonzero; no x/0 = 0 junk value is reachable."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "HadwigerNelson.weil_hoffman_exceeds_four",
+      "justification": "Real.sqrt p with p >= 34 is the true positive square root; no junk value."
+    }
+  ],
+  "blocking_findings": []
+}

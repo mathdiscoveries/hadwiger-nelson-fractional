@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "HadwigerNelson/fidelity.json",
+      "source_sha256": "31d229cf6f2896e2e3e18955ac2ce4a9876898bbcfc945bfb7b4ef16a2ea448d",
+      "source_lines": 1262,
+      "reader_sha256": "49f9488758e048ebfff446edc948cf6cbac4ed36962a9c40dcc2a0b33a27acbd",
+      "reader_lines": 1248,
+      "summary": "11 internal workflow fields removed"
+    },
+    {
+      "path": "HadwigerNelson/receipt.json",
+      "source_sha256": "3fcb462904a4bf3e5e02b049107aa810cd44d3acdbc3e9b88e85e2bbaa1bb18c",
+      "source_lines": 9245,
+      "reader_sha256": "54a91dec6d49a65c17916a94d2abaf867167213ccdaf8f0a1dd090c8805453d3",
+      "reader_lines": 9232,
+      "summary": "10 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "10f97ef38fec137b7a7e88e0641b18b7699076b244c2bcbadcb69838527a4511",
+      "source_lines": 30,
+      "reader_sha256": "f5d420964afd4dd72fd9465df38cf3ccbeebc4a6ffc3ead0482ad631faed3615",
+      "reader_lines": 32,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "4c9b0a4d0299077e679a39f2cde9c81d2a3ead69afc1ea773e0e13907a18f42b",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

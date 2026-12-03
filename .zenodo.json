@@ -1,0 +1,41 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers",
+  "description": "Lean 4 + Mathlib formalization (hadwiger-nelson-fractional; 73 compared theorems and 1,155 declarations checked for axioms; zero sorry and zero native_decide in solution proofs and checked declarations, with 73 intentional specification placeholders in Challenge.lean; allowed standard axioms propext, Classical.choice, Quot.sound). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "Hadwiger-Nelson problem",
+    "fractional chromatic number",
+    "unit-distance graphs",
+    "discrete geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/hadwiger-nelson-fractional",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1006/jctb.1998.1823",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1073/pnas.34.5.204",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}
