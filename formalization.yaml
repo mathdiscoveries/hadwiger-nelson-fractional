@@ -43,18 +43,18 @@ sources:
       - "D. R. Woodall"
     type: paper
     location: "Journal of Combinatorial Theory, Series A, 14(2), 187-200 (1973)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior result for global 2-coloring of UD(Q^2), formalized in HadwigerNelson.q_plane_two_colorable."
+    note: "Prior result for global 2-coloring of UD(Q^2), independently proved in HadwigerNelson.q_plane_two_colorable."
   - title: "Fractional Graph Theory: A Rational Approach to the Theory of Graphs"
     authors:
       - "Edward R. Scheinerman"
       - "Daniel H. Ullman"
     type: book
     location: "Wiley-Interscience, New York (1997)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Background reference for fractional chromatic number duality and clique-cutset amalgamation, formalized in HadwigerNelson.clique_cutset_bfold_gluing."
+    note: "Classical reference for fractional chromatic number duality and clique-cutset amalgamation, independently proved in HadwigerNelson.clique_cutset_bfold_gluing."
   - title: "All unit-distance graphs of order 6197 are 6-colorable"
     authors:
       - "Dan Pritikin"
