@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "HadwigerNelson/Verify.lean",
   "declarations_verified": 1155,
   "axioms_stdout_sha256": "05c848247f03f62d1c25dc540700622efa393513829e0030a263b2d9e60875ec",
@@ -6592,8 +6591,7 @@
         "name": "HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous",
         "statement": "∃ (V : Type) (x : Fintype V) (x : DecidableEq V) (G : SimpleGraph V) (d : ℤ) (t : ℤ) (_ : 7 ∣ t ^ 2 - d) (_ : ¬7 ∣ t) (pts : V → (ℚ × ℚ) × ℚ × ℚ) (_ : Function.Injective pts) (_ : ∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist d (pts u) (pts v) = (1, 0)), True"
       }
-    ],
-    "bridges": []
+    ]
   },
   "target": "HadwigerNelson",
   "spec_file": "Challenge.lean",

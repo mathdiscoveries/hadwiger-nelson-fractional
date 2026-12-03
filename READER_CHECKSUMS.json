@@ -14,9 +14,9 @@
       "path": "HadwigerNelson/receipt.json",
       "source_sha256": "3fcb462904a4bf3e5e02b049107aa810cd44d3acdbc3e9b88e85e2bbaa1bb18c",
       "source_lines": 9245,
-      "reader_sha256": "54a91dec6d49a65c17916a94d2abaf867167213ccdaf8f0a1dd090c8805453d3",
-      "reader_lines": 9232,
-      "summary": "10 internal workflow fields removed"
+      "reader_sha256": "52da5bcd96b290e26f239e35e2be499b6143c48059374a934a8d7f0ed56d437a",
+      "reader_lines": 9230,
+      "summary": "12 internal workflow fields removed"
     },
     {
       "path": "README.md",
