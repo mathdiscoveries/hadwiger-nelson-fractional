@@ -5,11 +5,9 @@
   "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
   "auditors": [
     {
-      "round": 1,
       "date": "2026-12-03",
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "locked_sandbox": true
+      "blocking_reds": 0
     }
   ],
   "scope": {
@@ -77,8 +75,7 @@
       "is_main": false,
       "role": "supporting",
       "binders": 8,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.degree_two_deletion_invariance_nonvacuous",
-      "audit_note": "Upper-bound transfer only (existence of a 7/2 coloring); the companion claim list words it as an upper bound."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.degree_two_deletion_invariance_nonvacuous"
     },
     {
       "id": "C05",
@@ -90,8 +87,7 @@
       "is_main": false,
       "role": "supporting",
       "binders": 6,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous",
-      "audit_note": "The map is an arbitrary function on cosets, as stated."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous"
     },
     {
       "id": "C06",
@@ -223,8 +219,7 @@
       "is_main": true,
       "role": "main",
       "binders": 11,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous",
-      "audit_note": "Upper bound only (exists fc of weight 7/2), as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous"
     },
     {
       "id": "C17",
@@ -236,8 +231,7 @@
       "is_main": true,
       "role": "main",
       "binders": 7,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt11_udg_chi_f_le_seven_halves_spec_nonvacuous",
-      "audit_note": "Upper bound only (exists fc of weight 7/2), as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.q_sqrt11_udg_chi_f_le_seven_halves_spec_nonvacuous"
     },
     {
       "id": "C18",
@@ -297,8 +291,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Lower bound 121/34 plus an independent set of size 28; no exact value claimed here (exact value is C71)."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C23",
@@ -334,8 +327,7 @@
       "is_main": true,
       "role": "main",
       "binders": 1,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.ud19_chi_f_ge_361_99_spec_nonvacuous",
-      "audit_note": "Lower bound only; public docs give 361/99 <= chi_f <= 19/4."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.ud19_chi_f_ge_361_99_spec_nonvacuous"
     },
     {
       "id": "C26",
@@ -347,8 +339,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Lower bound only (> 4), as worded."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C27",
@@ -360,8 +351,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Lower bound only (> 4), as worded."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C28",
@@ -373,8 +363,7 @@
       "is_main": false,
       "role": "supporting",
       "binders": 2,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous",
-      "audit_note": "Pure arithmetic threshold; sharp at p = 34 (1188 > 1156 at p = 33, 1224 < 1225 at p = 34)."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous"
     },
     {
       "id": "C29",
@@ -386,8 +375,7 @@
       "is_main": true,
       "role": "main",
       "binders": 2,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous",
-      "audit_note": "Pure real inequality; the graph-level bound for p >= 43 is the outside-Lean barrier E3."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous"
     },
     {
       "id": "C30",
@@ -459,8 +447,7 @@
       "is_main": true,
       "role": "main",
       "binders": 8,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_three_of_le_six_nonvacuous",
-      "audit_note": "Upper bound only, as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_three_of_le_six_nonvacuous"
     },
     {
       "id": "C36",
@@ -472,8 +459,7 @@
       "is_main": true,
       "role": "main",
       "binders": 8,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_seven_nonvacuous",
-      "audit_note": "Upper bound only, as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_seven_nonvacuous"
     },
     {
       "id": "C37",
@@ -509,8 +495,7 @@
       "is_main": true,
       "role": "main",
       "binders": 8,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.two_circle_color_class_obstruction_spec_nonvacuous",
-      "audit_note": "Stated about fractional cliques (weak duality side), as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.two_circle_color_class_obstruction_spec_nonvacuous"
     },
     {
       "id": "C40",
@@ -522,8 +507,7 @@
       "is_main": true,
       "role": "main",
       "binders": 9,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.two_circle_n_le_11_strict_lt_four_nonvacuous",
-      "audit_note": "Carries the 4-colorability hypothesis cInd and bounds fractional cliques; removing both is E2."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.two_circle_n_le_11_strict_lt_four_nonvacuous"
     },
     {
       "id": "C41",
@@ -535,8 +519,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Gives alpha(Golomb) >= 4 only; exact value is C72."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C42",
@@ -680,8 +663,7 @@
       "is_main": true,
       "role": "main",
       "binders": 5,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_triangular_lattice_le_seven_halves_spec_nonvacuous",
-      "audit_note": "Upper bound only, as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_triangular_lattice_le_seven_halves_spec_nonvacuous"
     },
     {
       "id": "C54",
@@ -693,8 +675,7 @@
       "is_main": true,
       "role": "main",
       "binders": 13,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_triangular_lattice_exact_of_diamond_spec_nonvacuous",
-      "audit_note": "Vacuous for k = 0 (j0 : Fin k), as stated."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_triangular_lattice_exact_of_diamond_spec_nonvacuous"
     },
     {
       "id": "C55",
@@ -718,8 +699,7 @@
       "is_main": true,
       "role": "main",
       "binders": 9,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous",
-      "audit_note": "Upper bound only (invariance of a 7/2 coloring), as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous"
     },
     {
       "id": "C57",
@@ -743,8 +723,7 @@
       "is_main": true,
       "role": "main",
       "binders": 5,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_div6_le_seven_halves_nonvacuous",
-      "audit_note": "Upper bound only; allows m = 0, as stated."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_div6_le_seven_halves_nonvacuous"
     },
     {
       "id": "C59",
@@ -756,8 +735,7 @@
       "is_main": false,
       "role": "supporting",
       "binders": 11,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.torus_odd_grid_avoids_unit_and_diamond_nonvacuous",
-      "audit_note": "No oddness hypothesis on m, and none claimed."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.torus_odd_grid_avoids_unit_and_diamond_nonvacuous"
     },
     {
       "id": "C60",
@@ -793,8 +771,7 @@
       "is_main": false,
       "role": "supporting",
       "binders": 18,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.clique_cutset_bfold_gluing_nonvacuous",
-      "audit_note": "No compatibility hypothesis on the two colorings beyond what is stated; mirrors the Lean statement."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.clique_cutset_bfold_gluing_nonvacuous"
     },
     {
       "id": "C63",
@@ -806,8 +783,7 @@
       "is_main": true,
       "role": "main",
       "binders": 6,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_odd_mult3_ub_nonvacuous",
-      "audit_note": "Upper bound only; 3 | m and m odd force m >= 3."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_odd_mult3_ub_nonvacuous"
     },
     {
       "id": "C64",
@@ -819,8 +795,7 @@
       "is_main": true,
       "role": "main",
       "binders": 7,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_ge_seven_halves_of_cap_nonvacuous",
-      "audit_note": "Lower bound only; hypotheses m >= 3 and one diamond cap j0 (other caps arbitrary), as stated."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.scomb_torus_ge_seven_halves_of_cap_nonvacuous"
     },
     {
       "id": "C65",
@@ -832,8 +807,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Upper bound 19/4 plus independent set of size 76; the companion claim list says it is not an ordinary 4-coloring."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C66",
@@ -857,8 +831,7 @@
       "is_main": true,
       "role": "main",
       "binders": 2,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.mod49_quot_exceptional_iso_q10_nonvacuous",
-      "audit_note": "Part 3 is an upper bound, as worded."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.mod49_quot_exceptional_iso_q10_nonvacuous"
     },
     {
       "id": "C68",
@@ -882,8 +855,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Includes m = 0, 2 and arbitrary caps, as stated."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C70",
@@ -919,8 +891,7 @@
       "is_main": true,
       "role": "main",
       "binders": 0,
-      "nonvacuous_witness": "",
-      "audit_note": "Closed exact statement (0 binders): alpha(Golomb graph) = 4."
+      "nonvacuous_witness": ""
     },
     {
       "id": "C73",
@@ -932,8 +903,7 @@
       "is_main": true,
       "role": "main",
       "binders": 8,
-      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_le_nine_nonvacuous",
-      "audit_note": "Closes former barrier E1: every planar UDG on n <= 9 vertices admits a fractional coloring of weight 7/2."
+      "nonvacuous_witness": "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_le_nine_nonvacuous"
     },
     {
       "id": "E2",

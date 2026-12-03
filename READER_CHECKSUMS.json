@@ -6,9 +6,9 @@
       "path": "HadwigerNelson/fidelity.json",
       "source_sha256": "31d229cf6f2896e2e3e18955ac2ce4a9876898bbcfc945bfb7b4ef16a2ea448d",
       "source_lines": 1262,
-      "reader_sha256": "49f9488758e048ebfff446edc948cf6cbac4ed36962a9c40dcc2a0b33a27acbd",
-      "reader_lines": 1248,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "83b6960c028eef9b482e46ee031b08abf73ffca033f3b6a26353047bddec17d5",
+      "reader_lines": 1218,
+      "summary": "14 internal workflow fields removed"
     },
     {
       "path": "HadwigerNelson/receipt.json",
