@@ -26,7 +26,7 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
   - `sources_sha256`: `58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19`
   - `packet_sha256`: `c142b88198bd1d91e8f1018041bea374d4c8ec81966c22f9bab0b6a636496186`
 - **Trust boundary:** Two external-literature companion-paper items remain outside pure-kernel Lean 4
-  and are documented in [`../../BARRIERS.md`](../../BARRIERS.md) and [`../sources/claims.md`](../sources/claims.md):
+  and are documented in [`../BARRIERS.md`](../BARRIERS.md) and the companion claim ledger at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`:
   (1) unconditional `χ_f < 4` for `n ≤ 11` planar UDGs (requiring Pritikin 1998 `v₅ ≥ 13` and
   finite rational LP strong duality); and (2) the infinite prime tail `p ≥ 43` with `p ≡ 3 (mod 4)`
   via Weil's 1948 bound on the nontrivial Kloosterman terms in the nonconstant eigenmodes (handling
