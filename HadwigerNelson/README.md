@@ -14,15 +14,15 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
 
 ## Coverage Summary
 
-- **Palomar Comparator surface:** **73 compared theorems** exposed verbatim in `../Challenge.lean`,
+- **Palomar Comparator surface:** **71 compared theorems** exposed verbatim in `../Challenge.lean`,
   re-exported by `../Solution.lean`, and listed in `../comparator.json`, built on **75 frozen pure
-  term-mode public definitions** (`0 by` in term-mode definition bodies; the 73 theorem
+  term-mode public definitions** (`0 by` in term-mode definition bodies; the 71 theorem
   specifications in `../Challenge.lean` intentionally use `by sorry`).
 - **Axiom & Sanity audit (`Verify.lean`, `Sanity.lean`):** **1,155** `#print axioms` declarations
-  (`73` compared theorems + `185` named Sanity theorems: `39` kernel-matched non-vacuity witnesses
+  (`71` compared theorems + `185` named Sanity theorems: `39` kernel-matched non-vacuity witnesses
   matching all `39` binder-bearing compared theorems + `146` affirmative and negative definition
   tests exercising all `75` public definitions + `897` supporting public library theorems).
-- **Source digest & build status** (pure-kernel Lean 4.35 build, `73/73` Palomar Comparator check, kernel-bound Sanity verification, and `#print axioms` audit passed; Palomar registry submission is pending):
+- **Source digest & build status** (pure-kernel Lean 4.35 build, `71/71` Palomar Comparator check, kernel-bound Sanity verification, and `#print axioms` audit passed; Palomar registry submission is pending):
   - `sources_sha256`: `58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19`
   - `packet_sha256`: `c142b88198bd1d91e8f1018041bea374d4c8ec81966c22f9bab0b6a636496186`
 - **Trust boundary:** Two external-literature companion-paper items remain outside pure-kernel Lean 4
@@ -43,7 +43,7 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
 
 | File | Lines | Role |
 |---|---:|---|
-| [`../Challenge.lean`](../Challenge.lean) | 1,407 | Standalone Palomar Challenge specification (`75` term-mode public definitions, `73` compared theorems with intentional `by sorry` specification placeholders) |
+| [`../Challenge.lean`](../Challenge.lean) | 1,407 | Standalone Palomar Challenge specification (`75` term-mode public definitions, `71` compared theorems with intentional `by sorry` specification placeholders) |
 | [`../Solution.lean`](../Solution.lean) | 16 | Palomar Solution re-exporting `HadwigerNelson` |
 | [`../HadwigerNelson.lean`](../HadwigerNelson.lean) | 43 | Root module importing all library, bridge, and sanity modules |
 | [`Basic.lean`](Basic.lean) | 1,339 | `FractionalColoring`, `FractionalClique`, weak LP duality, Lemma 2.2 (`deg ≤ 2` deletion), coset lift, unit-distance embeddings, and pure-kernel primal/dual checkers |
@@ -68,7 +68,7 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
 | [`PalomarDefs.lean`](PalomarDefs.lean) | 143 | Tactic-free public specification wrappers matching `Challenge.lean` (`75` public definitions) |
 | [`PalomarBridge.lean`](PalomarBridge.lean) | 696 | Definitional bridges connecting library theorems to the compared Palomar spec signatures |
 | [`Sanity.lean`](Sanity.lean) | 889 | `185` kernel-checked named Sanity theorems (`39` non-vacuity witnesses + `146` affirmative/negative definition tests) |
-| [`Verify.lean`](Verify.lean) | 1,257 | `#check @...` and `#print axioms ...` audit of all `1,155` declarations (`73` compared + `185` Sanity + `897` supporting public library theorems) |
+| [`Verify.lean`](Verify.lean) | 1,257 | `#check @...` and `#print axioms ...` audit of all `1,155` declarations (`71` compared + `185` Sanity + `897` supporting public library theorems) |
 
 ---
 
