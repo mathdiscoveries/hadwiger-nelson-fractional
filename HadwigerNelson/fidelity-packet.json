@@ -683,14 +683,6 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
       "declaration": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
       "details": [
         "HDiv.hDiv",
@@ -907,14 +899,6 @@
       "kind": "division_operator"
     },
     {
-      "declaration": "HadwigerNelson.torus_m9_ub_eq",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "kind": "division_operator"
-    },
-    {
       "declaration": "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact",
       "details": [
         "HDiv.hDiv",
@@ -1043,11 +1027,6 @@
       "statement": "∀ {A : Type u_1} {H : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup H] (S : AddSubgroup A) (φ : ↥S →+ H), ∃ (Φ : A → H), ∀ (x y : A) (h : x - y ∈ S), Φ x - Φ y = φ ⟨x - y, h⟩",
       "statement_sha256": "548d99826da067bc252a5d2f62c31bab049da37958756cc08bd14cf9a8cac75d",
       "statement_typed": "∀ {A : Type u_1} {H : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup H] (S : AddSubgroup A) (φ : ↥S →+ H), ∃ (Φ : A → H), ∀ (x y : A) (h : x - y ∈ S), Φ x - Φ y = (φ : ↥S → H) ⟨x - y, h⟩"
-    },
-    {
-      "name": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
-      "statement": "7 / 2 < 39 / 11 ∧ 39 / 11 < 32 / 9 ∧ 32 / 9 < 25 / 7 ∧ 25 / 7 < 311 / 86 ∧ 311 / 86 < 361 / 99 ∧ 361 / 99 < 202 / 55 ∧ 202 / 55 < 15 / 4 ∧ 311 / 86 - 32 / 9 = 47 / 774 ∧ 311 / 86 - 7 / 2 = 5 / 43",
-      "statement_sha256": "18f74fa42e3301bd57abe3f06ffdc700671a4cb4faf9eb1c31c96e185c985c17"
     },
     {
       "name": "HadwigerNelson.fractional_weak_duality",
@@ -1247,11 +1226,6 @@
       "name": "HadwigerNelson.spindle_cap_extension_invariant",
       "statement": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V) (col : V → Finset (Fin 7)), HadwigerNelson.HasSevenTwoColoring G col → ∀ {k : ℕ} (caps : Fin k → V × V), (∀ (j : Fin k), (col (caps j).1 ∩ col (caps j).2).card = 1) → ∃ (col' : V ⊕ Fin k × Fin 3 → Finset (Fin 7)), HadwigerNelson.HasSevenTwoColoring (HadwigerNelson.SpindleExtend G caps) col' ∧ (∀ (v : V), col' (Sum.inl v) = col v) ∧ (∀ (j : Fin k), (col' (Sum.inl (caps j).1) ∩ col' (Sum.inr (j, 2))).card = 1) ∧ ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SpindleExtend G caps)), fc.totalWeight = 7 / 2",
       "statement_sha256": "3b3302f7ebff392d9962cb4b4744dd3c0c974623cc6b0dde793c1a4a712fd03a"
-    },
-    {
-      "name": "HadwigerNelson.torus_m9_ub_eq",
-      "statement": "(7 * 9 ^ 2 + 18 * 9 - 9) / (2 * 9 ^ 2 + 4 * 9 - 2) = 180 / 49",
-      "statement_sha256": "0d6f6798f3accb6a8baa46ef927b4f7e62c669af5145c62d2ae605d97d26b0f7"
     },
     {
       "name": "HadwigerNelson.torus_mod4_alpha_and_even_four_colorable",

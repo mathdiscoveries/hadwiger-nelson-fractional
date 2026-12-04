@@ -7,7 +7,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 713,
+      "line": 599,
       "kind": "junk_value_api",
       "declaration": "HadwigerNelson.InBiquadField",
       "api": "Real.sqrt",
@@ -22,7 +22,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 709,
+      "line": 596,
       "kind": "junk_value_api",
       "declaration": "HadwigerNelson.InQuadField",
       "api": "Real.sqrt",
@@ -50,7 +50,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 200,
+      "line": 119,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.TriLatticeCoreGraph",
       "snippet": "SimpleGraph.fromRel (fun u v => isTriUnitStep (core u - core v))",
@@ -61,7 +61,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 668,
+      "line": 564,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.UDPrimeGraph",
       "snippet": "SimpleGraph.fromRel fun u v => zmodSqNorm p (u - v) = 1",
@@ -72,10 +72,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1080,
+      "line": 719,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.benchmarks_k3_moser_golomb",
-      "snippet": "HasFractionalChromaticNumber MoserSpindleSpec (7 / 2)) ∧",
+      "snippet": "theorem benchmarks_k3_moser_golomb : ((∃ pts : Fin 3 → ℝ × ℝ, (∀ v : Fin 3, InQuadField 3 (pts v).1 ∧ InQuadField 3 (pts v).2) ∧ IsInducedUn",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -87,10 +87,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1270,
+      "line": 757,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.clique_cutset_bfold_gluing",
-      "snippet": "∃ fc : FractionalColoring G, fc.totalWeight = (k : ℚ) / (b : ℚ)",
+      "snippet": "theorem clique_cutset_bfold_gluing {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {k b : ℕ} (hb : 0 < b) (V₁ V₂ : Finset V) (hc",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -102,7 +102,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 910,
+      "line": 670,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.cycle5_chi_f_exact_spec",
       "snippet": "theorem cycle5_chi_f_exact_spec : HasFractionalChromaticNumber Cycle5GraphSpec (5 / 2)",
@@ -117,22 +117,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1144,
-      "kind": "division_operator",
-      "declaration": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
-      "snippet": "(7 : ℚ) / 2 < 39 / 11 ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 1106,
+      "line": 725,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
       "snippet": "theorem fu57_comb_chi_f_exact_spec : HasFractionalChromaticNumber G_FU57_combSpec (7 / 2)",
@@ -147,10 +132,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1122,
+      "line": 731,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.fu57_full_induced_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber G_FU57Spec (311 / 86)",
+      "snippet": "theorem fu57_full_induced_and_chi_f_exact : (∃ pts : Fin 57 → ℝ × ℝ, (∀ v : Fin 57, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2) ∧ IsI",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -162,10 +147,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1131,
+      "line": 733,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.fu57_out_induced_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber G_FU57_outSpec (32 / 9)",
+      "snippet": "theorem fu57_out_induced_and_chi_f_exact : (∃ pts : Fin 57 → ℝ × ℝ, (∀ v : Fin 57, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2) ∧ IsIn",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -177,7 +162,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1110,
+      "line": 727,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.fu57_par_chi_f_exact_spec",
       "snippet": "theorem fu57_par_chi_f_exact_spec : HasFractionalChromaticNumber G_FU57_parSpec (32 / 9)",
@@ -192,10 +177,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1102,
+      "line": 723,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.g23_induced_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber G23Spec (25 / 7)",
+      "snippet": "theorem g23_induced_and_chi_f_exact : (∃ pts : Fin 23 → ℝ × ℝ, (∀ v : Fin 23, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2) ∧ IsInduced",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -207,10 +192,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1093,
+      "line": 721,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.g26_induced_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber G26Spec (39 / 11)",
+      "snippet": "theorem g26_induced_and_chi_f_exact : (∃ pts : Fin 26 → ℝ × ℝ, (∀ v : Fin 26, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2) ∧ IsInduced",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -222,10 +207,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1139,
+      "line": 735,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.g69_induced_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber G_AS29_69Spec (202 / 55)",
+      "snippet": "theorem g69_induced_and_chi_f_exact : (∃ pts : Fin 69 → ℝ × ℝ, (∀ v : Fin 69, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2) ∧ IsInduced",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -237,10 +222,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1040,
+      "line": 713,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.g9Star_chi_f_exact_and_non_udg",
-      "snippet": "HasFractionalChromaticNumber G9StarSpec (11 / 3) ∧",
+      "snippet": "theorem g9Star_chi_f_exact_and_non_udg : HasFractionalChromaticNumber G9StarSpec (11 / 3) ∧ ¬ ∃ pts : Fin 9 → ℝ × ℝ, IsUnitDistanceEmbedding",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -252,10 +237,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1167,
+      "line": 739,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.geomM2_induced_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber GeomM2Spec (7 / 2)",
+      "snippet": "theorem geomM2_induced_and_chi_f_exact : (∃ pts : Fin 10 → ℝ × ℝ, (∀ v : Fin 10, InBiquadField (pts v).1 ∧ InBiquadField (pts v).2) ∧ IsIndu",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -295,10 +280,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1376,
+      "line": 773,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.mod49_quot_all_alpha_98_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber (Mod49QuotGraph d) (7 / 2)",
+      "snippet": "theorem mod49_quot_all_alpha_98_and_chi_f_exact (d : Option (ZMod 7)) : (∀ I : Finset (ZMod 49 × ZMod 7), IsIndepSet (Mod49QuotGraph d) I → ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -310,10 +295,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1321,
+      "line": 765,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.mod49_quot_blowup_classification",
-      "snippet": "HasFractionalChromaticNumber (Mod49QuotGraph d) (7 / 2)",
+      "snippet": "theorem mod49_quot_blowup_classification (d : Option (ZMod 7)) (hd : d = some 2 ∨ d = some 3 ∨ d = some 4 ∨ d = some 5) : (∀ u v : ZMod 49 ×",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -325,10 +310,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1334,
+      "line": 767,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.mod49_quot_exceptional_iso_q10",
-      "snippet": "(∃ fc : FractionalColoring (Mod49QuotGraph d), fc.totalWeight = 7 / 2)",
+      "snippet": "theorem mod49_quot_exceptional_iso_q10 (d : Option (ZMod 7)) (hd : d = none ∨ d = some 0 ∨ d = some 1 ∨ d = some 6) : Nonempty (Mod49QuotGra",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -340,10 +325,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1157,
+      "line": 737,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.multiSpindle_chi_f_exact_spec",
-      "snippet": "HasFractionalChromaticNumber (MultiSpindleSpec m) (7 / 2)",
+      "snippet": "theorem multiSpindle_chi_f_exact_spec (m : ℕ) (hm : 1 ≤ m) : HasFractionalChromaticNumber (MultiSpindleSpec m) (7 / 2)",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -355,10 +340,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1404,
+      "line": 779,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine",
-      "snippet": "∃ fc : FractionalColoring G, fc.totalWeight = 7 / 2",
+      "snippet": "theorem planar_udg_chi_f_le_seven_halves_of_le_nine {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {pts : ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -370,10 +355,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1029,
+      "line": 709,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_seven",
-      "snippet": "∃ fc : FractionalColoring G, fc.totalWeight = 7 / 2",
+      "snippet": "theorem planar_udg_chi_f_le_seven_halves_of_seven {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -385,10 +370,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 888,
+      "line": 664,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.q_sqrt11_udg_chi_f_le_seven_halves_spec",
-      "snippet": "∃ fc : FractionalColoring G, fc.totalWeight = 7 / 2",
+      "snippet": "theorem q_sqrt11_udg_chi_f_le_seven_halves_spec {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (pts : V → (ℚ × ℚ) × (ℚ × ℚ)) (h",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -400,10 +385,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 880,
+      "line": 662,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.q_sqrt_d_udg_chi_f_le_seven_halves_spec",
-      "snippet": "∃ fc : FractionalColoring G, fc.totalWeight = 7 / 2",
+      "snippet": "theorem q_sqrt_d_udg_chi_f_le_seven_halves_spec {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -415,7 +400,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 176,
+      "line": 99,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.scombAdj",
       "snippet": "| .inl u, .inl v => isTriUnitStep (core u - core v)",
@@ -426,10 +411,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1233,
+      "line": 751,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.scomb_torus_div6_le_seven_halves",
-      "snippet": "∃ fc : FractionalColoring (SCombTorusGraph m k caps), fc.totalWeight = 7 / 2",
+      "snippet": "theorem scomb_torus_div6_le_seven_halves {m k : ℕ} (h6 : 6 ∣ m) (caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)) (hcaps : ∀ j : Fin k, isT",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -441,10 +426,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1296,
+      "line": 761,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap",
-      "snippet": "(7 : ℚ) / 2 ≤ fc.totalWeight",
+      "snippet": "theorem scomb_torus_ge_seven_halves_of_cap {m k : ℕ} (hm : 3 ≤ m) (caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)) (j₀ : Fin k) (hj₀ : isT",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -456,10 +441,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1195,
+      "line": 745,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.scomb_torus_mod3_chi_f_exact_spec",
-      "snippet": "HasFractionalChromaticNumber SCombTorusMod3Spec (15 / 4)",
+      "snippet": "theorem scomb_torus_mod3_chi_f_exact_spec : HasFractionalChromaticNumber SCombTorusMod3Spec (15 / 4)",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -471,10 +456,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1284,
+      "line": 759,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
-      "snippet": "(7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ) - 2)",
+      "snippet": "theorem scomb_torus_odd_mult3_ub {m k : ℕ} (h3 : 3 ∣ m) (hodd : m % 2 = 1) (caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)) (hcaps : ∀ j :",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -500,10 +485,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1284,
+      "line": 759,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.scomb_torus_odd_mult3_ub",
-      "snippet": "(7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ) - 2)",
+      "snippet": "theorem scomb_torus_odd_mult3_ub {m k : ℕ} (h3 : 3 ∣ m) (hodd : m % 2 = 1) (caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)) (hcaps : ∀ j :",
       "details": [],
       "sources": [
         "static"
@@ -511,10 +496,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1190,
+      "line": 743,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
-      "snippet": "HasFractionalChromaticNumber (SCombSpec core caps) (7 / 2)",
+      "snippet": "theorem scomb_triangular_lattice_exact_of_diamond_spec {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) (hcaps : ∀ j : Fin k,",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -526,10 +511,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1183,
+      "line": 743,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.scomb_triangular_lattice_exact_of_diamond_spec",
-      "snippet": "(hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1))",
+      "snippet": "theorem scomb_triangular_lattice_exact_of_diamond_spec {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) (hcaps : ∀ j : Fin k,",
       "details": [],
       "sources": [
         "static"
@@ -537,10 +522,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1176,
+      "line": 741,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
-      "snippet": "∃ fc : FractionalColoring (SCombSpec core caps), fc.totalWeight = 7 / 2",
+      "snippet": "theorem scomb_triangular_lattice_le_seven_halves_spec {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) (hcaps : ∀ j : Fin k, ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -552,10 +537,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1175,
+      "line": 741,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec",
-      "snippet": "(hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1)) :",
+      "snippet": "theorem scomb_triangular_lattice_le_seven_halves_spec {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) (hcaps : ∀ j : Fin k, ",
       "details": [],
       "sources": [
         "static"
@@ -563,10 +548,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1214,
+      "line": 747,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.spindle_cap_extension_invariant",
-      "snippet": "(∃ fc : FractionalColoring (SpindleExtend G caps), fc.totalWeight = 7 / 2)",
+      "snippet": "theorem spindle_cap_extension_invariant {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (col : V → Finset (Fin 7)) (hcol : HasSe",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -578,25 +563,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1257,
-      "kind": "division_operator",
-      "declaration": "HadwigerNelson.torus_m9_ub_eq",
-      "snippet": "((7 * (9 : ℚ) ^ 2 + 18 * (9 : ℚ) - 9) / (2 * (9 : ℚ) ^ 2 + 4 * (9 : ℚ) - 2)) = 180 / 49",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Rat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 1347,
+      "line": 769,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber (SimpleGraph.fromRel (isTorusUnitStep 5)) (25 / 7) ∧",
+      "snippet": "theorem torus_mod5_alpha_and_scomb_chi_f_exact {k : ℕ} (caps : Fin k → (Fin 5 × Fin 5) × (Fin 5 × Fin 5)) (hcaps : ∀ j : Fin k, isTorusDiamo",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -622,10 +592,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1252,
+      "line": 755,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.torus_odd_mult3_ub_bounds",
-      "snippet": "(7 : ℚ) / 2 < (7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ) - 2) ∧",
+      "snippet": "theorem torus_odd_mult3_ub_bounds (m : ℕ) (hm : 9 ≤ m) : (7 : ℚ) / 2 < (7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ)",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -637,10 +607,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1252,
+      "line": 755,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.torus_odd_mult3_ub_bounds",
-      "snippet": "(7 : ℚ) / 2 < (7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ) - 2) ∧",
+      "snippet": "theorem torus_odd_mult3_ub_bounds (m : ℕ) (hm : 9 ≤ m) : (7 : ℚ) / 2 < (7 * (m : ℚ) ^ 2 + 18 * (m : ℚ) - 9) / (2 * (m : ℚ) ^ 2 + 4 * (m : ℚ)",
       "details": [],
       "sources": [
         "static"
@@ -648,10 +618,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1224,
+      "line": 749,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.triLattice_base_sevenTwo_invariant",
-      "snippet": "∀ a d : Fin n, isTriDiamondStep (core d - core a) → (col a ∩ col d).card = 1",
+      "snippet": "theorem triLattice_base_sevenTwo_invariant {n : ℕ} (core : Fin n → ℤ × ℤ) : ∃ col : Fin n → Finset (Fin 7), HasSevenTwoColoring (TriLatticeC",
       "details": [],
       "sources": [
         "static"
@@ -659,7 +629,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1009,
+      "line": 700,
       "kind": "nat_truncating_sub",
       "declaration": "HadwigerNelson.triLattice_three_colorable",
       "snippet": "(he12 : (e₁.1 - e₂.1) ^ 2 + (e₁.2 - e₂.2) ^ 2 = 1) :",
@@ -670,10 +640,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1385,
+      "line": 775,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud11_alpha_28_and_chi_f_exact",
-      "snippet": "HasFractionalChromaticNumber (UDPrimeGraph 11) (121 / 28) ∧",
+      "snippet": "theorem ud11_alpha_28_and_chi_f_exact : (∀ I : Finset (ZMod 11 × ZMod 11), IsIndepSet (UDPrimeGraph 11) I → I.card ≤ 28) ∧ (∃ I : Finset (ZM",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -685,10 +655,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 929,
+      "line": 674,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud11_alpha_le_34_and_witness_28",
-      "snippet": "(∀ fc : FractionalColoring (UDPrimeGraph 11), (121 : ℚ) / 34 ≤ fc.totalWeight) ∧",
+      "snippet": "theorem ud11_alpha_le_34_and_witness_28 : (∀ u : ZMod 11 × ZMod 11, ∃ S : Finset (ZMod 11 × ZMod 11), S.card = 12 ∧ ∀ v, v ∈ S ↔ (UDPrimeGra",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -700,10 +670,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 948,
+      "line": 680,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud19_chi_f_ge_361_99_spec",
-      "snippet": "(361 : ℚ) / 99 ≤ fc.totalWeight ∧ (7 : ℚ) / 2 < 361 / 99",
+      "snippet": "theorem ud19_chi_f_ge_361_99_spec (fc : FractionalColoring (UDPrimeGraph 19)) : (361 : ℚ) / 99 ≤ fc.totalWeight ∧ (7 : ℚ) / 2 < 361 / 99",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -715,10 +685,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1306,
+      "line": 763,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud19_witness_76_and_chi_f_le_19_4",
-      "snippet": "(∃ fc : FractionalColoring (UDPrimeGraph 19), fc.totalWeight = 19 / 4)",
+      "snippet": "theorem ud19_witness_76_and_chi_f_le_19_4 : (∃ I : Finset (ZMod 19 × ZMod 19), IsIndepSet (UDPrimeGraph 19) I ∧ I.card = 76) ∧ (∃ fc : Fract",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -730,10 +700,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 958,
+      "line": 682,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud23_alpha_le_131_and_gt_four",
-      "snippet": "(∀ fc : FractionalColoring (UDPrimeGraph 23), (529 : ℚ) / 131 ≤ fc.totalWeight) ∧",
+      "snippet": "theorem ud23_alpha_le_131_and_gt_four : (∀ u : ZMod 23 × ZMod 23, ∃ S : Finset (ZMod 23 × ZMod 23), S.card = 24 ∧ ∀ v, v ∈ S ↔ (UDPrimeGraph",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -745,10 +715,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 969,
+      "line": 684,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud31_alpha_le_240_and_gt_four",
-      "snippet": "(∀ fc : FractionalColoring (UDPrimeGraph 31), (961 : ℚ) / 240 ≤ fc.totalWeight) ∧",
+      "snippet": "theorem ud31_alpha_le_240_and_gt_four : (∀ u : ZMod 31 × ZMod 31, ∃ S : Finset (ZMod 31 × ZMod 31), S.card = 32 ∧ ∀ v, v ∈ S ↔ (UDPrimeGraph",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -760,7 +730,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 864,
+      "line": 658,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.ud7_chi_f_exact_spec",
       "snippet": "theorem ud7_chi_f_exact_spec : HasFractionalChromaticNumber (UDPrimeGraph 7) (7 / 2)",
@@ -775,10 +745,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 979,
+      "line": 688,
       "kind": "division_operator",
       "declaration": "HadwigerNelson.weil_hoffman_exceeds_four",
-      "snippet": "(4 : ℝ) < 1 + ((p : ℝ) + 1) / (2 * Real.sqrt (p : ℝ))",
+      "snippet": "theorem weil_hoffman_exceeds_four (p : ℕ) (hp : 34 ≤ p) : (4 : ℝ) < 1 + ((p : ℝ) + 1) / (2 * Real.sqrt (p : ℝ))",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
@@ -790,11 +760,11 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 979,
+      "line": 688,
       "kind": "junk_value_api",
       "declaration": "HadwigerNelson.weil_hoffman_exceeds_four",
       "api": "Real.sqrt",
-      "snippet": "(4 : ℝ) < 1 + ((p : ℝ) + 1) / (2 * Real.sqrt (p : ℝ))",
+      "snippet": "theorem weil_hoffman_exceeds_four (p : ℕ) (hp : 34 ≤ p) : (4 : ℝ) < 1 + ((p : ℝ) + 1) / (2 * Real.sqrt (p : ℝ))",
       "details": [
         "Real.sqrt"
       ],
@@ -810,11 +780,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 75,
-    "exact_lean_claims": 73,
+    "total_claims": 73,
+    "exact_lean_claims": 71,
     "lean_coverage_pct": 97.3,
     "counts_by_fidelity": {
-      "exact": 73,
+      "exact": 71,
       "weaker": 0,
       "different": 0,
       "unformalized": 2
@@ -3206,7 +3176,7 @@
       "HadwigerNelson.zmodSqNorm (HadwigerNelson.PalomarDefs)"
     ],
     "custom_definition_count": 1208,
-    "spec_comparator_checked": 170,
+    "spec_comparator_checked": 168,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -3263,7 +3233,6 @@
       "HadwigerNelson.fu57_full_induced_and_chi_f_exact": "(∃ (pts : Fin 57 → ℝ × ℝ), (∀ (v : Fin 57), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_FU57Spec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57Spec (311 / 86)",
       "HadwigerNelson.fu57_out_induced_and_chi_f_exact": "(∃ (pts : Fin 57 → ℝ × ℝ), (∀ (v : Fin 57), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_FU57_outSpec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_FU57_outSpec (32 / 9)",
       "HadwigerNelson.g69_induced_and_chi_f_exact": "(∃ (pts : Fin 69 → ℝ × ℝ), (∀ (v : Fin 69), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.G_AS29_69Spec pts) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.G_AS29_69Spec (202 / 55)",
-      "HadwigerNelson.fractional_hierarchy_and_gains_extended": "7 / 2 < 39 / 11 ∧ 39 / 11 < 32 / 9 ∧ 32 / 9 < 25 / 7 ∧ 25 / 7 < 311 / 86 ∧ 311 / 86 < 361 / 99 ∧ 361 / 99 < 202 / 55 ∧ 202 / 55 < 15 / 4 ∧ 311 / 86 - 32 / 9 = 47 / 774 ∧ 311 / 86 - 7 / 2 = 5 / 43",
       "HadwigerNelson.multiSpindle_chi_f_exact_spec": "∀ (m : ℕ), 1 ≤ m → HadwigerNelson.HasFractionalChromaticNumber (HadwigerNelson.MultiSpindleSpec m) (7 / 2)",
       "HadwigerNelson.geomM2_induced_and_chi_f_exact": "(∃ (pts : Fin 10 → ℝ × ℝ), (∀ (v : Fin 10), HadwigerNelson.InBiquadField (pts v).1 ∧ HadwigerNelson.InBiquadField (pts v).2) ∧ HadwigerNelson.IsInducedUnitDistanceEmbedding HadwigerNelson.GeomM2Spec pts) ∧ Nonempty (HadwigerNelson.GeomM2Spec ≃g HadwigerNelson.MultiSpindleSpec 2) ∧ HadwigerNelson.HasFractionalChromaticNumber HadwigerNelson.GeomM2Spec (7 / 2)",
       "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec": "∀ {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n), (∀ (j : Fin k), HadwigerNelson.isTriDiamondStep (core (caps j).2 - core (caps j).1)) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombSpec core caps)), fc.totalWeight = 7 / 2",
@@ -3274,7 +3243,6 @@
       "HadwigerNelson.scomb_torus_div6_le_seven_halves": "∀ {m k : ℕ}, 6 ∣ m → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m), (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), fc.totalWeight = 7 / 2",
       "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond": "∀ {m : ℕ} {p q : Fin m × Fin m}, ↑p.1 % 2 = 0 → ↑p.1 + 1 < m → ↑p.2 % 2 = 0 → ↑p.2 + 1 < m → ↑q.1 % 2 = 0 → ↑q.1 + 1 < m → ↑q.2 % 2 = 0 → ↑q.2 + 1 < m → ¬HadwigerNelson.isTorusUnitStep m p q ∧ ¬HadwigerNelson.isTorusDiamondStep m p q",
       "HadwigerNelson.torus_odd_mult3_ub_bounds": "∀ (m : ℕ), 9 ≤ m → 7 / 2 < (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2) ∧ (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2) < 15 / 4",
-      "HadwigerNelson.torus_m9_ub_eq": "(7 * 9 ^ 2 + 18 * 9 - 9) / (2 * 9 ^ 2 + 4 * 9 - 2) = 180 / 49",
       "HadwigerNelson.clique_cutset_bfold_gluing": "∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] {G : SimpleGraph V} {k b : ℕ}, 0 < b → ∀ (V₁ V₂ : Finset V), (∀ (v : V), v ∈ V₁ ∨ v ∈ V₂) → (∀ u ∈ V₁, ∀ v ∈ V₂, G.Adj u v → u ∈ V₂ ∨ v ∈ V₁) → (∀ u ∈ V₁ ∩ V₂, ∀ v ∈ V₁ ∩ V₂, u ≠ v → G.Adj u v) → ∀ (col₁ : V → Finset (Fin k)), (∀ v ∈ V₁, (col₁ v).card = b) → (∀ u ∈ V₁, ∀ v ∈ V₁, G.Adj u v → Disjoint (col₁ u) (col₁ v)) → ∀ (col₂ : V → Finset (Fin k)), (∀ v ∈ V₂, (col₂ v).card = b) → (∀ u ∈ V₂, ∀ v ∈ V₂, G.Adj u v → Disjoint (col₂ u) (col₂ v)) → ∃ (fc : HadwigerNelson.FractionalColoring G), fc.totalWeight = ↑k / ↑b",
       "HadwigerNelson.scomb_torus_odd_mult3_ub": "∀ {m k : ℕ}, 3 ∣ m → m % 2 = 1 → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m), (∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2) → ∃ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), fc.totalWeight = (7 * ↑m ^ 2 + 18 * ↑m - 9) / (2 * ↑m ^ 2 + 4 * ↑m - 2)",
       "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap": "∀ {m k : ℕ}, 3 ≤ m → ∀ (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) (j₀ : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j₀).1 (caps j₀).2 → ∀ (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), 7 / 2 ≤ fc.totalWeight",
@@ -3338,7 +3306,6 @@
       "HadwigerNelson.fu57_full_induced_and_chi_f_exact": "0c5a2dc2d344fcf96d8f8370752b6ec18ec62395fbbd7fc79478090e145f94fd",
       "HadwigerNelson.fu57_out_induced_and_chi_f_exact": "3476057949a9d5dd62cdc6d2636bba17b8fd5b1c4b792c8318b81ff94c23e8d7",
       "HadwigerNelson.g69_induced_and_chi_f_exact": "8f44de09e27a21b65aeb63dd176eef779bde6f3be60eeaf718ef26cfbc72ca86",
-      "HadwigerNelson.fractional_hierarchy_and_gains_extended": "18f74fa42e3301bd57abe3f06ffdc700671a4cb4faf9eb1c31c96e185c985c17",
       "HadwigerNelson.multiSpindle_chi_f_exact_spec": "97e9d5d7b4ec5ecfa8bef39931620bffad3bb529aef4959364487f8848d39810",
       "HadwigerNelson.geomM2_induced_and_chi_f_exact": "e098ee501a360d5e43673ca21b785e1f5b9ae9c2d6baf11552112f1b902c9728",
       "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec": "2aad38d194f2cc448299785c3874652da8809e2e4ec70f8de93408400b927740",
@@ -3349,7 +3316,6 @@
       "HadwigerNelson.scomb_torus_div6_le_seven_halves": "59c00693aee9a6dd575b9b52b5056583eb812a154a40c6c3cd4e63ec463c10a5",
       "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond": "f8db197d3226b661d229ae61697cd4bed5a8a0cbb3996f0a01ba6265e9efd6ca",
       "HadwigerNelson.torus_odd_mult3_ub_bounds": "e21d3583437a3e8add94aa0df7d609548511130b502a38c056514724e6f0ddb8",
-      "HadwigerNelson.torus_m9_ub_eq": "0d6f6798f3accb6a8baa46ef927b4f7e62c669af5145c62d2ae605d97d26b0f7",
       "HadwigerNelson.clique_cutset_bfold_gluing": "c64920a202f4c28118a5693751ac9fb055cbf334fab6bee066e923df8fd5c3c8",
       "HadwigerNelson.scomb_torus_odd_mult3_ub": "6da44638915d242b245e25bcb619d9ca834b49a9e50e1202fcc1e9ffd312286b",
       "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap": "26d27aca3c1eeab6a62b9b302df27c68ec8ba40ba8d8d0bc5b31c260a10dea82",
@@ -3413,7 +3379,6 @@
       "HadwigerNelson.fu57_full_induced_and_chi_f_exact": 0,
       "HadwigerNelson.fu57_out_induced_and_chi_f_exact": 0,
       "HadwigerNelson.g69_induced_and_chi_f_exact": 0,
-      "HadwigerNelson.fractional_hierarchy_and_gains_extended": 0,
       "HadwigerNelson.multiSpindle_chi_f_exact_spec": 2,
       "HadwigerNelson.geomM2_induced_and_chi_f_exact": 0,
       "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec": 5,
@@ -3424,7 +3389,6 @@
       "HadwigerNelson.scomb_torus_div6_le_seven_halves": 5,
       "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond": 11,
       "HadwigerNelson.torus_odd_mult3_ub_bounds": 2,
-      "HadwigerNelson.torus_m9_ub_eq": 0,
       "HadwigerNelson.clique_cutset_bfold_gluing": 18,
       "HadwigerNelson.scomb_torus_odd_mult3_ub": 6,
       "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap": 7,
@@ -3488,7 +3452,6 @@
       "HadwigerNelson.fu57_full_induced_and_chi_f_exact": "True",
       "HadwigerNelson.fu57_out_induced_and_chi_f_exact": "True",
       "HadwigerNelson.g69_induced_and_chi_f_exact": "True",
-      "HadwigerNelson.fractional_hierarchy_and_gains_extended": "True",
       "HadwigerNelson.multiSpindle_chi_f_exact_spec": "∃ (m : ℕ) (_ : 1 ≤ m), True",
       "HadwigerNelson.geomM2_induced_and_chi_f_exact": "True",
       "HadwigerNelson.scomb_triangular_lattice_le_seven_halves_spec": "∃ (n : ℕ) (k : ℕ) (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) (_ : ∀ (j : Fin k), HadwigerNelson.isTriDiamondStep (core (caps j).2 - core (caps j).1)), True",
@@ -3499,7 +3462,6 @@
       "HadwigerNelson.scomb_torus_div6_le_seven_halves": "∃ (m : ℕ) (k : ℕ) (_ : 6 ∣ m) (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) (_ : ∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2), True",
       "HadwigerNelson.torus_odd_grid_avoids_unit_and_diamond": "∃ (m : ℕ) (p : Fin m × Fin m) (q : Fin m × Fin m) (_ : ↑p.1 % 2 = 0) (_ : ↑p.1 + 1 < m) (_ : ↑p.2 % 2 = 0) (_ : ↑p.2 + 1 < m) (_ : ↑q.1 % 2 = 0) (_ : ↑q.1 + 1 < m) (_ : ↑q.2 % 2 = 0) (_ : ↑q.2 + 1 < m), True",
       "HadwigerNelson.torus_odd_mult3_ub_bounds": "∃ (m : ℕ) (_ : 9 ≤ m), True",
-      "HadwigerNelson.torus_m9_ub_eq": "True",
       "HadwigerNelson.clique_cutset_bfold_gluing": "∃ (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V) (k : ℕ) (b : ℕ) (_ : 0 < b) (V₁ : Finset V) (V₂ : Finset V) (_ : ∀ (v : V), v ∈ V₁ ∨ v ∈ V₂) (_ : ∀ u ∈ V₁, ∀ v ∈ V₂, G.Adj u v → u ∈ V₂ ∨ v ∈ V₁) (_ : ∀ u ∈ V₁ ∩ V₂, ∀ v ∈ V₁ ∩ V₂, u ≠ v → G.Adj u v) (col₁ : V → Finset (Fin k)) (_ : ∀ v ∈ V₁, (col₁ v).card = b) (_ : ∀ u ∈ V₁, ∀ v ∈ V₁, G.Adj u v → Disjoint (col₁ u) (col₁ v)) (col₂ : V → Finset (Fin k)) (_ : ∀ v ∈ V₂, (col₂ v).card = b) (_ : ∀ u ∈ V₂, ∀ v ∈ V₂, G.Adj u v → Disjoint (col₂ u) (col₂ v)), True",
       "HadwigerNelson.scomb_torus_odd_mult3_ub": "∃ (m : ℕ) (k : ℕ) (_ : 3 ∣ m) (_ : m % 2 = 1) (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) (_ : ∀ (j : Fin k), HadwigerNelson.isTorusDiamondStep m (caps j).1 (caps j).2), True",
       "HadwigerNelson.scomb_torus_ge_seven_halves_of_cap": "∃ (m : ℕ) (k : ℕ) (_ : 3 ≤ m) (caps : Fin k → (Fin m × Fin m) × Fin m × Fin m) (j₀ : Fin k) (_ : HadwigerNelson.isTorusDiamondStep m (caps j₀).1 (caps j₀).2) (fc : HadwigerNelson.FractionalColoring (HadwigerNelson.SCombTorusGraph m k caps)), True",
@@ -3525,7 +3487,6 @@
       "HadwigerNelson.exists_coset_shift_map": [
         "HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous"
       ],
-      "HadwigerNelson.fractional_hierarchy_and_gains_extended": [],
       "HadwigerNelson.fractional_weak_duality": [
         "HadwigerNelson.Sanity.fractional_weak_duality_nonvacuous"
       ],
@@ -3605,7 +3566,6 @@
       "HadwigerNelson.spindle_cap_extension_invariant": [
         "HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous"
       ],
-      "HadwigerNelson.torus_m9_ub_eq": [],
       "HadwigerNelson.torus_mod4_alpha_and_even_four_colorable": [],
       "HadwigerNelson.torus_mod5_alpha_and_scomb_chi_f_exact": [
         "HadwigerNelson.Sanity.torus_mod5_alpha_and_scomb_chi_f_exact_nonvacuous"
@@ -3805,17 +3765,6 @@
         "line": null,
         "kind": "division_operator",
         "declaration": "HadwigerNelson.cycle5_chi_f_exact_spec",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Rat"
@@ -4113,17 +4062,6 @@
         "line": null,
         "kind": "division_operator",
         "declaration": "HadwigerNelson.spindle_cap_extension_invariant",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Rat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "HadwigerNelson.torus_m9_ub_eq",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Rat"

@@ -5,27 +5,28 @@
   "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
   "auditors": [
     {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "verdict": "PASS",
       "blocking_reds": 0
     }
   ],
   "scope": {
     "unit": "numbered canonical claim",
-    "total_claims": 75,
+    "total_claims": 73,
     "compared_theorems": 71,
-    "exact": 73,
+    "exact": 71,
     "weaker": 0,
     "different": 0,
     "unformalized": 2,
     "public_definitions": 75,
-    "kernel_footguns": 47,
-    "spec_footguns": 56,
+    "kernel_footguns": 45,
+    "spec_footguns": 54,
     "nonvacuity_witnesses": 39,
     "affirmative_tests": 73,
     "negative_tests": 73,
     "sanity_theorems": 185,
-    "axiom_reports": 1155
+    "axiom_reports": 1155,
+    "note": "71 compared theorems (C01-C49, C51-C60, C62-C73) are exposed in Challenge.lean and comparator.json and are all exact; E2 and E3 are the 2 unformalized outside-Lean barriers (73 tracked claims). The 2 pure constant-arithmetic comparisons pruned in e57adbc (Class G2), former C50 fractional_hierarchy_and_gains_extended (PalomarBridge.lean) and former C61 torus_m9_ub_eq (SpindleTreeTorus.lean), remain proved as internal library helper lemmas and are still checked by #print axioms in Verify.lean (1,155 audited declarations); they are no longer compared claims."
   },
   "external_hypotheses": [],
   "claims": [
@@ -618,18 +619,6 @@
       "nonvacuous_witness": ""
     },
     {
-      "id": "C50",
-      "informal_statement": "Over `ℚ`, `(7 : ℚ) / 2 < 39 / 11`, `(39 : ℚ) / 11 < 32 / 9`, `(32 : ℚ) / 9 < 25 / 7`, `(25 : ℚ) / 7 < 311 / 86`, `(311 : ℚ) / 86 < 361 / 99`, `(361 : ℚ) / 99 < 202 / 55`, `(202 : ℚ) / 55 < 15 / 4`, `(311 : ℚ) / 86 - 32 / 9 = 47 / 774`, and `(311 : ℚ) / 86 - 7 / 2 = 5 / 43`.",
-      "lean_theorem": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
-      "lean_statement_sha256": "18f74fa42e3301bd57abe3f06ffdc700671a4cb4faf9eb1c31c96e185c985c17",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "is_main": true,
-      "role": "main",
-      "binders": 0,
-      "nonvacuous_witness": ""
-    },
-    {
       "id": "C51",
       "informal_statement": "For every `m : ℕ` with `1 ≤ m`, `HasFractionalChromaticNumber (MultiSpindleSpec m) (7 / 2)`.",
       "lean_theorem": "HadwigerNelson.multiSpindle_chi_f_exact_spec",
@@ -748,18 +737,6 @@
       "role": "supporting",
       "binders": 2,
       "nonvacuous_witness": "HadwigerNelson.Sanity.torus_odd_mult3_ub_bounds_nonvacuous"
-    },
-    {
-      "id": "C61",
-      "informal_statement": "Over `ℚ`, `(7 * (9 : ℚ) ^ 2 + 18 * (9 : ℚ) - 9) / (2 * (9 : ℚ) ^ 2 + 4 * (9 : ℚ) - 2) = 180 / 49`.",
-      "lean_theorem": "HadwigerNelson.torus_m9_ub_eq",
-      "lean_statement_sha256": "0d6f6798f3accb6a8baa46ef927b4f7e62c669af5145c62d2ae605d97d26b0f7",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting",
-      "binders": 0,
-      "nonvacuous_witness": ""
     },
     {
       "id": "C62",
@@ -975,11 +952,6 @@
     },
     {
       "kind": "division_operator",
-      "declaration": "HadwigerNelson.fractional_hierarchy_and_gains_extended",
-      "justification": "Division occurs only in rational literals (7/2, 39/11, 32/9, 25/7, 311/86, 361/99, 202/55, 15/4, 47/774, 5/43) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
-    },
-    {
-      "kind": "division_operator",
       "declaration": "HadwigerNelson.fu57_comb_chi_f_exact_spec",
       "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
     },
@@ -1132,11 +1104,6 @@
       "kind": "division_operator",
       "declaration": "HadwigerNelson.spindle_cap_extension_invariant",
       "justification": "Division occurs only in rational literals (7/2) whose denominators are nonzero numerals; no x/0 = 0 junk value is reachable."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "HadwigerNelson.torus_m9_ub_eq",
-      "justification": "Closed rational identity (7*81 + 162 - 9)/(162 + 36 - 2) = 720/196 = 180/49 in Q; denominators 196 and 49 are nonzero."
     },
     {
       "kind": "division_operator",

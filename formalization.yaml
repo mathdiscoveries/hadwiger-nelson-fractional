@@ -126,8 +126,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 71/71 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 71/71 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. A separate automated statement-fidelity review recorded in HadwigerNelson/fidelity.json (bound via HadwigerNelson/receipt.json) independently inspected all 71 compared formal Lean theorem statements and 75 shared definitions separately from proof generation, comparing each formal statement via blind back-translation against its informal mathematical statement and checking 39 non-vacuity witnesses and 54 domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HadwigerNelson"

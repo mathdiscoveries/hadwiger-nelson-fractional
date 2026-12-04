@@ -4,18 +4,18 @@
   "files": [
     {
       "path": "HadwigerNelson/fidelity.json",
-      "source_sha256": "c3310f1f4d5044361419ef901f12e68481c310a7eefc3e8f18ac712e9fff5aa0",
-      "source_lines": 1263,
-      "reader_sha256": "6e5cad470871f458e97e3d032deff0431a7203857adae3279d6a168beadcb413",
-      "reader_lines": 1218,
+      "source_sha256": "ef4c361bf476dff169982d98c3dcb1105c93db817c0c54e3493c52d9de936843",
+      "source_lines": 1230,
+      "reader_sha256": "dcb47accf620a23141f5de6f0408e334aa7bb6a48e2236df49605b40331f03f8",
+      "reader_lines": 1185,
       "summary": "16 internal workflow fields removed"
     },
     {
       "path": "HadwigerNelson/receipt.json",
-      "source_sha256": "3fcb462904a4bf3e5e02b049107aa810cd44d3acdbc3e9b88e85e2bbaa1bb18c",
-      "source_lines": 9245,
-      "reader_sha256": "6fbfc0f3ac3c75f13676f1daecf524e96da07b5bbd0d64aecb235806fd1b00a9",
-      "reader_lines": 9228,
+      "source_sha256": "54d8d6420f2e3f66cd27be75c31e415adf2acd1a2b6a84fd881382142a8bdab0",
+      "source_lines": 9183,
+      "reader_sha256": "2571a2a4293e5653a8dd0d2197b952d155fb348b846eecd2c342adb9cec14719",
+      "reader_lines": 9166,
       "summary": "14 internal workflow fields removed"
     },
     {
