@@ -4,11 +4,11 @@
   "files": [
     {
       "path": "HadwigerNelson/fidelity.json",
-      "source_sha256": "31d229cf6f2896e2e3e18955ac2ce4a9876898bbcfc945bfb7b4ef16a2ea448d",
-      "source_lines": 1262,
-      "reader_sha256": "ed789f4a6714fff047418dd7ca9510c903ec1d30e7dfe981909fa846ad3efb4c",
+      "source_sha256": "c3310f1f4d5044361419ef901f12e68481c310a7eefc3e8f18ac712e9fff5aa0",
+      "source_lines": 1263,
+      "reader_sha256": "6e5cad470871f458e97e3d032deff0431a7203857adae3279d6a168beadcb413",
       "reader_lines": 1218,
-      "summary": "15 internal workflow fields removed"
+      "summary": "16 internal workflow fields removed"
     },
     {
       "path": "HadwigerNelson/receipt.json",
