@@ -74,7 +74,16 @@ sources:
     author_endorsement: not-contacted
     note: "External background result (Weil 1948, Proc. Natl. Acad. Sci. USA 34(5), 204-207; Kloosterman sum bound |K(a,b;p)| <= 2 sqrt(p)) cited for the unformalized infinite prime tail E3 (p >= 43, p = 3 mod 4) beyond HadwigerNelson.weil_hoffman_exceeds_four."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/kooshi/hadwiger-nelson"
+    relationship: independent
+    note: "Earlier repository (Sept-Nov 2026) establishing prior-art results on split-heptadic chi_f <= 7/2 bounds, M10 trapezoidal bounds, and exact finite-field independence certificates on U_7, U_11, and U_23. This package formalizes the valuation-coset ceilings, finite-field bounds, and planar unit-distance obstructions independently in pure-kernel Lean 4 + Mathlib."
+  - id: "https://github.com/decalion89/chromatic-number-of-the-plane"
+    relationship: independent
+    note: "Earlier repository by S. Galan (Oct 2026; Zenodo DOI 10.5281/zenodo.22976635) studying p_7-adic coset maps over number fields and density bounds for the Hadwiger-Nelson problem. This package gives an independent pure-kernel Lean 4 + Mathlib formalization via Padic / PadicInt Hensel lifting alongside planar small-order obstructions and induced witnesses."
+  - id: "https://github.com/MildlyMeticulous/hn-2adic-obstruction"
+    relationship: independent
+    note: "Earlier repository (July 2026) giving an unramified dyadic valuation ring proof of chi(Q(sqrt(3), sqrt(11))^2) = 4. This package proves the biquadratic 4-coloring independently in pure-kernel Lean 4 + Mathlib alongside fractional chromatic number theorems and planar unit-distance witnesses."
 
 status:
   scope: "73 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 73 compared + 185 Sanity + 897 supporting public library theorems across 31 .lean files, 27,137 lines; 75 pure term-mode public definitions) in pure-kernel Lean 4 + Mathlib (0 sorry in solution proofs and checked declarations — Challenge.lean intentionally holds 73 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in BARRIERS.md."
