@@ -25,6 +25,13 @@ Two external-literature items remain outside pure-kernel Lean 4 and are document
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **D. R. Woodall**, *"Distances realized by sets covering the plane"* (Journal of Combinatorial Theory, Series A, 14(2), 187-200 (1973)) — Prior result for global 2-coloring of UD(Q^2), independently proved in HadwigerNelson.q_plane_two_colorable.
+- **Edward R. Scheinerman and Daniel H. Ullman**, *"Fractional Graph Theory: A Rational Approach to the Theory of Graphs"* (Wiley-Interscience, New York (1997)) — Classical reference for fractional chromatic number duality and clique-cutset amalgamation, independently proved in HadwigerNelson.clique_cutset_bfold_gluing.
+- **Dan Pritikin**, *"All unit-distance graphs of order 6197 are 6-colorable"* (`doi:10.1006/jctb.1998.1823`) — External background result (Pritikin 1998, J. Combin. Theory Ser. B 73(2), 159-163; v_5 >= 13, 4-colorability of planar unit-distance graphs on <= 12 vertices) cited for the unformalized unconditional extension E2 of...
+- **Andre Weil**, *"On some exponential sums (1948)"* (`doi:10.1073/pnas.34.5.204`) — External background result (Weil 1948, Proc. Natl. Acad. Sci. USA 34(5), 204-207; Kloosterman sum bound |K(a,b;p)| <= 2 sqrt(p)) cited for the unformalized infinite prime tail E3 (p >= 43, p = 3 mod 4) beyond HadwigerNelson.weil_hoffman_exceeds_four.
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Pure-kernel Lean 4.35 build and 71/71 Palomar Comparator verification passed; Palomar registry submission is pending.
