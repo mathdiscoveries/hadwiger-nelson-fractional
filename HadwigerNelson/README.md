@@ -23,8 +23,8 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
   matching all `39` binder-bearing compared theorems + `146` affirmative and negative definition
   tests exercising all `75` public definitions + `897` supporting public library theorems).
 - **Source digest & build status** (pure-kernel Lean 4.35 build, `71/71` Palomar Comparator check, kernel-bound Sanity verification, and `#print axioms` audit passed; Palomar registry submission is pending):
-  - `sources_sha256`: `58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19`
-  - `packet_sha256`: `c142b88198bd1d91e8f1018041bea374d4c8ec81966c22f9bab0b6a636496186`
+  - `sources_sha256`: `58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19` (exposed in shipped `HadwigerNelson/receipt.json` and `HadwigerNelson/fidelity.json`)
+  - Historical pre-export `packet_sha256`: `c142b88198bd1d91e8f1018041bea374d4c8ec81966c22f9bab0b6a636496186` (archived outside this standalone export at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`)
 - **Trust boundary:** Two external-literature companion-paper items remain outside pure-kernel Lean 4
   and are documented in [`../BARRIERS.md`](../BARRIERS.md) and the companion claim ledger at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`:
   (1) unconditional `χ_f < 4` for `n ≤ 11` planar UDGs (requiring Pritikin 1998 `v₅ ≥ 13` and

@@ -86,7 +86,7 @@ related_formalizations:
     note: "Earlier repository (July 2026) giving an unramified dyadic valuation ring proof of chi(Q(sqrt(3), sqrt(11))^2) = 4. This package proves the biquadratic 4-coloring independently in pure-kernel Lean 4 + Mathlib alongside fractional chromatic number theorems and planar unit-distance witnesses."
 
 status:
-  scope: "71 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 71 compared + 185 Sanity + 897 supporting public library theorems across 31 .lean files, 27,137 lines; 75 pure term-mode public definitions) in pure-kernel Lean 4 + Mathlib (0 sorry in solution proofs and checked declarations — Challenge.lean intentionally holds 73 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in BARRIERS.md."
+  scope: "71 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 71 compared + 185 Sanity + 897 supporting public library theorems across 31 .lean files, 27,137 lines; 75 pure term-mode public definitions) in pure-kernel Lean 4 + Mathlib (0 sorry in solution proofs and checked declarations — Challenge.lean intentionally holds 71 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in BARRIERS.md."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -127,7 +127,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 73 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 71/71 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. No human mathematician has yet refereed the proof."
+  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 71/71 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HadwigerNelson"
