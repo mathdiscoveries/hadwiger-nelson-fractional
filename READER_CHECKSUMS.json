@@ -6,17 +6,17 @@
       "path": "HadwigerNelson/fidelity.json",
       "source_sha256": "ef4c361bf476dff169982d98c3dcb1105c93db817c0c54e3493c52d9de936843",
       "source_lines": 1230,
-      "reader_sha256": "dcb47accf620a23141f5de6f0408e334aa7bb6a48e2236df49605b40331f03f8",
-      "reader_lines": 1185,
-      "summary": "16 internal workflow fields removed"
+      "reader_sha256": "3765a4726732b8629cdd0c4ec24179e17332f874ed2ca913c735c71f605982cd",
+      "reader_lines": 1178,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "HadwigerNelson/receipt.json",
       "source_sha256": "54d8d6420f2e3f66cd27be75c31e415adf2acd1a2b6a84fd881382142a8bdab0",
       "source_lines": 9183,
-      "reader_sha256": "2571a2a4293e5653a8dd0d2197b952d155fb348b846eecd2c342adb9cec14719",
-      "reader_lines": 9166,
-      "summary": "14 internal workflow fields removed"
+      "reader_sha256": "00a46323f11408a9ce9971f2506623fc32b3545a9c2ffa23250d9b868ccccd9b",
+      "reader_lines": 9165,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
@@ -32,7 +32,7 @@
       "source_lines": 96,
       "reader_sha256": "4c9b0a4d0299077e679a39f2cde9c81d2a3ead69afc1ea773e0e13907a18f42b",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

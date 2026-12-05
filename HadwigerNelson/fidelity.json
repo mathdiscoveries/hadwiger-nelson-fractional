@@ -3,13 +3,6 @@
   "target": "HadwigerNelson",
   "spec_module": "Challenge",
   "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
-  "auditors": [
-    {
-      "date": "2026-12-04",
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "scope": {
     "unit": "numbered canonical claim",
     "total_claims": 73,
