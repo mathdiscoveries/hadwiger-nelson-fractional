@@ -96,14 +96,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -126,8 +126,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated statement-fidelity review)"
-  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 71/71 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. A separate automated statement-fidelity review recorded in HadwigerNelson/fidelity.json (bound via HadwigerNelson/receipt.json) independently inspected all 71 compared formal Lean theorem statements and 75 shared definitions separately from proof generation, comparing each formal statement via blind back-translation against its informal mathematical statement and checking 39 non-vacuity witnesses and 54 domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via HadwigerNelson/Verify.lean and HadwigerNelson/Sanity.lean (0 sorry in solution proofs and checked declarations; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}). Pure-kernel Lean 4.35 build, 71/71 Palomar Comparator check, kernel-bound Sanity verification, and #print axioms audit passed (sources_sha256 58549ed9...); Palomar registry submission is pending. A separate automated statement-fidelity review recorded in HadwigerNelson/fidelity.json (bound via HadwigerNelson/receipt.json) independently inspected all 71 compared formal Lean theorem statements and 75 shared definitions separately from proof generation, comparing each formal statement via blind back-translation against its informal mathematical statement and checking 39 non-vacuity witnesses and 54 domain/quantifier signoffs (verdict PASS, 0 blocking issues). An automated statement-fidelity assessment recorded in HadwigerNelson/fidelity.json documents the 71 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs (verdict PASS, 0 blocking issues). Because the shipped reader copy of HadwigerNelson/fidelity.json omits model, harness, and session provenance, it documents the statement-fidelity assessment and checks rather than proving separation from proof generation. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HadwigerNelson"
