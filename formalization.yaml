@@ -86,7 +86,7 @@ related_formalizations:
     note: "Earlier repository (July 2026) giving an unramified dyadic valuation ring proof of chi(Q(sqrt(3), sqrt(11))^2) = 4. This package proves the biquadratic 4-coloring independently in pure-kernel Lean 4 + Mathlib alongside fractional chromatic number theorems and planar unit-distance witnesses."
 
 status:
-  scope: "71 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 71 compared + 185 Sanity + 897 supporting public library theorems across 31 .lean files, 27,137 lines; 75 pure term-mode public definitions) in pure-kernel Lean 4 + Mathlib (0 sorry in solution proofs and checked declarations — Challenge.lean intentionally holds 71 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in BARRIERS.md."
+  scope: "71 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 71 compared + 185 Sanity + 897 supporting public library theorems across 31 .lean files, 27,137 lines; 75 pure term-mode public definitions) in pure-kernel Lean 4 + Mathlib (0 sorry in solution proofs and checked declarations — Challenge.lean intentionally holds 71 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in the companion archive at https://mathdiscoveries.org/results/hadwiger-nelson-fractional."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -107,8 +107,9 @@ automation:
 
 fidelity:
   divergences: >-
-    Two external-literature companion-paper items remain outside pure-kernel Lean 4 (see
-    BARRIERS.md; the formerly outside-Lean n = 8, 9 {K_4, K_{2,3}, W_5}-free census E1,
+    Two external-literature companion-paper items remain outside pure-kernel Lean 4 (documented
+    in the companion archive at https://mathdiscoveries.org/results/hadwiger-nelson-fractional;
+    the formerly outside-Lean n = 8, 9 {K_4, K_{2,3}, W_5}-free census E1,
     mod-49 alpha(Q_{1,0}) = 98 bound E4, finite UD(F_11^2) exact alpha = 28 certificate,
     and finite torus/odd-multiple-of-3 family E5 are now completely proved in pure-kernel
     Lean 4):
