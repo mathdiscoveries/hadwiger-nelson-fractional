@@ -32,12 +32,12 @@ sources:
   - title: "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/hadwiger-nelson-fractional"
+    id: "https://doi.org/10.5281/zenodo.24908807"
     type: paper
-    location: "https://mathdiscoveries.org/results/hadwiger-nelson-fractional"
+    location: "https://doi.org/10.5281/zenodo.24908807"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/hadwiger-nelson-fractional."
   - title: "Distances realized by sets covering the plane"
     authors:
       - "D. R. Woodall"
