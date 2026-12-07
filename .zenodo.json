@@ -32,6 +32,16 @@
       "resource_type": "other"
     },
     {
+      "identifier": "10.1016/0097-3165(73)90020-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0012-365X(90)90324-B",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "10.1006/jctb.1998.1823",
       "relation": "references",
       "resource_type": "publication-article"
@@ -40,6 +50,16 @@
       "identifier": "10.1073/pnas.34.5.204",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2311.10069",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.12325",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

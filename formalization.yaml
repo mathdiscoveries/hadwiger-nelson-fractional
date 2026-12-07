@@ -41,11 +41,39 @@ sources:
   - title: "Distances realized by sets covering the plane"
     authors:
       - "D. R. Woodall"
+    id: "https://doi.org/10.1016/0097-3165(73)90020-4"
     type: paper
     location: "Journal of Combinatorial Theory, Series A, 14(2), 187-200 (1973)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior result for global 2-coloring of UD(Q^2), independently proved in HadwigerNelson.q_plane_two_colorable."
+    note: "Prior result for global 2-coloring of UD(Q^2), independently proved in HadwigerNelson.q_plane_two_colorable (C06)."
+  - title: "Additive k-colorable extensions of the rational plane"
+    authors:
+      - "Klaus G. Fischer"
+    id: "https://doi.org/10.1016/0012-365X(90)90324-B"
+    type: paper
+    location: "Discrete Mathematics 82(2) (1990), 181-195 (Zbl 0715.05031)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Prior additive coloring ceilings for quadratic planes: global 2-coloring of UD(Q(sqrt(33))^2) and global 3-coloring of UD(Q(sqrt(3))^2). Both results are reproduced and independently proved in pure-kernel Lean 4 via 2-adic Hensel lifting and the ramified prime (sqrt(3)) in HadwigerNelson.q_sqrt33_plane_two_colorable_spec (C07) and HadwigerNelson.q_sqrt3_plane_three_colorable_spec (C08)."
+  - title: "A planar geometric graph of chromatic number four"
+    authors:
+      - "Klaus G. Fischer"
+    id: "https://zbmath.org/?q=an:0832.05044"
+    type: paper
+    location: "Congressus Numerantium 104 (1994), 73-79 (Zbl 0832.05044)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Prior additive 4-coloring ceiling chi(UD(Q(sqrt(3), sqrt(11))^2)) = 4. Reproduced and independently proved in pure-kernel Lean 4 via the unramified dyadic residue field F_4 in HadwigerNelson.k_plane_four_colorable_spec (C09), paired with the Moser spindle M_7 lower bound in HadwigerNelson.benchmarks_k3_moser_golomb (C41)."
+  - title: "The fractional chromatic number of the plane"
+    authors:
+      - "David C. Fisher"
+      - "Daniel H. Ullman"
+    type: paper
+    location: "Geombinatorics 2(1) (1992), 8-12"
+    relationship: other
+    author_endorsement: not-contacted
+    note: "Introduces the 57-vertex inward-hinge unit-distance configuration G_{FU,57} and establishes the lower bound chi_f(G_{FU,57}) >= 32/9 (alongside chi_f(M_7) = 7/2). This package reuses the 57-vertex configuration and reproduces chi_f(M_7) = 7/2 (C41) and the 32/9 lower bound on Layer 2 G_{par,177}, while establishing the exact 3-layer fractional chromatic number ablation and hinge-orientation comparison: chi_f(G_{comb,114}) = 7/2 (C44), exact chi_f(G_{par,177}) = 32/9 (C45), subgraph nesting G_{comb,114} <= G_{par,177} <= G_{FU,57} (C46), exact chi_f(G_{FU,57}) = 311/86 on the full 198-edge induced inward-hinge graph (C47), and exact chi_f(G_{FU,57}^{out}) = 32/9 on the 198-edge outward-hinge sibling (C48), showing the strict gain 311/86 > 32/9 from the 21 inward cross-edges."
   - title: "Fractional Graph Theory: A Rational Approach to the Theory of Graphs"
     authors:
       - "Edward R. Scheinerman"
@@ -54,7 +82,7 @@ sources:
     location: "Wiley-Interscience, New York (1997)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classical reference for fractional chromatic number duality and clique-cutset amalgamation, independently proved in HadwigerNelson.clique_cutset_bfold_gluing."
+    note: "Classical reference for fractional chromatic number duality and clique-cutset amalgamation, independently proved in HadwigerNelson.clique_cutset_bfold_gluing (C62)."
   - title: "All unit-distance graphs of order 6197 are 6-colorable"
     authors:
       - "Dan Pritikin"
@@ -73,6 +101,27 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "External background result (Weil 1948, Proc. Natl. Acad. Sci. USA 34(5), 204-207; Kloosterman sum bound |K(a,b;p)| <= 2 sqrt(p)) cited for the unformalized infinite prime tail E3 (p >= 43, p = 3 mod 4) beyond HadwigerNelson.weil_hoffman_exceeds_four."
+  - title: "The fractional chromatic number of the plane is at least 4"
+    authors:
+      - "Máté Matolcsi"
+      - "Imre Z. Ruzsa"
+      - "Dániel Varga"
+      - "Pál Zsámboki"
+    id: "https://arxiv.org/abs/2311.10069"
+    type: paper
+    location: "arXiv:2311.10069 (2023; rev. 2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the 27-vertex Moser-lattice unit-distance point configuration G_27 and proves its geometric fractional chromatic number chi_{gf}(G_27) = 4 (yielding chi_f(R^2) >= 4). This package reuses the 27-point MRVZ configuration to certify its induced unit-distance embedding in Q(sqrt(3), sqrt(11))^2 (HadwigerNelson.mrvzG27_induced_in_biquad_real, C10) and establishes its contrasting ordinary (unconstrained) chromatic and exact fractional chromatic numbers chi(G_27) = chi_f(G_27) = 3 (HadwigerNelson.mrvzG27_three_colorable_and_chi_f_three, C11); MRVZ's geometric chi_{gf}(G_27) = 4 and chi_f(R^2) >= 4 results are not formalized here."
+  - title: "A note on geometric colorings of the Moser lattice"
+    authors:
+      - "Ákos Dúcz"
+    id: "https://arxiv.org/abs/2606.12325"
+    type: paper
+    location: "arXiv:2606.12325 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background work on the Moser lattice containing the MRVZ configuration G_27: exhibits integral geometric 4-colorings of the Moser lattice (showing chi_{gf} <= 4 on that lattice, matching MRVZ's lower bound chi_{gf}(G_27) = 4). The 27-point configuration itself originates in Matolcsi-Ruzsa-Varga-Zsamboki (arXiv:2311.10069); this package reuses that configuration solely for the induced embedding C10 and ordinary chromatic audit chi(G_27) = chi_f(G_27) = 3 (C11), and does not formalize Ducz's geometric 4-colorings."
 
 related_formalizations:
   - id: "https://github.com/kooshi/hadwiger-nelson"
