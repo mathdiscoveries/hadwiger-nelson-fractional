@@ -4,19 +4,19 @@ version: "v0.4"
 project:
   name: "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers"
   description: >-
-    Lean 4 + Mathlib formalization of fractional chromatic number theorems, valuation-coset
-    ceilings, induced planar unit-distance witnesses, finite-field and mod-49 quotient
-    classifications, and spindle/torus collapse barriers for the fractional Hadwiger-Nelson
-    problem. Over subfields of K = Q(sqrt(3), sqrt(11)), it proves global p-adic colorings of
-    Q^2 (2), Q(sqrt(33))^2 (2), Q(sqrt(3))^2 (3), and K^2 (4); a split-heptadic map into
-    UD(F_7^2) giving chi_f <= 7/2 on finite UDGs in Q(sqrt(d))^2 ((d/7) = +1, including
-    Q(sqrt(11))^2); odd girth 5 and unit C_5 (5/2) in Q(sqrt(11))^2; exact UD(F_3^2) (3) and
-    UD(F_11^2) (alpha = 28, chi_f = 121/28 > 4); UD(F_p^2) bounds for p in {19, 23, 31}; exact
-    alpha = 98 and chi_f = 7/2 across all eight mod-49 order-7 quotients; and the Weil-Hoffman
-    threshold (p >= 34). For planar UDGs, it proves {K_4, K_{2,3}, W_5}-freeness, complete
-    chi_f <= 7/2 for all n <= 9 (n* >= 10), G_8*/G_9* non-embeddability, the two-circle
-    obstruction, exact alpha(G_10) = 4, induced witnesses G_26 (39/11), G_23 (25/7),
-    G_{FU,57} (311/86 vs 32/9), and G_{AS29,69} (202/55), plus spindle-cap and torus laws.
+    Lean 4 + Mathlib formalization of fractional chromatic numbers, valuation-coset ceilings,
+    planar unit-distance witnesses, finite-field and mod-49 quotients, and spindle/torus
+    barriers for the fractional Hadwiger-Nelson problem. Over K = Q(sqrt(3), sqrt(11)) and
+    subfields, it proves p-adic colorings of Q^2 (2), Q(sqrt(33))^2 (2), Q(sqrt(3))^2 (3), and
+    K^2 (4); a split-heptadic map from the plane over Q[X]/(X^2 - d) into UD(F_7^2)
+    (7 | t^2 - d, 7 nmid t) giving chi_f <= 7/2 on finite graphs placed there (real quadratic
+    plane Q(sqrt(d))^2 for positive nonsquare d, including Q(sqrt(11))^2); odd girth 5 and
+    unit C_5 (5/2) in Q(sqrt(11))^2; exact UD(F_3^2) (3) and UD(F_11^2) (alpha = 28,
+    chi_f = 121/28 > 4); UD(F_p^2) bounds (p = 19, 23, 31); exact alpha = 98, chi_f = 7/2 on
+    all eight mod-49 quotients; and Weil-Hoffman threshold p >= 34. For planar UDGs, it proves
+    {K_4, K_{2,3}, W_5}-freeness, chi_f <= 7/2 (n <= 9, n* >= 10), G_8*/G_9*
+    non-embeddability, two-circle obstruction, alpha(G_10) = 4, G_26 (39/11), G_23 (25/7),
+    G_{FU,57} (311/86 vs 32/9), G_{AS29,69} (202/55), and spindle/torus laws.
     https://mathdiscoveries.org/results/hadwiger-nelson-fractional
   authors:
     - "Tyler B. Hughes"
@@ -211,9 +211,9 @@ alignment:
     - name: "ud7_chi_f_exact_spec"
       informal: "C14. Exact fractional chromatic number chi_f(UD(F_7^2)) = 7/2."
     - name: "q_sqrt_d_plane_hom_ud7_spec"
-      informal: "C15. Unit-edge-preserving map on the Q(sqrt(d))^2 coefficient plane into UD(F_7^2) whenever 7 | t^2 - d, 7 nmid t."
+      informal: "C15. Whenever 7 | t^2 - d and 7 nmid t, there exists a unit-edge-preserving map from the coefficient plane over Q[X]/(X^2 - d) (formal squared distance quadSqDist d = (1, 0)) into UD(F_7^2); for positive nonsquare d this interprets as the real quadratic plane Q(sqrt(d))^2."
     - name: "q_sqrt_d_udg_chi_f_le_seven_halves_spec"
-      informal: "C16. Every finite graph with an injective quadSqDist placement in Q(sqrt(d))^2 (7 | t^2 - d, 7 nmid t) admits a fractional coloring of weight 7/2."
+      informal: "C16. Whenever 7 | t^2 - d and 7 nmid t, every finite graph with an injective quadSqDist d edge-preserving placement in the coefficient plane over Q[X]/(X^2 - d) admits a fractional coloring of weight 7/2; for positive nonsquare d this yields chi_f <= 7/2 for finite unit-distance graphs in the real quadratic plane Q(sqrt(d))^2."
     - name: "q_sqrt11_udg_chi_f_le_seven_halves_spec"
       informal: "C17. Every finite graph with an injective quadSqDist placement in Q(sqrt(11))^2 admits a fractional coloring of weight 7/2."
     - name: "no_unit_triangle_in_Q_sqrt11_spec"
@@ -295,7 +295,7 @@ alignment:
     - name: "triLattice_base_sevenTwo_invariant"
       informal: "C57. Base generation (k = 0) of the (7:2)-coloring and tip-intersection invariant on every finite core H subset T."
     - name: "scomb_torus_div6_le_seven_halves"
-      informal: "C58. Universal torus collapse: whenever 6 | m, S_comb(T/mT) with arbitrary diamond caps satisfies chi_f <= 7/2."
+      informal: "C58. Universal torus collapse: whenever 6 | m and every cap joins a diamond-step pair (isTorusDiamondStep m), S_comb(T/mT) admits a fractional coloring of weight 7/2 (hence chi_f <= 7/2)."
     - name: "torus_odd_grid_avoids_unit_and_diamond"
       informal: "C59. Interior even subgrid vertices on T/mT avoid both unit steps and sqrt(3)-diamond steps."
     - name: "torus_odd_mult3_ub_bounds"
