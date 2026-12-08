@@ -25,7 +25,7 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
   the `2` retained constant-arithmetic helper lemmas `fractional_hierarchy_and_gains_extended` and
   `torus_m9_ub_eq`; non-theorem definitions are not individually queried by `#print axioms`).
 - **Source digest & build status** (local pure-kernel Lean 4.35 build, `Sanity.lean`, and `Verify.lean` `#print axioms` checks passed; no completed Palomar Comparator execution report is pinned in this repository, and Palomar Comparator verification is performed through the Palomar submission pipeline):
-  - `sources_sha256`: `58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19` (exposed in shipped `HadwigerNelson/receipt.json` and `HadwigerNelson/fidelity.json`)
+  - Current `sources_sha256` and per-file digests are recorded in shipped `HadwigerNelson/receipt.json` (and mapped in `READER_CHECKSUMS.json` for exported reader copies).
   - Historical pre-export `packet_sha256`: `c142b88198bd1d91e8f1018041bea374d4c8ec81966c22f9bab0b6a636496186` (archived outside this standalone export at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`)
 - **Trust boundary:** Two external-literature companion-paper items remain outside pure-kernel Lean 4
   and are documented in the companion claim ledger at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`:
