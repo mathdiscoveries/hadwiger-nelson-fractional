@@ -354,7 +354,10 @@ theorem ud7_chi_f_exact_spec : HasFractionalChromaticNumber (UDPrimeGraph 7) (7 
   rw [UDPrimeGraph_7_eq]
   exact ud7_chi_f_exact
 
-/-- Global split-heptadic homomorphism `UD(ℚ(√d)²) → UD(𝔽₇²)` for every integer `d` with `(d / 7) = +1`. -/
+/-- Global split-heptadic map from the coefficient plane over `ℚ[X]/(X² - d)` (formal squared
+distance `quadSqDist d = (1, 0)`) into `UD(𝔽₇²)` whenever `7 ∣ t² - d` and `7 ∤ t` (which
+permits arbitrary integer `d`, including square and negative `d`; for positive nonsquare `d`,
+this interprets as the real quadratic plane `ℚ(√d)²`). -/
 theorem q_sqrt_d_plane_hom_ud7_spec (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hndiv : ¬ (7 : ℤ) ∣ t) :
     ∃ Φ : ((ℚ × ℚ) × (ℚ × ℚ)) → (ZMod 7 × ZMod 7),
       ∀ p q : (ℚ × ℚ) × (ℚ × ℚ), quadSqDist d p q = (1, 0) → (UDPrimeGraph 7).Adj (Φ p) (Φ q) := by
@@ -363,7 +366,10 @@ theorem q_sqrt_d_plane_hom_ud7_spec (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d)
   exact ⟨fun p => Φ (toQuadExtPair d p), fun p q h =>
     hΦ (toQuadExtPair d p) (toQuadExtPair d q) ((quadSqDist_eq_one_iff d p q).mp h)⟩
 
-/-- Every finite unit-distance graph in `ℚ(√d)²` (`(d / 7) = +1`) admits a fractional coloring of weight `7 / 2`. -/
+/-- Every finite graph with an injective `quadSqDist d` edge-preserving placement in the
+coefficient plane over `ℚ[X]/(X² - d)` (`7 ∣ t² - d`, `7 ∤ t`; interpreted as the real
+quadratic plane `ℚ(√d)²` when `d` is positive and nonsquare) admits a fractional coloring of
+weight `7 / 2`. -/
 theorem q_sqrt_d_udg_chi_f_le_seven_halves_spec {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hndiv : ¬ (7 : ℤ) ∣ t)
     (pts : V → (ℚ × ℚ) × (ℚ × ℚ)) (hinj : Function.Injective pts)

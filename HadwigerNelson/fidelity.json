@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "HadwigerNelson",
   "spec_module": "Challenge",
-  "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
+  "sources_sha256": "8a3d7fa267d1f302f8ac0454004dc122d9cfcf58b6da0fbba02c0f565330935c",
   "scope": {
     "unit": "numbered canonical claim",
     "total_claims": 73,
@@ -1174,5 +1174,6 @@
       "justification": "Real.sqrt p with p >= 34 is the true positive square root; no junk value."
     }
   ],
-  "blocking_findings": []
+  "blocking_findings": [],
+  "shipped_source_files": 29
 }

@@ -23,7 +23,8 @@ algebraic unit-distance realizations over `ℚ(√3)`, `ℚ(√11)`, `ℚ(√33)
 `K = ℚ(√3, √11)` lifted unconditionally to `ℝ × ℝ`:
 
 1. **Exact Number Fields & Real Embeddings**:
-   - `QuadExt (D : ℤ)` (`a + b√D`, `CommRing`, `toReal`, and `toReal_injective` for non-square `D`),
+   - `QuadExt (D : ℤ)` (`ℚ[X]/(X² - D)`, `CommRing`, `toReal`, and `toReal_injective` for
+     nonnegative non-square `D`, i.e. `0 ≤ (D : ℝ)` and `∀ q : ℚ, q² ≠ D`),
    - `BiquadK` (`ℚ(√3, √11)`, `CommRing`, embeddings of `QuadExt 3`, `QuadExt 11`, `QuadExt 33`,
      and unconditional **`BiquadK.toReal_injective`** into `ℝ`),
    - Scaled integer coordinate ring `BiquadZ` (`toBiquadK`, `sqDistZ`, `isInducedUDG_of_biquadZ`).
@@ -32,10 +33,13 @@ algebraic unit-distance realizations over `ℚ(√3)`, `ℚ(√11)`, `ℚ(√33)
    - `q_sqrt33_plane_two_colorable` (`χ(ℚ(√33)²) = χ_f(ℚ(√33)²) = 2`, via Hensel `√33 ∈ ℤ₂`),
    - `q_sqrt3_plane_three_colorable` (`χ(ℚ(√3)²) = χ_f(ℚ(√3)²) = 3`, via `𝔭₃ = (√3)`),
    - `q_sqrt_d_plane_hom_ud7` & `q_sqrt11_udg_chi_f_le_seven_halves` (split `𝔭₇`-adic coset
-     homomorphism into `UD(𝔽₇²)` proving `χ_f(G) ≤ 7/2` for every finite UDG in `ℚ(√d)²`
-     whenever `(d / 7) = +1`, including `d = 11`; prior art credited to `kooshi/hadwiger-nelson`
-     `FS56-T5` & S. Galán Oct 2026),
-   - `k_plane_four_colorable` (`χ(ℚ(√3, √11)²) ≤ 4`, via unramified dyadic `𝒪_π / (π) ≅ 𝔽₄`).
+     homomorphism from the coefficient plane over `ℚ[X]/(X² - d)` into `UD(𝔽₇²)` whenever
+     `7 ∣ t² - d` and `7 ∤ t` — permitting square and negative `d`, and interpreting as the real
+     quadratic plane `ℚ(√d)²` for positive nonsquare `d`, including `d = 11` — proving
+     `χ_f(G) ≤ 7/2`; prior art credited to `kooshi/hadwiger-nelson` `FS56-T5` & S. Galán Oct 2026),
+   - `k_plane_four_colorable` (`χ(ℚ(√3, √11)²) ≤ 4`, via the dyadic valuation ring
+     `𝒪_π = ℤ₂[1, ω₁, π, πω₁]` of the ramified extension `ℚ₂(ω₁, i)` whose unramified quadratic
+     subextension `ℚ₂(ω₁)` supplies the residue field `𝒪_π / (π) ≅ 𝔽₄`).
 3. **Theorem 1.2(2) — Exact Odd Girth `5` and Certified `[5/2, 7/2]` Bracket on `ℚ(√11)²`**:
    - `no_unit_triangle_in_Q_sqrt11` (triangle-freeness of `UD(ℚ(√11)²)`),
    - `unit_C5_in_Q_sqrt11` & `unit_C5_in_real` (explicit denominator-10 induced unit `C₅`),
@@ -1145,9 +1149,10 @@ theorem padic7_unit_step {x y : ℚ_[7]} (h : x ^ 2 + y ^ 2 = 1) :
 
 /-- **Theorem 1.2(1) (Split-Heptadic Homomorphism `UD(ℚ(√d)²) → UD(𝔽₇²)`, prior art:
 `kooshi/hadwiger-nelson` `FS56-T5` & S. Galán Oct 2026):**
-For every integer `d` with `(d / 7) = +1` (witnessed by `7 ∣ t^2 - d`, `¬ 7 ∣ t`), there exists
-a global map `Φ : (QuadExt d)² → 𝔽₇²` sending every unit-distance pair in `ℚ(√d)²` to an edge
-of `UD(𝔽₇²)`. -/
+For every integer `d` with `7 ∣ t² - d` and `7 ∤ t` (including square and negative `d`), there
+exists a global map `Φ : (QuadExt d)² → 𝔽₇²` sending every formal unit-distance pair
+(`sqDist p q = 1` over `ℚ[X]/(X² - d)`) to an edge of `UD(𝔽₇²)`; for positive nonsquare `d` this
+interprets as the real quadratic plane `ℚ(√d)²`. -/
 theorem q_sqrt_d_plane_hom_ud7 (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hndiv : ¬ (7 : ℤ) ∣ t) :
     ∃ Φ : (QuadExt d × QuadExt d) → (ZMod 7 × ZMod 7),
       ∀ p q : QuadExt d × QuadExt d, sqDist p q = 1 → UD7.Adj (Φ p) (Φ q) := by
@@ -1204,8 +1209,9 @@ theorem q_sqrt_d_plane_hom_ud7 (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hnd
   rw [hΦ p q hmem]
   exact hnorm
 
-/-- Every finite unit-distance graph embedded in `ℚ(√d)²` (for `(d / 7) = +1`) admits a
-fractional coloring of weight `7 / 2` (pullback of `ud7FractionalColoring`). -/
+/-- Every finite graph with an injective formal unit-distance placement in `(QuadExt d)²`
+(for `7 ∣ t² - d`, `7 ∤ t`; interpreted as the real quadratic plane `ℚ(√d)²` for positive
+nonsquare `d`) admits a fractional coloring of weight `7 / 2` (pullback of `ud7FractionalColoring`). -/
 theorem q_sqrt_d_udg_chi_f_le_seven_halves {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hndiv : ¬ (7 : ℤ) ∣ t)
     (pts : V → QuadExt d × QuadExt d) (hUDG : IsUnitDistanceEmbedding G pts) :
@@ -1389,8 +1395,10 @@ theorem padic2_biquadK_unit_step {c₀ c₁ c₂ c₃ : ℚ_[2]}
   exact hq2_one _ _ hm
 
 /-- **Theorem 1.1(3) (`K² = ℚ(√3, √11)²` global 4-coloring, Fischer 1994):**
-The entire infinite plane `UD(ℚ(√3, √11)²)` admits a proper 4-coloring via the unramified
-dyadic valuation ring `𝒪_π = ℤ₂[1, ω₁, π, πω₁]` with residue field `𝒪_π / (π) ≅ 𝔽₄`. -/
+The entire infinite plane `UD(ℚ(√3, √11)²)` admits a proper 4-coloring via the dyadic valuation
+ring `𝒪_π = ℤ₂[1, ω₁, π, πω₁]` of the ramified extension `ℚ₂(ω₁, i)` (containing the ramified
+quadratic subextension `ℚ₂(i)`), whose unramified quadratic component `ℚ₂(ω₁)` supplies the
+residue field `𝒪_π / (π) ≅ 𝔽₄`. -/
 theorem k_plane_four_colorable :
     ∃ c : (BiquadK × BiquadK) → Fin 4,
       ∀ p q : BiquadK × BiquadK, sqDist p q = 1 → c p ≠ c q := by

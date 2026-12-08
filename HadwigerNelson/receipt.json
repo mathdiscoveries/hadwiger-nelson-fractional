@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "HadwigerNelson/Verify.lean",
-  "declarations_verified": 1155,
-  "axioms_stdout_sha256": "05c848247f03f62d1c25dc540700622efa393513829e0030a263b2d9e60875ec",
+  "print_axioms_statements": 1155,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -805,6 +804,2640 @@
       }
     ]
   },
+  "target": "HadwigerNelson",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "HadwigerNelson/Sanity.lean",
+  "source_files": 29,
+  "sources_sha256": "8a3d7fa267d1f302f8ac0454004dc122d9cfcf58b6da0fbba02c0f565330935c",
+  "per_file_sha256": {
+    "HadwigerNelson.lean": "f3d3e9c8986bf8bd3674d140f92bc4e895c9eabd7dd3cf83f9927e6f2ccd7c62",
+    "HadwigerNelson/AlgebraicUnitGraphs.lean": "316a6ac1b2ffe76bcad10ad3e5f480c5183a24311f51f8610b39bdcd4fbec861",
+    "HadwigerNelson/BarrierClosures.lean": "d1227d93f925fe154f27b626aae449c5d861fb4555212d989c4d64a368540e3b",
+    "HadwigerNelson/Basic.lean": "31997db3e3bad98f9a6486945c3e5d26bade59a290429747c2ae8648b44f21d8",
+    "HadwigerNelson/CompactExtensions.lean": "adc8167ae0bb6b1bfe17e57543391c57cf029153b65afb0d2ec9d0c9e5f1a4b2",
+    "HadwigerNelson/E1Census.lean": "d7fe084b8231c2d5408cd232c214e0a9e8e26ead8ee774da09ef1e01b07abf4f",
+    "HadwigerNelson/E1CertClass.lean": "54b8c272762c8fb9984d7e4e129026fb70ecd40a2e5b8bd32c02e492546dd352",
+    "HadwigerNelson/E1CertCore.lean": "e8f2615684e1cdbc79928717fef25f4087299ac802f6366a606c4fa91a91f5f3",
+    "HadwigerNelson/E1CertN7.lean": "b5f622d767bcd3c19821e4a39c3da5b724717ba2e0b0b5edc927b18f1f1e0762",
+    "HadwigerNelson/E1CertN8A.lean": "01ce0aa97db692d8146475c1a27bbc55a4f5607a9184ffd281346928657e44c9",
+    "HadwigerNelson/E1CertN8B.lean": "1cc9a4f2143fd409ee5cc8dfa3de2888827c53b61fc9e4e5acbac99c11bf5a84",
+    "HadwigerNelson/E1CertN8C.lean": "04551140312ce514e171a8175711e7f0349308a650bb8482070387903030f0b4",
+    "HadwigerNelson/E1CertN9A.lean": "802147688d113e39484ac9b8bf14e9f4c8f89c84dd7376d6ad56174c63624e2d",
+    "HadwigerNelson/E1CertN9B.lean": "8365a8e56b1a816c52f35a07ee397742be3294bb5845211ca0457f6e4cebf580",
+    "HadwigerNelson/E1CertN9C.lean": "262aed122364fa0929435f7bbe023ee4b5523ea45ff57d7d85438a3aec04ff38",
+    "HadwigerNelson/E1CertN9D.lean": "ce3dad8d6b544fd668965544ee3423a780aab9ce647ee1713120ea7477f2ef27",
+    "HadwigerNelson/E1CertReps.lean": "ce536c7a40227d5c9ffed32f124c5d64d02ecc7e6eb2ca13601f6ba89a664f36",
+    "HadwigerNelson/E1CertSmall.lean": "7a7765a77599b58ed2919bc5239b55620c9e8a47ed4892c0c18b6408493b7992",
+    "HadwigerNelson/ExtremalBarriers.lean": "d17a2601cf061608220fd9529f330a92a97f8e5c1c63b16c6680b474f2100fb0",
+    "HadwigerNelson/FiniteFieldPrimes.lean": "83e851db263bb61edcb757847f01c7634e23962eb06d18635775b0a532ee7f49",
+    "HadwigerNelson/FiniteFieldUD19.lean": "d8a11d6cc1b48f8ff9412d2b49ee1e9a5a686d8dece7bcbef9f6051f05092b24",
+    "HadwigerNelson/FractionalCertificates.lean": "442422a4ca534deabf881e70fdac5253b740418db28cd5df2421eaea305da211",
+    "HadwigerNelson/PalomarBridge.lean": "5ff42f80ca376f0b0b74d238545d639d1b48b1db382c845e78bea048fa82066c",
+    "HadwigerNelson/PalomarDefs.lean": "ee2b6fbe485ef2f0b19f3a019f06ae8beb629548665607a6949d6508e961c38a",
+    "HadwigerNelson/Sanity.lean": "a421877f11e45e6a6bdb8d1f0e1eb1cf373472efba8082a96e6bb9affdb36b73",
+    "HadwigerNelson/SpindleTreeTorus.lean": "c6e347054c07f3f75c1892f4500eaedf1d899d783e7c2acb10128efb5e9c6ed1",
+    "HadwigerNelson/UD11Cert.lean": "e92bd9f367d54a22f573105ef373fd09d1f58e641ddfba9e2d6462be6bb8dabe",
+    "HadwigerNelson/UD11Exact.lean": "9560a5fa96cf19e9fc92a0d301e00e8dea958c945db71ea169b35b47aadd3f0f",
+    "HadwigerNelson/Verify.lean": "dcc6d46b9d31325cd2d1412ba925d58d37f98d7969497acfa3d20cbc467bc27b"
+  },
+  "inputs_sha256": {
+    "HadwigerNelson/Verify.lean": "dcc6d46b9d31325cd2d1412ba925d58d37f98d7969497acfa3d20cbc467bc27b",
+    "HadwigerNelson.lean": "f3d3e9c8986bf8bd3674d140f92bc4e895c9eabd7dd3cf83f9927e6f2ccd7c62",
+    "HadwigerNelson/AlgebraicUnitGraphs.lean": "316a6ac1b2ffe76bcad10ad3e5f480c5183a24311f51f8610b39bdcd4fbec861",
+    "HadwigerNelson/BarrierClosures.lean": "d1227d93f925fe154f27b626aae449c5d861fb4555212d989c4d64a368540e3b",
+    "HadwigerNelson/Basic.lean": "31997db3e3bad98f9a6486945c3e5d26bade59a290429747c2ae8648b44f21d8",
+    "HadwigerNelson/CompactExtensions.lean": "adc8167ae0bb6b1bfe17e57543391c57cf029153b65afb0d2ec9d0c9e5f1a4b2",
+    "HadwigerNelson/E1Census.lean": "d7fe084b8231c2d5408cd232c214e0a9e8e26ead8ee774da09ef1e01b07abf4f",
+    "HadwigerNelson/E1CertClass.lean": "54b8c272762c8fb9984d7e4e129026fb70ecd40a2e5b8bd32c02e492546dd352",
+    "HadwigerNelson/E1CertCore.lean": "e8f2615684e1cdbc79928717fef25f4087299ac802f6366a606c4fa91a91f5f3",
+    "HadwigerNelson/E1CertN7.lean": "b5f622d767bcd3c19821e4a39c3da5b724717ba2e0b0b5edc927b18f1f1e0762",
+    "HadwigerNelson/E1CertN8A.lean": "01ce0aa97db692d8146475c1a27bbc55a4f5607a9184ffd281346928657e44c9",
+    "HadwigerNelson/E1CertN8B.lean": "1cc9a4f2143fd409ee5cc8dfa3de2888827c53b61fc9e4e5acbac99c11bf5a84",
+    "HadwigerNelson/E1CertN8C.lean": "04551140312ce514e171a8175711e7f0349308a650bb8482070387903030f0b4",
+    "HadwigerNelson/E1CertN9A.lean": "802147688d113e39484ac9b8bf14e9f4c8f89c84dd7376d6ad56174c63624e2d",
+    "HadwigerNelson/E1CertN9B.lean": "8365a8e56b1a816c52f35a07ee397742be3294bb5845211ca0457f6e4cebf580",
+    "HadwigerNelson/E1CertN9C.lean": "262aed122364fa0929435f7bbe023ee4b5523ea45ff57d7d85438a3aec04ff38",
+    "HadwigerNelson/E1CertN9D.lean": "ce3dad8d6b544fd668965544ee3423a780aab9ce647ee1713120ea7477f2ef27",
+    "HadwigerNelson/E1CertReps.lean": "ce536c7a40227d5c9ffed32f124c5d64d02ecc7e6eb2ca13601f6ba89a664f36",
+    "HadwigerNelson/E1CertSmall.lean": "7a7765a77599b58ed2919bc5239b55620c9e8a47ed4892c0c18b6408493b7992",
+    "HadwigerNelson/ExtremalBarriers.lean": "d17a2601cf061608220fd9529f330a92a97f8e5c1c63b16c6680b474f2100fb0",
+    "HadwigerNelson/FiniteFieldPrimes.lean": "83e851db263bb61edcb757847f01c7634e23962eb06d18635775b0a532ee7f49",
+    "HadwigerNelson/FiniteFieldUD19.lean": "d8a11d6cc1b48f8ff9412d2b49ee1e9a5a686d8dece7bcbef9f6051f05092b24",
+    "HadwigerNelson/FractionalCertificates.lean": "442422a4ca534deabf881e70fdac5253b740418db28cd5df2421eaea305da211",
+    "HadwigerNelson/PalomarBridge.lean": "5ff42f80ca376f0b0b74d238545d639d1b48b1db382c845e78bea048fa82066c",
+    "HadwigerNelson/PalomarDefs.lean": "ee2b6fbe485ef2f0b19f3a019f06ae8beb629548665607a6949d6508e961c38a",
+    "HadwigerNelson/Sanity.lean": "a421877f11e45e6a6bdb8d1f0e1eb1cf373472efba8082a96e6bb9affdb36b73",
+    "HadwigerNelson/SpindleTreeTorus.lean": "c6e347054c07f3f75c1892f4500eaedf1d899d783e7c2acb10128efb5e9c6ed1",
+    "HadwigerNelson/UD11Cert.lean": "e92bd9f367d54a22f573105ef373fd09d1f58e641ddfba9e2d6462be6bb8dabe",
+    "HadwigerNelson/UD11Exact.lean": "9560a5fa96cf19e9fc92a0d301e00e8dea958c945db71ea169b35b47aadd3f0f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "HadwigerNelson.lean": {
+      "code_sha256": "d72f86b080eac560c012fbef8b79086c68c5142af2ec5cdf59ad27dc76f591c3",
+      "code_lines": 28,
+      "doc_slots": [
+        [
+          28,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/AlgebraicUnitGraphs.lean": {
+      "code_sha256": "10b38858def6c7ff1c4e1cf7ffdd87299e879d92d55a37355bf70cdccf386caf",
+      "code_lines": 1681,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "mod_doc"
+        ],
+        [
+          489,
+          false,
+          "decl_doc"
+        ],
+        [
+          508,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          875,
+          false,
+          "decl_doc"
+        ],
+        [
+          927,
+          false,
+          "decl_doc"
+        ],
+        [
+          958,
+          false,
+          "decl_doc"
+        ],
+        [
+          1009,
+          false,
+          "decl_doc"
+        ],
+        [
+          1064,
+          false,
+          "decl_doc"
+        ],
+        [
+          1073,
+          false,
+          "decl_doc"
+        ],
+        [
+          1078,
+          false,
+          "decl_doc"
+        ],
+        [
+          1239,
+          false,
+          "decl_doc"
+        ],
+        [
+          1343,
+          false,
+          "mod_doc"
+        ],
+        [
+          1344,
+          false,
+          "decl_doc"
+        ],
+        [
+          1387,
+          false,
+          "decl_doc"
+        ],
+        [
+          1391,
+          false,
+          "decl_doc"
+        ],
+        [
+          1397,
+          false,
+          "decl_doc"
+        ],
+        [
+          1413,
+          false,
+          "decl_doc"
+        ],
+        [
+          1431,
+          false,
+          "decl_doc"
+        ],
+        [
+          1442,
+          false,
+          "mod_doc"
+        ],
+        [
+          1443,
+          false,
+          "decl_doc"
+        ],
+        [
+          1483,
+          false,
+          "decl_doc"
+        ],
+        [
+          1530,
+          false,
+          "decl_doc"
+        ],
+        [
+          1575,
+          false,
+          "decl_doc"
+        ],
+        [
+          1587,
+          false,
+          "decl_doc"
+        ],
+        [
+          1611,
+          false,
+          "decl_doc"
+        ],
+        [
+          1665,
+          false,
+          "decl_doc"
+        ],
+        [
+          1667,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/BarrierClosures.lean": {
+      "code_sha256": "d44171deffa25721d9db74ea707ddf7d0e296b912fca0ca1ae32ea6bc63edfad",
+      "code_lines": 2656,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          766,
+          false,
+          "decl_doc"
+        ],
+        [
+          819,
+          false,
+          "mod_doc"
+        ],
+        [
+          842,
+          false,
+          "decl_doc"
+        ],
+        [
+          898,
+          false,
+          "decl_doc"
+        ],
+        [
+          953,
+          false,
+          "decl_doc"
+        ],
+        [
+          963,
+          false,
+          "mod_doc"
+        ],
+        [
+          1051,
+          false,
+          "decl_doc"
+        ],
+        [
+          1193,
+          false,
+          "decl_doc"
+        ],
+        [
+          1272,
+          false,
+          "decl_doc"
+        ],
+        [
+          1299,
+          false,
+          "decl_doc"
+        ],
+        [
+          1374,
+          false,
+          "decl_doc"
+        ],
+        [
+          1518,
+          false,
+          "decl_doc"
+        ],
+        [
+          1690,
+          false,
+          "decl_doc"
+        ],
+        [
+          1836,
+          false,
+          "decl_doc"
+        ],
+        [
+          1852,
+          false,
+          "decl_doc"
+        ],
+        [
+          1877,
+          false,
+          "decl_doc"
+        ],
+        [
+          1930,
+          false,
+          "mod_doc"
+        ],
+        [
+          1948,
+          false,
+          "decl_doc"
+        ],
+        [
+          2044,
+          false,
+          "decl_doc"
+        ],
+        [
+          2112,
+          false,
+          "decl_doc"
+        ],
+        [
+          2391,
+          false,
+          "decl_doc"
+        ],
+        [
+          2612,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/Basic.lean": {
+      "code_sha256": "b91d29ef2c4876c1c843eec9ada316404a0f000a43177964743ac27094c750cf",
+      "code_lines": 1131,
+      "doc_slots": [
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "mod_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "mod_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          626,
+          false,
+          "mod_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          652,
+          false,
+          "mod_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          665,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          704,
+          false,
+          "mod_doc"
+        ],
+        [
+          704,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          733,
+          false,
+          "mod_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          772,
+          false,
+          "decl_doc"
+        ],
+        [
+          832,
+          false,
+          "mod_doc"
+        ],
+        [
+          833,
+          false,
+          "decl_doc"
+        ],
+        [
+          838,
+          false,
+          "decl_doc"
+        ],
+        [
+          847,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          857,
+          false,
+          "decl_doc"
+        ],
+        [
+          860,
+          false,
+          "decl_doc"
+        ],
+        [
+          1040,
+          false,
+          "decl_doc"
+        ],
+        [
+          1106,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/CompactExtensions.lean": {
+      "code_sha256": "aff38b8e2c6c5866bb1f8c79fad9a3fc9bda57d53cd05bdd9ce11feae2a75c6b",
+      "code_lines": 1557,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "mod_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          1534,
+          false,
+          "decl_doc"
+        ],
+        [
+          1546,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1Census.lean": {
+      "code_sha256": "9ec3504768e0b11407529bf8116efc6a9a968d55918e34241d36f1789df75edb",
+      "code_lines": 1791,
+      "doc_slots": [
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          371,
+          false,
+          "mod_doc"
+        ],
+        [
+          701,
+          false,
+          "mod_doc"
+        ],
+        [
+          1220,
+          false,
+          "mod_doc"
+        ],
+        [
+          1463,
+          false,
+          "mod_doc"
+        ],
+        [
+          1532,
+          false,
+          "mod_doc"
+        ],
+        [
+          1734,
+          false,
+          "decl_doc"
+        ],
+        [
+          1775,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertClass.lean": {
+      "code_sha256": "56c5e106ace906f60b193fff88605179e09e60527c6334b7220fae1d3835a039",
+      "code_lines": 115,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertCore.lean": {
+      "code_sha256": "9a9f1a26616cd804886b4df7d820088ab7786085b4998a7b7b1b2378af8d74f3",
+      "code_lines": 212,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN7.lean": {
+      "code_sha256": "6ef40f4e5814db4c03d75f61ab1f4be54f7555316472f90cf5109fbb0dc6af57",
+      "code_lines": 59,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN8A.lean": {
+      "code_sha256": "f171f5da5e0bffced659b1240a1d79027b2dc3eed6ce5060f22a6e11b6d75aa4",
+      "code_lines": 67,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN8B.lean": {
+      "code_sha256": "c8e17352b3678ec8fb79db74bb853df48e1448f5d2457a3c26e9a13fcbff6c1e",
+      "code_lines": 63,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN8C.lean": {
+      "code_sha256": "85eb279b3a5eafe6e19105e59943e606ab945b1bd8458c685c119f8d44ee75ad",
+      "code_lines": 39,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN9A.lean": {
+      "code_sha256": "103b0a622fb06d08d71d9fadb912482a4d50a9f40a31b47c3e2d23aeb0698948",
+      "code_lines": 67,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN9B.lean": {
+      "code_sha256": "b109c0182ba5cfb2e1634355f6496e982662b175f228c4160f846ad9a28cf75c",
+      "code_lines": 59,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN9C.lean": {
+      "code_sha256": "e3a951a3d4bfe4139554cde22f53069f31648718f2fbc55a6346ec45b924c110",
+      "code_lines": 39,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertN9D.lean": {
+      "code_sha256": "0cc8c1cc2a047f7d4c141abca29f3efdd86ea7422947101051427f7a6f55ae8d",
+      "code_lines": 39,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertReps.lean": {
+      "code_sha256": "63aa00922596c46271e02de0ac8508b14ab7acc47e4f35054737a649acb04131",
+      "code_lines": 98,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/E1CertSmall.lean": {
+      "code_sha256": "0d29a78954eb0e44dade6bc303b593773ec9bb6b382dea565972d1d3ac09f071",
+      "code_lines": 35,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/ExtremalBarriers.lean": {
+      "code_sha256": "8883a726fc015bce66effc8ff66e99b51580c49b8b696e5e88ce0a4569bac999",
+      "code_lines": 2832,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "mod_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          1156,
+          false,
+          "decl_doc"
+        ],
+        [
+          1245,
+          false,
+          "decl_doc"
+        ],
+        [
+          1256,
+          false,
+          "decl_doc"
+        ],
+        [
+          1285,
+          false,
+          "decl_doc"
+        ],
+        [
+          1328,
+          false,
+          "decl_doc"
+        ],
+        [
+          1358,
+          false,
+          "decl_doc"
+        ],
+        [
+          1393,
+          false,
+          "mod_doc"
+        ],
+        [
+          1394,
+          false,
+          "decl_doc"
+        ],
+        [
+          2064,
+          false,
+          "decl_doc"
+        ],
+        [
+          2107,
+          false,
+          "mod_doc"
+        ],
+        [
+          2108,
+          false,
+          "decl_doc"
+        ],
+        [
+          2111,
+          false,
+          "decl_doc"
+        ],
+        [
+          2116,
+          false,
+          "decl_doc"
+        ],
+        [
+          2131,
+          false,
+          "decl_doc"
+        ],
+        [
+          2136,
+          false,
+          "decl_doc"
+        ],
+        [
+          2140,
+          false,
+          "decl_doc"
+        ],
+        [
+          2189,
+          false,
+          "decl_doc"
+        ],
+        [
+          2323,
+          false,
+          "decl_doc"
+        ],
+        [
+          2328,
+          false,
+          "decl_doc"
+        ],
+        [
+          2354,
+          false,
+          "mod_doc"
+        ],
+        [
+          2355,
+          false,
+          "decl_doc"
+        ],
+        [
+          2357,
+          false,
+          "decl_doc"
+        ],
+        [
+          2359,
+          false,
+          "decl_doc"
+        ],
+        [
+          2360,
+          false,
+          "decl_doc"
+        ],
+        [
+          2368,
+          false,
+          "decl_doc"
+        ],
+        [
+          2389,
+          false,
+          "decl_doc"
+        ],
+        [
+          2391,
+          false,
+          "decl_doc"
+        ],
+        [
+          2436,
+          false,
+          "decl_doc"
+        ],
+        [
+          2464,
+          false,
+          "decl_doc"
+        ],
+        [
+          2469,
+          false,
+          "decl_doc"
+        ],
+        [
+          2524,
+          false,
+          "decl_doc"
+        ],
+        [
+          2576,
+          false,
+          "decl_doc"
+        ],
+        [
+          2660,
+          false,
+          "decl_doc"
+        ],
+        [
+          2673,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/FiniteFieldPrimes.lean": {
+      "code_sha256": "77fe473cbb3928eee3750e7f853e702797debf0b1486fc5c5fbc2c03cc48795d",
+      "code_lines": 1672,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          560,
+          false,
+          "mod_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          634,
+          false,
+          "decl_doc"
+        ],
+        [
+          1092,
+          false,
+          "mod_doc"
+        ],
+        [
+          1094,
+          false,
+          "decl_doc"
+        ],
+        [
+          1096,
+          false,
+          "decl_doc"
+        ],
+        [
+          1166,
+          false,
+          "decl_doc"
+        ],
+        [
+          1653,
+          false,
+          "mod_doc"
+        ],
+        [
+          1654,
+          false,
+          "decl_doc"
+        ],
+        [
+          1656,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/FiniteFieldUD19.lean": {
+      "code_sha256": "c021e8dc2fa875824644b5fb040485c4e292fa0f94e6e6ce4d549f90be4e7675",
+      "code_lines": 1004,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          472,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "mod_doc"
+        ],
+        [
+          483,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          575,
+          false,
+          "decl_doc"
+        ],
+        [
+          587,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          673,
+          false,
+          "decl_doc"
+        ],
+        [
+          695,
+          false,
+          "decl_doc"
+        ],
+        [
+          697,
+          false,
+          "decl_doc"
+        ],
+        [
+          718,
+          false,
+          "decl_doc"
+        ],
+        [
+          742,
+          false,
+          "decl_doc"
+        ],
+        [
+          744,
+          false,
+          "decl_doc"
+        ],
+        [
+          771,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          891,
+          false,
+          "decl_doc"
+        ],
+        [
+          903,
+          false,
+          "decl_doc"
+        ],
+        [
+          992,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/FractionalCertificates.lean": {
+      "code_sha256": "33f77d88f4292bcc85c8f52e4ef3f588531630e5634f7e59c940b5e6bf3030fb",
+      "code_lines": 2209,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "mod_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "mod_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          626,
+          false,
+          "decl_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          766,
+          false,
+          "decl_doc"
+        ],
+        [
+          1883,
+          false,
+          "decl_doc"
+        ],
+        [
+          1896,
+          false,
+          "mod_doc"
+        ],
+        [
+          1961,
+          false,
+          "decl_doc"
+        ],
+        [
+          2025,
+          false,
+          "decl_doc"
+        ],
+        [
+          2188,
+          false,
+          "decl_doc"
+        ],
+        [
+          2200,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/PalomarBridge.lean": {
+      "code_sha256": "037b95a170d468d9657c8f04530e5236875527184db479ec9dc32e2a09c376aa",
+      "code_lines": 545,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          232,
+          false,
+          "mod_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          385,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          437,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          496,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          540,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/PalomarDefs.lean": {
+      "code_sha256": "d42795f87059435478b2577496f7eb5f9c12ee8e3d4d6bcfe0f71c39a21a945b",
+      "code_lines": 75,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/Sanity.lean": {
+      "code_sha256": "d03e462f63cca6b0cfb0132ed1f7a3731265ec7a9534ec7644591dfb9b18589a",
+      "code_lines": 723,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          295,
+          false,
+          "mod_doc"
+        ],
+        [
+          634,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/SpindleTreeTorus.lean": {
+      "code_sha256": "9acd3be397ba6ef6b82e163ab4bde5a571f4c1adf5335b213a3a817f2991c6cb",
+      "code_lines": 454,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "mod_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "decl_doc"
+        ],
+        [
+          441,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/UD11Cert.lean": {
+      "code_sha256": "705ff5d49b34c1a849cee980e1cc4a5b10dea1db57608eeef2af5a8fceb8cef8",
+      "code_lines": 937,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/UD11Exact.lean": {
+      "code_sha256": "46847f6b3cd5a8b9db1b74f6e3a53fbb14e4038fd6a17ac747e37e26e4834f68",
+      "code_lines": 730,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "mod_doc"
+        ],
+        [
+          519,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "mod_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          712,
+          false,
+          "decl_doc"
+        ],
+        [
+          721,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "HadwigerNelson/Verify.lean": {
+      "code_sha256": "ddaaefe49c9a7e7633b31222356d9f1e15355a0b6a882615b45e18e6f921f746",
+      "code_lines": 1230,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "mod_doc"
+        ],
+        [
+          333,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "157a51c6a5633f20af34a9bef149b8f97c8a5e83d8e69f1c93b8ec71491a27da"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "HadwigerNelson.Sanity.fractional_weak_duality_nonvacuous",
+      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_of_primal_dual_nonvacuous",
+      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_unique_nonvacuous",
+      "HadwigerNelson.Sanity.degree_two_deletion_invariance_nonvacuous",
+      "HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous",
+      "HadwigerNelson.Sanity.ud7_alpha_le_14_spec_nonvacuous",
+      "HadwigerNelson.Sanity.q_sqrt_d_plane_hom_ud7_spec_nonvacuous",
+      "HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous",
+      "HadwigerNelson.Sanity.q_sqrt11_udg_chi_f_le_seven_halves_spec_nonvacuous",
+      "HadwigerNelson.Sanity.no_unit_triangle_in_Q_sqrt11_spec_nonvacuous",
+      "HadwigerNelson.Sanity.ud19_alpha_le_99_spec_nonvacuous",
+      "HadwigerNelson.Sanity.ud19_chi_f_ge_361_99_spec_nonvacuous",
+      "HadwigerNelson.Sanity.weil_hoffman_int_threshold_nonvacuous",
+      "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous",
+      "HadwigerNelson.Sanity.udg_k4_free_nonvacuous",
+      "HadwigerNelson.Sanity.udg_k23_free_nonvacuous",
+      "HadwigerNelson.Sanity.udg_w5_free_nonvacuous",
+      "HadwigerNelson.Sanity.unit_circle_bipartite_nonvacuous",
+      "HadwigerNelson.Sanity.triLattice_three_colorable_nonvacuous",
+      "HadwigerNelson.Sanity.planar_udg_chi_f_le_three_of_le_six_nonvacuous",
+      "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_seven_nonvacuous",
+      "HadwigerNelson.Sanity.two_circle_color_class_obstruction_spec_nonvacuous",
+      "HadwigerNelson.Sanity.two_circle_n_le_11_strict_lt_four_nonvacuous",
+      "HadwigerNelson.Sanity.multiSpindle_chi_f_exact_spec_nonvacuous",
+      "HadwigerNelson.Sanity.scomb_triangular_lattice_le_seven_halves_spec_nonvacuous",
+      "HadwigerNelson.Sanity.scomb_triangular_lattice_exact_of_diamond_spec_nonvacuous",
+      "HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous",
+      "HadwigerNelson.Sanity.triLattice_base_sevenTwo_invariant_nonvacuous",
+      "HadwigerNelson.Sanity.scomb_torus_div6_le_seven_halves_nonvacuous",
+      "HadwigerNelson.Sanity.torus_odd_grid_avoids_unit_and_diamond_nonvacuous",
+      "HadwigerNelson.Sanity.torus_odd_mult3_ub_bounds_nonvacuous",
+      "HadwigerNelson.Sanity.clique_cutset_bfold_gluing_nonvacuous",
+      "HadwigerNelson.Sanity.scomb_torus_odd_mult3_ub_nonvacuous",
+      "HadwigerNelson.Sanity.scomb_torus_ge_seven_halves_of_cap_nonvacuous",
+      "HadwigerNelson.Sanity.mod49_quot_blowup_classification_nonvacuous",
+      "HadwigerNelson.Sanity.mod49_quot_exceptional_iso_q10_nonvacuous",
+      "HadwigerNelson.Sanity.torus_mod5_alpha_and_scomb_chi_f_exact_nonvacuous",
+      "HadwigerNelson.Sanity.mod49_quot_all_alpha_98_and_chi_f_exact_nonvacuous",
+      "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_le_nine_nonvacuous",
+      "HadwigerNelson.Sanity.isIndepSet_singleton_aff",
+      "HadwigerNelson.Sanity.isIndepSet_edge_neg",
+      "HadwigerNelson.Sanity.fractionalColoring_totalWeight_aff",
+      "HadwigerNelson.Sanity.fractionalColoring_totalWeight_neg",
+      "HadwigerNelson.Sanity.fractionalClique_totalWeight_aff",
+      "HadwigerNelson.Sanity.fractionalClique_totalWeight_neg",
+      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_aff",
+      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_neg",
+      "HadwigerNelson.Sanity.sqDist_aff",
+      "HadwigerNelson.Sanity.sqDist_neg",
+      "HadwigerNelson.Sanity.isUnitDistanceEmbedding_aff",
+      "HadwigerNelson.Sanity.isUnitDistanceEmbedding_neg",
+      "HadwigerNelson.Sanity.isInducedUnitDistanceEmbedding_aff",
+      "HadwigerNelson.Sanity.isInducedUnitDistanceEmbedding_neg",
+      "HadwigerNelson.Sanity.edgeListAdjBool_aff",
+      "HadwigerNelson.Sanity.edgeListAdjBool_neg",
+      "HadwigerNelson.Sanity.adjListBool_aff",
+      "HadwigerNelson.Sanity.adjListBool_neg",
+      "HadwigerNelson.Sanity.k4Free_aff",
+      "HadwigerNelson.Sanity.k4Free_neg",
+      "HadwigerNelson.Sanity.k23Free_aff",
+      "HadwigerNelson.Sanity.k23Free_neg",
+      "HadwigerNelson.Sanity.w5Free_aff",
+      "HadwigerNelson.Sanity.w5Free_neg",
+      "HadwigerNelson.Sanity.multiSpindleVert_aff",
+      "HadwigerNelson.Sanity.multiSpindleVert_neg",
+      "HadwigerNelson.Sanity.multiSpindleAdj_aff",
+      "HadwigerNelson.Sanity.multiSpindleAdj_neg",
+      "HadwigerNelson.Sanity.isTriUnitStep_aff",
+      "HadwigerNelson.Sanity.isTriUnitStep_neg",
+      "HadwigerNelson.Sanity.isTriDiamondStep_aff",
+      "HadwigerNelson.Sanity.isTriDiamondStep_neg",
+      "HadwigerNelson.Sanity.scombVert_aff",
+      "HadwigerNelson.Sanity.scombVert_neg",
+      "HadwigerNelson.Sanity.scombAdj_aff",
+      "HadwigerNelson.Sanity.scombAdj_neg",
+      "HadwigerNelson.Sanity.spindleExtendAdj_aff",
+      "HadwigerNelson.Sanity.spindleExtendAdj_neg",
+      "HadwigerNelson.Sanity.spindleExtend_aff",
+      "HadwigerNelson.Sanity.spindleExtend_neg",
+      "HadwigerNelson.Sanity.hasSevenTwoColoring_aff",
+      "HadwigerNelson.Sanity.hasSevenTwoColoring_neg",
+      "HadwigerNelson.Sanity.triLatticeCoreGraph_aff",
+      "HadwigerNelson.Sanity.triLatticeCoreGraph_neg",
+      "HadwigerNelson.Sanity.isTorusUnitStep_aff",
+      "HadwigerNelson.Sanity.isTorusUnitStep_neg",
+      "HadwigerNelson.Sanity.isTorusDiamondStep_aff",
+      "HadwigerNelson.Sanity.isTorusDiamondStep_neg",
+      "HadwigerNelson.Sanity.scombTorusGraph_aff",
+      "HadwigerNelson.Sanity.scombTorusGraph_neg",
+      "HadwigerNelson.Sanity.zmodSqNorm_aff",
+      "HadwigerNelson.Sanity.zmodSqNorm_neg",
+      "HadwigerNelson.Sanity.udPrimeGraph_aff",
+      "HadwigerNelson.Sanity.udPrimeGraph_neg",
+      "HadwigerNelson.Sanity.quadSqDist_aff",
+      "HadwigerNelson.Sanity.quadSqDist_neg",
+      "HadwigerNelson.Sanity.biquadSq_aff",
+      "HadwigerNelson.Sanity.biquadSq_neg",
+      "HadwigerNelson.Sanity.biquadSub_aff",
+      "HadwigerNelson.Sanity.biquadSub_neg",
+      "HadwigerNelson.Sanity.biquadAdd_aff",
+      "HadwigerNelson.Sanity.biquadAdd_neg",
+      "HadwigerNelson.Sanity.biquadSqDist_aff",
+      "HadwigerNelson.Sanity.biquadSqDist_neg",
+      "HadwigerNelson.Sanity.inQuadField_aff",
+      "HadwigerNelson.Sanity.inQuadField_neg",
+      "HadwigerNelson.Sanity.inBiquadField_aff",
+      "HadwigerNelson.Sanity.inBiquadField_neg",
+      "HadwigerNelson.Sanity.edgeListGraph_aff",
+      "HadwigerNelson.Sanity.edgeListGraph_neg",
+      "HadwigerNelson.Sanity.adjListGraph_aff",
+      "HadwigerNelson.Sanity.adjListGraph_neg",
+      "HadwigerNelson.Sanity.multiSpindleSpec_aff",
+      "HadwigerNelson.Sanity.multiSpindleSpec_neg",
+      "HadwigerNelson.Sanity.scombSpec_aff",
+      "HadwigerNelson.Sanity.scombSpec_neg",
+      "HadwigerNelson.Sanity.k3Edges_len_aff",
+      "HadwigerNelson.Sanity.k3Edges_len_neg",
+      "HadwigerNelson.Sanity.K3GraphSpec_adj_aff",
+      "HadwigerNelson.Sanity.K3GraphSpec_adj_neg",
+      "HadwigerNelson.Sanity.cycle5Edges_len_aff",
+      "HadwigerNelson.Sanity.cycle5Edges_len_neg",
+      "HadwigerNelson.Sanity.Cycle5GraphSpec_adj_aff",
+      "HadwigerNelson.Sanity.Cycle5GraphSpec_adj_neg",
+      "HadwigerNelson.Sanity.moserEdges_len_aff",
+      "HadwigerNelson.Sanity.moserEdges_len_neg",
+      "HadwigerNelson.Sanity.MoserSpindleSpec_adj_aff",
+      "HadwigerNelson.Sanity.MoserSpindleSpec_adj_neg",
+      "HadwigerNelson.Sanity.golombEdges_len_aff",
+      "HadwigerNelson.Sanity.golombEdges_len_neg",
+      "HadwigerNelson.Sanity.GolombG10Spec_adj_aff",
+      "HadwigerNelson.Sanity.GolombG10Spec_adj_neg",
+      "HadwigerNelson.Sanity.geomM2Edges_len_aff",
+      "HadwigerNelson.Sanity.geomM2Edges_len_neg",
+      "HadwigerNelson.Sanity.GeomM2Spec_adj_aff",
+      "HadwigerNelson.Sanity.GeomM2Spec_adj_neg",
+      "HadwigerNelson.Sanity.mrvzG27Edges_len_aff",
+      "HadwigerNelson.Sanity.mrvzG27Edges_len_neg",
+      "HadwigerNelson.Sanity.MRVZG27Spec_adj_aff",
+      "HadwigerNelson.Sanity.MRVZG27Spec_adj_neg",
+      "HadwigerNelson.Sanity.g8StarEdges_len_aff",
+      "HadwigerNelson.Sanity.g8StarEdges_len_neg",
+      "HadwigerNelson.Sanity.G8StarSpec_adj_aff",
+      "HadwigerNelson.Sanity.G8StarSpec_adj_neg",
+      "HadwigerNelson.Sanity.g9StarEdges_len_aff",
+      "HadwigerNelson.Sanity.g9StarEdges_len_neg",
+      "HadwigerNelson.Sanity.G9StarSpec_adj_aff",
+      "HadwigerNelson.Sanity.G9StarSpec_adj_neg",
+      "HadwigerNelson.Sanity.g26Nbrs_deg0_aff",
+      "HadwigerNelson.Sanity.g26Nbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G26Spec_adj_aff",
+      "HadwigerNelson.Sanity.G26Spec_adj_neg",
+      "HadwigerNelson.Sanity.g23Nbrs_deg0_aff",
+      "HadwigerNelson.Sanity.g23Nbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G23Spec_adj_aff",
+      "HadwigerNelson.Sanity.G23Spec_adj_neg",
+      "HadwigerNelson.Sanity.fu57CombNbrs_deg0_aff",
+      "HadwigerNelson.Sanity.fu57CombNbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G_FU57_combSpec_adj_aff",
+      "HadwigerNelson.Sanity.G_FU57_combSpec_adj_neg",
+      "HadwigerNelson.Sanity.fu57ParNbrs_deg0_aff",
+      "HadwigerNelson.Sanity.fu57ParNbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G_FU57_parSpec_adj_aff",
+      "HadwigerNelson.Sanity.G_FU57_parSpec_adj_neg",
+      "HadwigerNelson.Sanity.fu57FullNbrs_deg0_aff",
+      "HadwigerNelson.Sanity.fu57FullNbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G_FU57Spec_adj_aff",
+      "HadwigerNelson.Sanity.G_FU57Spec_adj_neg",
+      "HadwigerNelson.Sanity.fu57OutNbrs_deg0_aff",
+      "HadwigerNelson.Sanity.fu57OutNbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G_FU57_outSpec_adj_aff",
+      "HadwigerNelson.Sanity.G_FU57_outSpec_adj_neg",
+      "HadwigerNelson.Sanity.g69Nbrs_deg0_aff",
+      "HadwigerNelson.Sanity.g69Nbrs_deg0_neg",
+      "HadwigerNelson.Sanity.G_AS29_69Spec_adj_aff",
+      "HadwigerNelson.Sanity.G_AS29_69Spec_adj_neg",
+      "HadwigerNelson.Sanity.torusMod3Nbrs_deg0_aff",
+      "HadwigerNelson.Sanity.torusMod3Nbrs_deg0_neg",
+      "HadwigerNelson.Sanity.SCombTorusMod3Spec_adj_aff",
+      "HadwigerNelson.Sanity.SCombTorusMod3Spec_adj_neg",
+      "HadwigerNelson.Sanity.mod49QuotProj_aff",
+      "HadwigerNelson.Sanity.mod49QuotProj_neg",
+      "HadwigerNelson.Sanity.mod49QuotToMod7_aff",
+      "HadwigerNelson.Sanity.mod49QuotToMod7_neg",
+      "HadwigerNelson.Sanity.mod49QuotGraph_aff",
+      "HadwigerNelson.Sanity.mod49QuotGraph_neg"
+    ],
+    "nonvacuous_witnesses": 39,
+    "positive_tests": 73,
+    "negative_tests": 73,
+    "errors": []
+  },
+  "declarations_verified": 1155,
+  "axioms_stdout_sha256": "05c848247f03f62d1c25dc540700622efa393513829e0030a263b2d9e60875ec",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -6529,2637 +9162,5 @@
         "statement": "∃ (V : Type) (x : Fintype V) (x : DecidableEq V) (G : SimpleGraph V) (d : ℤ) (t : ℤ) (_ : 7 ∣ t ^ 2 - d) (_ : ¬7 ∣ t) (pts : V → (ℚ × ℚ) × ℚ × ℚ) (_ : Function.Injective pts) (_ : ∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist d (pts u) (pts v) = (1, 0)), True"
       }
     ]
-  },
-  "target": "HadwigerNelson",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "HadwigerNelson/Sanity.lean",
-  "source_files": 29,
-  "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
-  "per_file_sha256": {
-    "HadwigerNelson.lean": "f3d3e9c8986bf8bd3674d140f92bc4e895c9eabd7dd3cf83f9927e6f2ccd7c62",
-    "HadwigerNelson/AlgebraicUnitGraphs.lean": "889f8785afa83f8e7d4f944cea498d812b9ef73b8cfbe477ebb9921771c0d689",
-    "HadwigerNelson/BarrierClosures.lean": "d1227d93f925fe154f27b626aae449c5d861fb4555212d989c4d64a368540e3b",
-    "HadwigerNelson/Basic.lean": "31997db3e3bad98f9a6486945c3e5d26bade59a290429747c2ae8648b44f21d8",
-    "HadwigerNelson/CompactExtensions.lean": "adc8167ae0bb6b1bfe17e57543391c57cf029153b65afb0d2ec9d0c9e5f1a4b2",
-    "HadwigerNelson/E1Census.lean": "d7fe084b8231c2d5408cd232c214e0a9e8e26ead8ee774da09ef1e01b07abf4f",
-    "HadwigerNelson/E1CertClass.lean": "54b8c272762c8fb9984d7e4e129026fb70ecd40a2e5b8bd32c02e492546dd352",
-    "HadwigerNelson/E1CertCore.lean": "e8f2615684e1cdbc79928717fef25f4087299ac802f6366a606c4fa91a91f5f3",
-    "HadwigerNelson/E1CertN7.lean": "b5f622d767bcd3c19821e4a39c3da5b724717ba2e0b0b5edc927b18f1f1e0762",
-    "HadwigerNelson/E1CertN8A.lean": "01ce0aa97db692d8146475c1a27bbc55a4f5607a9184ffd281346928657e44c9",
-    "HadwigerNelson/E1CertN8B.lean": "1cc9a4f2143fd409ee5cc8dfa3de2888827c53b61fc9e4e5acbac99c11bf5a84",
-    "HadwigerNelson/E1CertN8C.lean": "04551140312ce514e171a8175711e7f0349308a650bb8482070387903030f0b4",
-    "HadwigerNelson/E1CertN9A.lean": "802147688d113e39484ac9b8bf14e9f4c8f89c84dd7376d6ad56174c63624e2d",
-    "HadwigerNelson/E1CertN9B.lean": "8365a8e56b1a816c52f35a07ee397742be3294bb5845211ca0457f6e4cebf580",
-    "HadwigerNelson/E1CertN9C.lean": "262aed122364fa0929435f7bbe023ee4b5523ea45ff57d7d85438a3aec04ff38",
-    "HadwigerNelson/E1CertN9D.lean": "ce3dad8d6b544fd668965544ee3423a780aab9ce647ee1713120ea7477f2ef27",
-    "HadwigerNelson/E1CertReps.lean": "ce536c7a40227d5c9ffed32f124c5d64d02ecc7e6eb2ca13601f6ba89a664f36",
-    "HadwigerNelson/E1CertSmall.lean": "7a7765a77599b58ed2919bc5239b55620c9e8a47ed4892c0c18b6408493b7992",
-    "HadwigerNelson/ExtremalBarriers.lean": "d17a2601cf061608220fd9529f330a92a97f8e5c1c63b16c6680b474f2100fb0",
-    "HadwigerNelson/FiniteFieldPrimes.lean": "83e851db263bb61edcb757847f01c7634e23962eb06d18635775b0a532ee7f49",
-    "HadwigerNelson/FiniteFieldUD19.lean": "d8a11d6cc1b48f8ff9412d2b49ee1e9a5a686d8dece7bcbef9f6051f05092b24",
-    "HadwigerNelson/FractionalCertificates.lean": "442422a4ca534deabf881e70fdac5253b740418db28cd5df2421eaea305da211",
-    "HadwigerNelson/PalomarBridge.lean": "9c70ca40062ee062df7e796018274f4ccb96a07b22adfddf3fabc843ef212564",
-    "HadwigerNelson/PalomarDefs.lean": "ee2b6fbe485ef2f0b19f3a019f06ae8beb629548665607a6949d6508e961c38a",
-    "HadwigerNelson/Sanity.lean": "a421877f11e45e6a6bdb8d1f0e1eb1cf373472efba8082a96e6bb9affdb36b73",
-    "HadwigerNelson/SpindleTreeTorus.lean": "c6e347054c07f3f75c1892f4500eaedf1d899d783e7c2acb10128efb5e9c6ed1",
-    "HadwigerNelson/UD11Cert.lean": "e92bd9f367d54a22f573105ef373fd09d1f58e641ddfba9e2d6462be6bb8dabe",
-    "HadwigerNelson/UD11Exact.lean": "9560a5fa96cf19e9fc92a0d301e00e8dea958c945db71ea169b35b47aadd3f0f",
-    "HadwigerNelson/Verify.lean": "478ed83e6d392a20df132271e7b0857e103a21001d6f0e90dcdd798603975553"
-  },
-  "inputs_sha256": {
-    "HadwigerNelson/Verify.lean": "478ed83e6d392a20df132271e7b0857e103a21001d6f0e90dcdd798603975553",
-    "HadwigerNelson.lean": "f3d3e9c8986bf8bd3674d140f92bc4e895c9eabd7dd3cf83f9927e6f2ccd7c62",
-    "HadwigerNelson/AlgebraicUnitGraphs.lean": "889f8785afa83f8e7d4f944cea498d812b9ef73b8cfbe477ebb9921771c0d689",
-    "HadwigerNelson/BarrierClosures.lean": "d1227d93f925fe154f27b626aae449c5d861fb4555212d989c4d64a368540e3b",
-    "HadwigerNelson/Basic.lean": "31997db3e3bad98f9a6486945c3e5d26bade59a290429747c2ae8648b44f21d8",
-    "HadwigerNelson/CompactExtensions.lean": "adc8167ae0bb6b1bfe17e57543391c57cf029153b65afb0d2ec9d0c9e5f1a4b2",
-    "HadwigerNelson/E1Census.lean": "d7fe084b8231c2d5408cd232c214e0a9e8e26ead8ee774da09ef1e01b07abf4f",
-    "HadwigerNelson/E1CertClass.lean": "54b8c272762c8fb9984d7e4e129026fb70ecd40a2e5b8bd32c02e492546dd352",
-    "HadwigerNelson/E1CertCore.lean": "e8f2615684e1cdbc79928717fef25f4087299ac802f6366a606c4fa91a91f5f3",
-    "HadwigerNelson/E1CertN7.lean": "b5f622d767bcd3c19821e4a39c3da5b724717ba2e0b0b5edc927b18f1f1e0762",
-    "HadwigerNelson/E1CertN8A.lean": "01ce0aa97db692d8146475c1a27bbc55a4f5607a9184ffd281346928657e44c9",
-    "HadwigerNelson/E1CertN8B.lean": "1cc9a4f2143fd409ee5cc8dfa3de2888827c53b61fc9e4e5acbac99c11bf5a84",
-    "HadwigerNelson/E1CertN8C.lean": "04551140312ce514e171a8175711e7f0349308a650bb8482070387903030f0b4",
-    "HadwigerNelson/E1CertN9A.lean": "802147688d113e39484ac9b8bf14e9f4c8f89c84dd7376d6ad56174c63624e2d",
-    "HadwigerNelson/E1CertN9B.lean": "8365a8e56b1a816c52f35a07ee397742be3294bb5845211ca0457f6e4cebf580",
-    "HadwigerNelson/E1CertN9C.lean": "262aed122364fa0929435f7bbe023ee4b5523ea45ff57d7d85438a3aec04ff38",
-    "HadwigerNelson/E1CertN9D.lean": "ce3dad8d6b544fd668965544ee3423a780aab9ce647ee1713120ea7477f2ef27",
-    "HadwigerNelson/E1CertReps.lean": "ce536c7a40227d5c9ffed32f124c5d64d02ecc7e6eb2ca13601f6ba89a664f36",
-    "HadwigerNelson/E1CertSmall.lean": "7a7765a77599b58ed2919bc5239b55620c9e8a47ed4892c0c18b6408493b7992",
-    "HadwigerNelson/ExtremalBarriers.lean": "d17a2601cf061608220fd9529f330a92a97f8e5c1c63b16c6680b474f2100fb0",
-    "HadwigerNelson/FiniteFieldPrimes.lean": "83e851db263bb61edcb757847f01c7634e23962eb06d18635775b0a532ee7f49",
-    "HadwigerNelson/FiniteFieldUD19.lean": "d8a11d6cc1b48f8ff9412d2b49ee1e9a5a686d8dece7bcbef9f6051f05092b24",
-    "HadwigerNelson/FractionalCertificates.lean": "442422a4ca534deabf881e70fdac5253b740418db28cd5df2421eaea305da211",
-    "HadwigerNelson/PalomarBridge.lean": "9c70ca40062ee062df7e796018274f4ccb96a07b22adfddf3fabc843ef212564",
-    "HadwigerNelson/PalomarDefs.lean": "ee2b6fbe485ef2f0b19f3a019f06ae8beb629548665607a6949d6508e961c38a",
-    "HadwigerNelson/Sanity.lean": "a421877f11e45e6a6bdb8d1f0e1eb1cf373472efba8082a96e6bb9affdb36b73",
-    "HadwigerNelson/SpindleTreeTorus.lean": "c6e347054c07f3f75c1892f4500eaedf1d899d783e7c2acb10128efb5e9c6ed1",
-    "HadwigerNelson/UD11Cert.lean": "e92bd9f367d54a22f573105ef373fd09d1f58e641ddfba9e2d6462be6bb8dabe",
-    "HadwigerNelson/UD11Exact.lean": "9560a5fa96cf19e9fc92a0d301e00e8dea958c945db71ea169b35b47aadd3f0f",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
-  },
-  "per_file_code_signatures": {
-    "HadwigerNelson.lean": {
-      "code_sha256": "d72f86b080eac560c012fbef8b79086c68c5142af2ec5cdf59ad27dc76f591c3",
-      "code_lines": 28,
-      "doc_slots": [
-        [
-          28,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/AlgebraicUnitGraphs.lean": {
-      "code_sha256": "10b38858def6c7ff1c4e1cf7ffdd87299e879d92d55a37355bf70cdccf386caf",
-      "code_lines": 1681,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          77,
-          false,
-          "mod_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          237,
-          false,
-          "decl_doc"
-        ],
-        [
-          258,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "mod_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          508,
-          false,
-          "decl_doc"
-        ],
-        [
-          514,
-          false,
-          "decl_doc"
-        ],
-        [
-          525,
-          false,
-          "decl_doc"
-        ],
-        [
-          614,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          672,
-          false,
-          "decl_doc"
-        ],
-        [
-          731,
-          false,
-          "decl_doc"
-        ],
-        [
-          875,
-          false,
-          "decl_doc"
-        ],
-        [
-          927,
-          false,
-          "decl_doc"
-        ],
-        [
-          958,
-          false,
-          "decl_doc"
-        ],
-        [
-          1009,
-          false,
-          "decl_doc"
-        ],
-        [
-          1064,
-          false,
-          "decl_doc"
-        ],
-        [
-          1073,
-          false,
-          "decl_doc"
-        ],
-        [
-          1078,
-          false,
-          "decl_doc"
-        ],
-        [
-          1239,
-          false,
-          "decl_doc"
-        ],
-        [
-          1343,
-          false,
-          "mod_doc"
-        ],
-        [
-          1344,
-          false,
-          "decl_doc"
-        ],
-        [
-          1387,
-          false,
-          "decl_doc"
-        ],
-        [
-          1391,
-          false,
-          "decl_doc"
-        ],
-        [
-          1397,
-          false,
-          "decl_doc"
-        ],
-        [
-          1413,
-          false,
-          "decl_doc"
-        ],
-        [
-          1431,
-          false,
-          "decl_doc"
-        ],
-        [
-          1442,
-          false,
-          "mod_doc"
-        ],
-        [
-          1443,
-          false,
-          "decl_doc"
-        ],
-        [
-          1483,
-          false,
-          "decl_doc"
-        ],
-        [
-          1530,
-          false,
-          "decl_doc"
-        ],
-        [
-          1575,
-          false,
-          "decl_doc"
-        ],
-        [
-          1587,
-          false,
-          "decl_doc"
-        ],
-        [
-          1611,
-          false,
-          "decl_doc"
-        ],
-        [
-          1665,
-          false,
-          "decl_doc"
-        ],
-        [
-          1667,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/BarrierClosures.lean": {
-      "code_sha256": "d44171deffa25721d9db74ea707ddf7d0e296b912fca0ca1ae32ea6bc63edfad",
-      "code_lines": 2656,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          206,
-          false,
-          "mod_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          766,
-          false,
-          "decl_doc"
-        ],
-        [
-          819,
-          false,
-          "mod_doc"
-        ],
-        [
-          842,
-          false,
-          "decl_doc"
-        ],
-        [
-          898,
-          false,
-          "decl_doc"
-        ],
-        [
-          953,
-          false,
-          "decl_doc"
-        ],
-        [
-          963,
-          false,
-          "mod_doc"
-        ],
-        [
-          1051,
-          false,
-          "decl_doc"
-        ],
-        [
-          1193,
-          false,
-          "decl_doc"
-        ],
-        [
-          1272,
-          false,
-          "decl_doc"
-        ],
-        [
-          1299,
-          false,
-          "decl_doc"
-        ],
-        [
-          1374,
-          false,
-          "decl_doc"
-        ],
-        [
-          1518,
-          false,
-          "decl_doc"
-        ],
-        [
-          1690,
-          false,
-          "decl_doc"
-        ],
-        [
-          1836,
-          false,
-          "decl_doc"
-        ],
-        [
-          1852,
-          false,
-          "decl_doc"
-        ],
-        [
-          1877,
-          false,
-          "decl_doc"
-        ],
-        [
-          1930,
-          false,
-          "mod_doc"
-        ],
-        [
-          1948,
-          false,
-          "decl_doc"
-        ],
-        [
-          2044,
-          false,
-          "decl_doc"
-        ],
-        [
-          2112,
-          false,
-          "decl_doc"
-        ],
-        [
-          2391,
-          false,
-          "decl_doc"
-        ],
-        [
-          2612,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/Basic.lean": {
-      "code_sha256": "b91d29ef2c4876c1c843eec9ada316404a0f000a43177964743ac27094c750cf",
-      "code_lines": 1131,
-      "doc_slots": [
-        [
-          23,
-          false,
-          "mod_doc"
-        ],
-        [
-          42,
-          false,
-          "mod_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "mod_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          263,
-          false,
-          "decl_doc"
-        ],
-        [
-          277,
-          false,
-          "mod_doc"
-        ],
-        [
-          279,
-          false,
-          "decl_doc"
-        ],
-        [
-          454,
-          false,
-          "decl_doc"
-        ],
-        [
-          626,
-          false,
-          "mod_doc"
-        ],
-        [
-          627,
-          false,
-          "decl_doc"
-        ],
-        [
-          652,
-          false,
-          "mod_doc"
-        ],
-        [
-          653,
-          false,
-          "decl_doc"
-        ],
-        [
-          665,
-          false,
-          "decl_doc"
-        ],
-        [
-          668,
-          false,
-          "decl_doc"
-        ],
-        [
-          704,
-          false,
-          "mod_doc"
-        ],
-        [
-          704,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "decl_doc"
-        ],
-        [
-          733,
-          false,
-          "mod_doc"
-        ],
-        [
-          734,
-          false,
-          "decl_doc"
-        ],
-        [
-          772,
-          false,
-          "decl_doc"
-        ],
-        [
-          832,
-          false,
-          "mod_doc"
-        ],
-        [
-          833,
-          false,
-          "decl_doc"
-        ],
-        [
-          838,
-          false,
-          "decl_doc"
-        ],
-        [
-          847,
-          false,
-          "decl_doc"
-        ],
-        [
-          852,
-          false,
-          "decl_doc"
-        ],
-        [
-          857,
-          false,
-          "decl_doc"
-        ],
-        [
-          860,
-          false,
-          "decl_doc"
-        ],
-        [
-          1040,
-          false,
-          "decl_doc"
-        ],
-        [
-          1106,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/CompactExtensions.lean": {
-      "code_sha256": "aff38b8e2c6c5866bb1f8c79fad9a3fc9bda57d53cd05bdd9ce11feae2a75c6b",
-      "code_lines": 1557,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "mod_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "mod_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          386,
-          false,
-          "decl_doc"
-        ],
-        [
-          391,
-          false,
-          "decl_doc"
-        ],
-        [
-          1534,
-          false,
-          "decl_doc"
-        ],
-        [
-          1546,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1Census.lean": {
-      "code_sha256": "9ec3504768e0b11407529bf8116efc6a9a968d55918e34241d36f1789df75edb",
-      "code_lines": 1791,
-      "doc_slots": [
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          23,
-          false,
-          "mod_doc"
-        ],
-        [
-          371,
-          false,
-          "mod_doc"
-        ],
-        [
-          701,
-          false,
-          "mod_doc"
-        ],
-        [
-          1220,
-          false,
-          "mod_doc"
-        ],
-        [
-          1463,
-          false,
-          "mod_doc"
-        ],
-        [
-          1532,
-          false,
-          "mod_doc"
-        ],
-        [
-          1734,
-          false,
-          "decl_doc"
-        ],
-        [
-          1775,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertClass.lean": {
-      "code_sha256": "56c5e106ace906f60b193fff88605179e09e60527c6334b7220fae1d3835a039",
-      "code_lines": 115,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertCore.lean": {
-      "code_sha256": "9a9f1a26616cd804886b4df7d820088ab7786085b4998a7b7b1b2378af8d74f3",
-      "code_lines": 212,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN7.lean": {
-      "code_sha256": "6ef40f4e5814db4c03d75f61ab1f4be54f7555316472f90cf5109fbb0dc6af57",
-      "code_lines": 59,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN8A.lean": {
-      "code_sha256": "f171f5da5e0bffced659b1240a1d79027b2dc3eed6ce5060f22a6e11b6d75aa4",
-      "code_lines": 67,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN8B.lean": {
-      "code_sha256": "c8e17352b3678ec8fb79db74bb853df48e1448f5d2457a3c26e9a13fcbff6c1e",
-      "code_lines": 63,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN8C.lean": {
-      "code_sha256": "85eb279b3a5eafe6e19105e59943e606ab945b1bd8458c685c119f8d44ee75ad",
-      "code_lines": 39,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN9A.lean": {
-      "code_sha256": "103b0a622fb06d08d71d9fadb912482a4d50a9f40a31b47c3e2d23aeb0698948",
-      "code_lines": 67,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN9B.lean": {
-      "code_sha256": "b109c0182ba5cfb2e1634355f6496e982662b175f228c4160f846ad9a28cf75c",
-      "code_lines": 59,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN9C.lean": {
-      "code_sha256": "e3a951a3d4bfe4139554cde22f53069f31648718f2fbc55a6346ec45b924c110",
-      "code_lines": 39,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertN9D.lean": {
-      "code_sha256": "0cc8c1cc2a047f7d4c141abca29f3efdd86ea7422947101051427f7a6f55ae8d",
-      "code_lines": 39,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertReps.lean": {
-      "code_sha256": "63aa00922596c46271e02de0ac8508b14ab7acc47e4f35054737a649acb04131",
-      "code_lines": 98,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/E1CertSmall.lean": {
-      "code_sha256": "0d29a78954eb0e44dade6bc303b593773ec9bb6b382dea565972d1d3ac09f071",
-      "code_lines": 35,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/ExtremalBarriers.lean": {
-      "code_sha256": "8883a726fc015bce66effc8ff66e99b51580c49b8b696e5e88ce0a4569bac999",
-      "code_lines": 2832,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          239,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          483,
-          false,
-          "decl_doc"
-        ],
-        [
-          495,
-          false,
-          "decl_doc"
-        ],
-        [
-          573,
-          false,
-          "mod_doc"
-        ],
-        [
-          574,
-          false,
-          "decl_doc"
-        ],
-        [
-          1156,
-          false,
-          "decl_doc"
-        ],
-        [
-          1245,
-          false,
-          "decl_doc"
-        ],
-        [
-          1256,
-          false,
-          "decl_doc"
-        ],
-        [
-          1285,
-          false,
-          "decl_doc"
-        ],
-        [
-          1328,
-          false,
-          "decl_doc"
-        ],
-        [
-          1358,
-          false,
-          "decl_doc"
-        ],
-        [
-          1393,
-          false,
-          "mod_doc"
-        ],
-        [
-          1394,
-          false,
-          "decl_doc"
-        ],
-        [
-          2064,
-          false,
-          "decl_doc"
-        ],
-        [
-          2107,
-          false,
-          "mod_doc"
-        ],
-        [
-          2108,
-          false,
-          "decl_doc"
-        ],
-        [
-          2111,
-          false,
-          "decl_doc"
-        ],
-        [
-          2116,
-          false,
-          "decl_doc"
-        ],
-        [
-          2131,
-          false,
-          "decl_doc"
-        ],
-        [
-          2136,
-          false,
-          "decl_doc"
-        ],
-        [
-          2140,
-          false,
-          "decl_doc"
-        ],
-        [
-          2189,
-          false,
-          "decl_doc"
-        ],
-        [
-          2323,
-          false,
-          "decl_doc"
-        ],
-        [
-          2328,
-          false,
-          "decl_doc"
-        ],
-        [
-          2354,
-          false,
-          "mod_doc"
-        ],
-        [
-          2355,
-          false,
-          "decl_doc"
-        ],
-        [
-          2357,
-          false,
-          "decl_doc"
-        ],
-        [
-          2359,
-          false,
-          "decl_doc"
-        ],
-        [
-          2360,
-          false,
-          "decl_doc"
-        ],
-        [
-          2368,
-          false,
-          "decl_doc"
-        ],
-        [
-          2389,
-          false,
-          "decl_doc"
-        ],
-        [
-          2391,
-          false,
-          "decl_doc"
-        ],
-        [
-          2436,
-          false,
-          "decl_doc"
-        ],
-        [
-          2464,
-          false,
-          "decl_doc"
-        ],
-        [
-          2469,
-          false,
-          "decl_doc"
-        ],
-        [
-          2524,
-          false,
-          "decl_doc"
-        ],
-        [
-          2576,
-          false,
-          "decl_doc"
-        ],
-        [
-          2660,
-          false,
-          "decl_doc"
-        ],
-        [
-          2673,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/FiniteFieldPrimes.lean": {
-      "code_sha256": "77fe473cbb3928eee3750e7f853e702797debf0b1486fc5c5fbc2c03cc48795d",
-      "code_lines": 1672,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "mod_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          555,
-          false,
-          "decl_doc"
-        ],
-        [
-          560,
-          false,
-          "mod_doc"
-        ],
-        [
-          562,
-          false,
-          "decl_doc"
-        ],
-        [
-          564,
-          false,
-          "decl_doc"
-        ],
-        [
-          634,
-          false,
-          "decl_doc"
-        ],
-        [
-          1092,
-          false,
-          "mod_doc"
-        ],
-        [
-          1094,
-          false,
-          "decl_doc"
-        ],
-        [
-          1096,
-          false,
-          "decl_doc"
-        ],
-        [
-          1166,
-          false,
-          "decl_doc"
-        ],
-        [
-          1653,
-          false,
-          "mod_doc"
-        ],
-        [
-          1654,
-          false,
-          "decl_doc"
-        ],
-        [
-          1656,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/FiniteFieldUD19.lean": {
-      "code_sha256": "c021e8dc2fa875824644b5fb040485c4e292fa0f94e6e6ce4d549f90be4e7675",
-      "code_lines": 1004,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          194,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          227,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          409,
-          false,
-          "decl_doc"
-        ],
-        [
-          472,
-          false,
-          "decl_doc"
-        ],
-        [
-          481,
-          false,
-          "mod_doc"
-        ],
-        [
-          483,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "decl_doc"
-        ],
-        [
-          517,
-          false,
-          "decl_doc"
-        ],
-        [
-          553,
-          false,
-          "decl_doc"
-        ],
-        [
-          565,
-          false,
-          "decl_doc"
-        ],
-        [
-          575,
-          false,
-          "decl_doc"
-        ],
-        [
-          587,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          673,
-          false,
-          "decl_doc"
-        ],
-        [
-          695,
-          false,
-          "decl_doc"
-        ],
-        [
-          697,
-          false,
-          "decl_doc"
-        ],
-        [
-          718,
-          false,
-          "decl_doc"
-        ],
-        [
-          742,
-          false,
-          "decl_doc"
-        ],
-        [
-          744,
-          false,
-          "decl_doc"
-        ],
-        [
-          771,
-          false,
-          "decl_doc"
-        ],
-        [
-          799,
-          false,
-          "decl_doc"
-        ],
-        [
-          891,
-          false,
-          "decl_doc"
-        ],
-        [
-          903,
-          false,
-          "decl_doc"
-        ],
-        [
-          992,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/FractionalCertificates.lean": {
-      "code_sha256": "33f77d88f4292bcc85c8f52e4ef3f588531630e5634f7e59c940b5e6bf3030fb",
-      "code_lines": 2209,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "mod_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "mod_doc"
-        ],
-        [
-          310,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          466,
-          false,
-          "decl_doc"
-        ],
-        [
-          626,
-          false,
-          "decl_doc"
-        ],
-        [
-          702,
-          false,
-          "decl_doc"
-        ],
-        [
-          766,
-          false,
-          "decl_doc"
-        ],
-        [
-          1883,
-          false,
-          "decl_doc"
-        ],
-        [
-          1896,
-          false,
-          "mod_doc"
-        ],
-        [
-          1961,
-          false,
-          "decl_doc"
-        ],
-        [
-          2025,
-          false,
-          "decl_doc"
-        ],
-        [
-          2188,
-          false,
-          "decl_doc"
-        ],
-        [
-          2200,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/PalomarBridge.lean": {
-      "code_sha256": "037b95a170d468d9657c8f04530e5236875527184db479ec9dc32e2a09c376aa",
-      "code_lines": 545,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          232,
-          false,
-          "mod_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          250,
-          false,
-          "decl_doc"
-        ],
-        [
-          259,
-          false,
-          "decl_doc"
-        ],
-        [
-          264,
-          false,
-          "decl_doc"
-        ],
-        [
-          273,
-          false,
-          "decl_doc"
-        ],
-        [
-          277,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          295,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          328,
-          false,
-          "decl_doc"
-        ],
-        [
-          336,
-          false,
-          "decl_doc"
-        ],
-        [
-          348,
-          false,
-          "decl_doc"
-        ],
-        [
-          355,
-          false,
-          "decl_doc"
-        ],
-        [
-          359,
-          false,
-          "decl_doc"
-        ],
-        [
-          365,
-          false,
-          "decl_doc"
-        ],
-        [
-          375,
-          false,
-          "decl_doc"
-        ],
-        [
-          385,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          395,
-          false,
-          "decl_doc"
-        ],
-        [
-          410,
-          false,
-          "decl_doc"
-        ],
-        [
-          437,
-          false,
-          "decl_doc"
-        ],
-        [
-          447,
-          false,
-          "decl_doc"
-        ],
-        [
-          457,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          466,
-          false,
-          "decl_doc"
-        ],
-        [
-          476,
-          false,
-          "decl_doc"
-        ],
-        [
-          486,
-          false,
-          "decl_doc"
-        ],
-        [
-          496,
-          false,
-          "decl_doc"
-        ],
-        [
-          507,
-          false,
-          "decl_doc"
-        ],
-        [
-          511,
-          false,
-          "decl_doc"
-        ],
-        [
-          522,
-          false,
-          "decl_doc"
-        ],
-        [
-          528,
-          false,
-          "decl_doc"
-        ],
-        [
-          540,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/PalomarDefs.lean": {
-      "code_sha256": "d42795f87059435478b2577496f7eb5f9c12ee8e3d4d6bcfe0f71c39a21a945b",
-      "code_lines": 75,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/Sanity.lean": {
-      "code_sha256": "d03e462f63cca6b0cfb0132ed1f7a3731265ec7a9534ec7644591dfb9b18589a",
-      "code_lines": 723,
-      "doc_slots": [
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "mod_doc"
-        ],
-        [
-          295,
-          false,
-          "mod_doc"
-        ],
-        [
-          634,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/SpindleTreeTorus.lean": {
-      "code_sha256": "9acd3be397ba6ef6b82e163ab4bde5a571f4c1adf5335b213a3a817f2991c6cb",
-      "code_lines": 454,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          200,
-          false,
-          "decl_doc"
-        ],
-        [
-          269,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          314,
-          false,
-          "mod_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          322,
-          false,
-          "decl_doc"
-        ],
-        [
-          329,
-          false,
-          "decl_doc"
-        ],
-        [
-          397,
-          false,
-          "decl_doc"
-        ],
-        [
-          419,
-          false,
-          "decl_doc"
-        ],
-        [
-          441,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/UD11Cert.lean": {
-      "code_sha256": "705ff5d49b34c1a849cee980e1cc4a5b10dea1db57608eeef2af5a8fceb8cef8",
-      "code_lines": 937,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/UD11Exact.lean": {
-      "code_sha256": "46847f6b3cd5a8b9db1b74f6e3a53fbb14e4038fd6a17ac747e37e26e4834f68",
-      "code_lines": 730,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "mod_doc"
-        ],
-        [
-          270,
-          false,
-          "decl_doc"
-        ],
-        [
-          365,
-          false,
-          "mod_doc"
-        ],
-        [
-          519,
-          false,
-          "decl_doc"
-        ],
-        [
-          647,
-          false,
-          "mod_doc"
-        ],
-        [
-          647,
-          false,
-          "decl_doc"
-        ],
-        [
-          686,
-          false,
-          "decl_doc"
-        ],
-        [
-          712,
-          false,
-          "decl_doc"
-        ],
-        [
-          721,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "HadwigerNelson/Verify.lean": {
-      "code_sha256": "ddaaefe49c9a7e7633b31222356d9f1e15355a0b6a882615b45e18e6f921f746",
-      "code_lines": 1230,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          148,
-          false,
-          "mod_doc"
-        ],
-        [
-          333,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-    "lakefile.toml": "157a51c6a5633f20af34a9bef149b8f97c8a5e83d8e69f1c93b8ec71491a27da"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "HadwigerNelson.Sanity.fractional_weak_duality_nonvacuous",
-      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_of_primal_dual_nonvacuous",
-      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_unique_nonvacuous",
-      "HadwigerNelson.Sanity.degree_two_deletion_invariance_nonvacuous",
-      "HadwigerNelson.Sanity.exists_coset_shift_map_nonvacuous",
-      "HadwigerNelson.Sanity.ud7_alpha_le_14_spec_nonvacuous",
-      "HadwigerNelson.Sanity.q_sqrt_d_plane_hom_ud7_spec_nonvacuous",
-      "HadwigerNelson.Sanity.q_sqrt_d_udg_chi_f_le_seven_halves_spec_nonvacuous",
-      "HadwigerNelson.Sanity.q_sqrt11_udg_chi_f_le_seven_halves_spec_nonvacuous",
-      "HadwigerNelson.Sanity.no_unit_triangle_in_Q_sqrt11_spec_nonvacuous",
-      "HadwigerNelson.Sanity.ud19_alpha_le_99_spec_nonvacuous",
-      "HadwigerNelson.Sanity.ud19_chi_f_ge_361_99_spec_nonvacuous",
-      "HadwigerNelson.Sanity.weil_hoffman_int_threshold_nonvacuous",
-      "HadwigerNelson.Sanity.weil_hoffman_exceeds_four_nonvacuous",
-      "HadwigerNelson.Sanity.udg_k4_free_nonvacuous",
-      "HadwigerNelson.Sanity.udg_k23_free_nonvacuous",
-      "HadwigerNelson.Sanity.udg_w5_free_nonvacuous",
-      "HadwigerNelson.Sanity.unit_circle_bipartite_nonvacuous",
-      "HadwigerNelson.Sanity.triLattice_three_colorable_nonvacuous",
-      "HadwigerNelson.Sanity.planar_udg_chi_f_le_three_of_le_six_nonvacuous",
-      "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_seven_nonvacuous",
-      "HadwigerNelson.Sanity.two_circle_color_class_obstruction_spec_nonvacuous",
-      "HadwigerNelson.Sanity.two_circle_n_le_11_strict_lt_four_nonvacuous",
-      "HadwigerNelson.Sanity.multiSpindle_chi_f_exact_spec_nonvacuous",
-      "HadwigerNelson.Sanity.scomb_triangular_lattice_le_seven_halves_spec_nonvacuous",
-      "HadwigerNelson.Sanity.scomb_triangular_lattice_exact_of_diamond_spec_nonvacuous",
-      "HadwigerNelson.Sanity.spindle_cap_extension_invariant_nonvacuous",
-      "HadwigerNelson.Sanity.triLattice_base_sevenTwo_invariant_nonvacuous",
-      "HadwigerNelson.Sanity.scomb_torus_div6_le_seven_halves_nonvacuous",
-      "HadwigerNelson.Sanity.torus_odd_grid_avoids_unit_and_diamond_nonvacuous",
-      "HadwigerNelson.Sanity.torus_odd_mult3_ub_bounds_nonvacuous",
-      "HadwigerNelson.Sanity.clique_cutset_bfold_gluing_nonvacuous",
-      "HadwigerNelson.Sanity.scomb_torus_odd_mult3_ub_nonvacuous",
-      "HadwigerNelson.Sanity.scomb_torus_ge_seven_halves_of_cap_nonvacuous",
-      "HadwigerNelson.Sanity.mod49_quot_blowup_classification_nonvacuous",
-      "HadwigerNelson.Sanity.mod49_quot_exceptional_iso_q10_nonvacuous",
-      "HadwigerNelson.Sanity.torus_mod5_alpha_and_scomb_chi_f_exact_nonvacuous",
-      "HadwigerNelson.Sanity.mod49_quot_all_alpha_98_and_chi_f_exact_nonvacuous",
-      "HadwigerNelson.Sanity.planar_udg_chi_f_le_seven_halves_of_le_nine_nonvacuous",
-      "HadwigerNelson.Sanity.isIndepSet_singleton_aff",
-      "HadwigerNelson.Sanity.isIndepSet_edge_neg",
-      "HadwigerNelson.Sanity.fractionalColoring_totalWeight_aff",
-      "HadwigerNelson.Sanity.fractionalColoring_totalWeight_neg",
-      "HadwigerNelson.Sanity.fractionalClique_totalWeight_aff",
-      "HadwigerNelson.Sanity.fractionalClique_totalWeight_neg",
-      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_aff",
-      "HadwigerNelson.Sanity.hasFractionalChromaticNumber_neg",
-      "HadwigerNelson.Sanity.sqDist_aff",
-      "HadwigerNelson.Sanity.sqDist_neg",
-      "HadwigerNelson.Sanity.isUnitDistanceEmbedding_aff",
-      "HadwigerNelson.Sanity.isUnitDistanceEmbedding_neg",
-      "HadwigerNelson.Sanity.isInducedUnitDistanceEmbedding_aff",
-      "HadwigerNelson.Sanity.isInducedUnitDistanceEmbedding_neg",
-      "HadwigerNelson.Sanity.edgeListAdjBool_aff",
-      "HadwigerNelson.Sanity.edgeListAdjBool_neg",
-      "HadwigerNelson.Sanity.adjListBool_aff",
-      "HadwigerNelson.Sanity.adjListBool_neg",
-      "HadwigerNelson.Sanity.k4Free_aff",
-      "HadwigerNelson.Sanity.k4Free_neg",
-      "HadwigerNelson.Sanity.k23Free_aff",
-      "HadwigerNelson.Sanity.k23Free_neg",
-      "HadwigerNelson.Sanity.w5Free_aff",
-      "HadwigerNelson.Sanity.w5Free_neg",
-      "HadwigerNelson.Sanity.multiSpindleVert_aff",
-      "HadwigerNelson.Sanity.multiSpindleVert_neg",
-      "HadwigerNelson.Sanity.multiSpindleAdj_aff",
-      "HadwigerNelson.Sanity.multiSpindleAdj_neg",
-      "HadwigerNelson.Sanity.isTriUnitStep_aff",
-      "HadwigerNelson.Sanity.isTriUnitStep_neg",
-      "HadwigerNelson.Sanity.isTriDiamondStep_aff",
-      "HadwigerNelson.Sanity.isTriDiamondStep_neg",
-      "HadwigerNelson.Sanity.scombVert_aff",
-      "HadwigerNelson.Sanity.scombVert_neg",
-      "HadwigerNelson.Sanity.scombAdj_aff",
-      "HadwigerNelson.Sanity.scombAdj_neg",
-      "HadwigerNelson.Sanity.spindleExtendAdj_aff",
-      "HadwigerNelson.Sanity.spindleExtendAdj_neg",
-      "HadwigerNelson.Sanity.spindleExtend_aff",
-      "HadwigerNelson.Sanity.spindleExtend_neg",
-      "HadwigerNelson.Sanity.hasSevenTwoColoring_aff",
-      "HadwigerNelson.Sanity.hasSevenTwoColoring_neg",
-      "HadwigerNelson.Sanity.triLatticeCoreGraph_aff",
-      "HadwigerNelson.Sanity.triLatticeCoreGraph_neg",
-      "HadwigerNelson.Sanity.isTorusUnitStep_aff",
-      "HadwigerNelson.Sanity.isTorusUnitStep_neg",
-      "HadwigerNelson.Sanity.isTorusDiamondStep_aff",
-      "HadwigerNelson.Sanity.isTorusDiamondStep_neg",
-      "HadwigerNelson.Sanity.scombTorusGraph_aff",
-      "HadwigerNelson.Sanity.scombTorusGraph_neg",
-      "HadwigerNelson.Sanity.zmodSqNorm_aff",
-      "HadwigerNelson.Sanity.zmodSqNorm_neg",
-      "HadwigerNelson.Sanity.udPrimeGraph_aff",
-      "HadwigerNelson.Sanity.udPrimeGraph_neg",
-      "HadwigerNelson.Sanity.quadSqDist_aff",
-      "HadwigerNelson.Sanity.quadSqDist_neg",
-      "HadwigerNelson.Sanity.biquadSq_aff",
-      "HadwigerNelson.Sanity.biquadSq_neg",
-      "HadwigerNelson.Sanity.biquadSub_aff",
-      "HadwigerNelson.Sanity.biquadSub_neg",
-      "HadwigerNelson.Sanity.biquadAdd_aff",
-      "HadwigerNelson.Sanity.biquadAdd_neg",
-      "HadwigerNelson.Sanity.biquadSqDist_aff",
-      "HadwigerNelson.Sanity.biquadSqDist_neg",
-      "HadwigerNelson.Sanity.inQuadField_aff",
-      "HadwigerNelson.Sanity.inQuadField_neg",
-      "HadwigerNelson.Sanity.inBiquadField_aff",
-      "HadwigerNelson.Sanity.inBiquadField_neg",
-      "HadwigerNelson.Sanity.edgeListGraph_aff",
-      "HadwigerNelson.Sanity.edgeListGraph_neg",
-      "HadwigerNelson.Sanity.adjListGraph_aff",
-      "HadwigerNelson.Sanity.adjListGraph_neg",
-      "HadwigerNelson.Sanity.multiSpindleSpec_aff",
-      "HadwigerNelson.Sanity.multiSpindleSpec_neg",
-      "HadwigerNelson.Sanity.scombSpec_aff",
-      "HadwigerNelson.Sanity.scombSpec_neg",
-      "HadwigerNelson.Sanity.k3Edges_len_aff",
-      "HadwigerNelson.Sanity.k3Edges_len_neg",
-      "HadwigerNelson.Sanity.K3GraphSpec_adj_aff",
-      "HadwigerNelson.Sanity.K3GraphSpec_adj_neg",
-      "HadwigerNelson.Sanity.cycle5Edges_len_aff",
-      "HadwigerNelson.Sanity.cycle5Edges_len_neg",
-      "HadwigerNelson.Sanity.Cycle5GraphSpec_adj_aff",
-      "HadwigerNelson.Sanity.Cycle5GraphSpec_adj_neg",
-      "HadwigerNelson.Sanity.moserEdges_len_aff",
-      "HadwigerNelson.Sanity.moserEdges_len_neg",
-      "HadwigerNelson.Sanity.MoserSpindleSpec_adj_aff",
-      "HadwigerNelson.Sanity.MoserSpindleSpec_adj_neg",
-      "HadwigerNelson.Sanity.golombEdges_len_aff",
-      "HadwigerNelson.Sanity.golombEdges_len_neg",
-      "HadwigerNelson.Sanity.GolombG10Spec_adj_aff",
-      "HadwigerNelson.Sanity.GolombG10Spec_adj_neg",
-      "HadwigerNelson.Sanity.geomM2Edges_len_aff",
-      "HadwigerNelson.Sanity.geomM2Edges_len_neg",
-      "HadwigerNelson.Sanity.GeomM2Spec_adj_aff",
-      "HadwigerNelson.Sanity.GeomM2Spec_adj_neg",
-      "HadwigerNelson.Sanity.mrvzG27Edges_len_aff",
-      "HadwigerNelson.Sanity.mrvzG27Edges_len_neg",
-      "HadwigerNelson.Sanity.MRVZG27Spec_adj_aff",
-      "HadwigerNelson.Sanity.MRVZG27Spec_adj_neg",
-      "HadwigerNelson.Sanity.g8StarEdges_len_aff",
-      "HadwigerNelson.Sanity.g8StarEdges_len_neg",
-      "HadwigerNelson.Sanity.G8StarSpec_adj_aff",
-      "HadwigerNelson.Sanity.G8StarSpec_adj_neg",
-      "HadwigerNelson.Sanity.g9StarEdges_len_aff",
-      "HadwigerNelson.Sanity.g9StarEdges_len_neg",
-      "HadwigerNelson.Sanity.G9StarSpec_adj_aff",
-      "HadwigerNelson.Sanity.G9StarSpec_adj_neg",
-      "HadwigerNelson.Sanity.g26Nbrs_deg0_aff",
-      "HadwigerNelson.Sanity.g26Nbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G26Spec_adj_aff",
-      "HadwigerNelson.Sanity.G26Spec_adj_neg",
-      "HadwigerNelson.Sanity.g23Nbrs_deg0_aff",
-      "HadwigerNelson.Sanity.g23Nbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G23Spec_adj_aff",
-      "HadwigerNelson.Sanity.G23Spec_adj_neg",
-      "HadwigerNelson.Sanity.fu57CombNbrs_deg0_aff",
-      "HadwigerNelson.Sanity.fu57CombNbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G_FU57_combSpec_adj_aff",
-      "HadwigerNelson.Sanity.G_FU57_combSpec_adj_neg",
-      "HadwigerNelson.Sanity.fu57ParNbrs_deg0_aff",
-      "HadwigerNelson.Sanity.fu57ParNbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G_FU57_parSpec_adj_aff",
-      "HadwigerNelson.Sanity.G_FU57_parSpec_adj_neg",
-      "HadwigerNelson.Sanity.fu57FullNbrs_deg0_aff",
-      "HadwigerNelson.Sanity.fu57FullNbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G_FU57Spec_adj_aff",
-      "HadwigerNelson.Sanity.G_FU57Spec_adj_neg",
-      "HadwigerNelson.Sanity.fu57OutNbrs_deg0_aff",
-      "HadwigerNelson.Sanity.fu57OutNbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G_FU57_outSpec_adj_aff",
-      "HadwigerNelson.Sanity.G_FU57_outSpec_adj_neg",
-      "HadwigerNelson.Sanity.g69Nbrs_deg0_aff",
-      "HadwigerNelson.Sanity.g69Nbrs_deg0_neg",
-      "HadwigerNelson.Sanity.G_AS29_69Spec_adj_aff",
-      "HadwigerNelson.Sanity.G_AS29_69Spec_adj_neg",
-      "HadwigerNelson.Sanity.torusMod3Nbrs_deg0_aff",
-      "HadwigerNelson.Sanity.torusMod3Nbrs_deg0_neg",
-      "HadwigerNelson.Sanity.SCombTorusMod3Spec_adj_aff",
-      "HadwigerNelson.Sanity.SCombTorusMod3Spec_adj_neg",
-      "HadwigerNelson.Sanity.mod49QuotProj_aff",
-      "HadwigerNelson.Sanity.mod49QuotProj_neg",
-      "HadwigerNelson.Sanity.mod49QuotToMod7_aff",
-      "HadwigerNelson.Sanity.mod49QuotToMod7_neg",
-      "HadwigerNelson.Sanity.mod49QuotGraph_aff",
-      "HadwigerNelson.Sanity.mod49QuotGraph_neg"
-    ],
-    "nonvacuous_witnesses": 39,
-    "positive_tests": 73,
-    "negative_tests": 73,
-    "errors": []
   }
 }

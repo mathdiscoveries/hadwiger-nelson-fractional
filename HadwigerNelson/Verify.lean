@@ -11,15 +11,17 @@ public import HadwigerNelson
 # Axiom & Type Audit (`HadwigerNelson.Verify`)
 
 Mechanically checks types (`#check`) and axiom footprints (`#print axioms`) for all
-73 compared theorems in `Challenge.lean` / `comparator.json`, all
+71 Palomar-compared theorems in `Challenge.lean` / `comparator.json` (plus 2 additional
+type-checked bridge/helper theorems in the opening section, 73 listed there), all
 185 kernel-checked sanity tests in `HadwigerNelson.Sanity`, and all
-897 supporting public library theorems across `HadwigerNelson` (1,155 declarations total).
+899 supporting public library theorems across `HadwigerNelson` (1,155 queried theorems total:
+71 compared + 185 Sanity + 899 supporting).
 Only standard Lean/Mathlib axioms (`propext`, `Classical.choice`, `Quot.sound`) are permitted.
 
 Generated and checked by AI systems.
 -/
 
-/-! ## Compared Theorems (73 Main Results) -/
+/-! ## Compared Theorems (71 Palomar-Compared Results + 2 Additional Type-Checked Theorems) -/
 
 #check @HadwigerNelson.fractional_weak_duality
 #print axioms HadwigerNelson.fractional_weak_duality
