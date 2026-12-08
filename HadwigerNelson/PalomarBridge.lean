@@ -354,7 +354,8 @@ theorem ud7_chi_f_exact_spec : HasFractionalChromaticNumber (UDPrimeGraph 7) (7 
   rw [UDPrimeGraph_7_eq]
   exact ud7_chi_f_exact
 
-/-- Global split-heptadic homomorphism `UD(ℚ(√d)²) → UD(𝔽₇²)` for every integer `d` with `(d / 7) = +1`. -/
+/-- Global split-heptadic homomorphism from the coefficient plane over `ℚ[X]/(X² - d)` into `UD(𝔽₇²)`
+whenever `7 ∣ t² - d` and `7 ∤ t` (real quadratic plane `ℚ(√d)²` for positive nonsquare `d`). -/
 theorem q_sqrt_d_plane_hom_ud7_spec (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hndiv : ¬ (7 : ℤ) ∣ t) :
     ∃ Φ : ((ℚ × ℚ) × (ℚ × ℚ)) → (ZMod 7 × ZMod 7),
       ∀ p q : (ℚ × ℚ) × (ℚ × ℚ), quadSqDist d p q = (1, 0) → (UDPrimeGraph 7).Adj (Φ p) (Φ q) := by
@@ -363,7 +364,9 @@ theorem q_sqrt_d_plane_hom_ud7_spec (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d)
   exact ⟨fun p => Φ (toQuadExtPair d p), fun p q h =>
     hΦ (toQuadExtPair d p) (toQuadExtPair d q) ((quadSqDist_eq_one_iff d p q).mp h)⟩
 
-/-- Every finite unit-distance graph in `ℚ(√d)²` (`(d / 7) = +1`) admits a fractional coloring of weight `7 / 2`. -/
+/-- Every finite graph with an injective `quadSqDist d` edge-preserving placement over `ℚ[X]/(X² - d)`
+(`7 ∣ t² - d`, `7 ∤ t`) admits a fractional coloring of weight `7 / 2` (yielding `χ_f ≤ 7 / 2` on finite
+unit-distance graphs in `ℚ(√d)²` when `d` is positive nonsquare). -/
 theorem q_sqrt_d_udg_chi_f_le_seven_halves_spec {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} (d t : ℤ) (hdiv : (7 : ℤ) ∣ t ^ 2 - d) (hndiv : ¬ (7 : ℤ) ∣ t)
     (pts : V → (ℚ × ℚ) × (ℚ × ℚ)) (hinj : Function.Injective pts)
@@ -673,7 +676,9 @@ theorem scomb_triangular_lattice_le_seven_halves_spec {n k : ℕ}
   rw [SCombSpec_eq]
   exact scomb_triangular_lattice_le_seven_halves core caps hcaps
 
-/-- Exact `χ_f(𝒮_comb(H)) = 7 / 2` whenever `H ⊆ T = ℤ[1, ω₁]` contains a unit diamond carrying a cap. -/
+/-- Exact `χ_f(𝒮_comb(H)) = 7 / 2` whenever every cap joins a diamond-step pair and at least one
+capped pair together with two core vertices in `H ⊆ T = ℤ[1, ω₁]` realizes all five unit edges of a
+diamond. -/
 theorem scomb_triangular_lattice_exact_of_diamond_spec {n k : ℕ}
     (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n)
     (hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1))

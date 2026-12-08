@@ -14,23 +14,23 @@
       "path": "HadwigerNelson/fidelity.json",
       "source_sha256": "ef4c361bf476dff169982d98c3dcb1105c93db817c0c54e3493c52d9de936843",
       "source_lines": 1230,
-      "reader_sha256": "3765a4726732b8629cdd0c4ec24179e17332f874ed2ca913c735c71f605982cd",
+      "reader_sha256": "e485c018603b06a4187c3221928bf69db88321e324c8c84f35a69b549981c506",
       "reader_lines": 1178,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; shipped source digests updated"
     },
     {
       "path": "HadwigerNelson/receipt.json",
       "source_sha256": "54d8d6420f2e3f66cd27be75c31e415adf2acd1a2b6a84fd881382142a8bdab0",
       "source_lines": 9183,
-      "reader_sha256": "00a46323f11408a9ce9971f2506623fc32b3545a9c2ffa23250d9b868ccccd9b",
-      "reader_lines": 9165,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "979540b482b0bd74639766ba50ba8dd084797c3e326a0e8f1cb8d3357b3f780c",
+      "reader_lines": 9163,
+      "summary": "standalone reader metadata export; shipped source and config digests updated"
     },
     {
       "path": "README.md",
       "source_sha256": "501c1de08b766654332056358a5f120e1736d64021d62f6e0ee7b1ae8c283d1b",
       "source_lines": 42,
-      "reader_sha256": "134dcf6cdcfe3f20966e48de5e9968a6ffca9c2479afc084c1e20e747eea6f54",
+      "reader_sha256": "977dd339738843ac8511b803d59c8bdb777ef7cf2b1ee1caba756b239a765874",
       "reader_lines": 44,
       "summary": "reader checksum note added"
     },

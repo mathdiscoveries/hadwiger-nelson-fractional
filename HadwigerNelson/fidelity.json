@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "HadwigerNelson",
   "spec_module": "Challenge",
-  "sources_sha256": "58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19",
+  "sources_sha256": "a204f62a5690296f0f40cb044ef674084a68d3098e51bc443a7dc52fe769202c",
   "scope": {
     "unit": "numbered canonical claim",
     "total_claims": 73,
@@ -19,7 +19,7 @@
     "negative_tests": 73,
     "sanity_theorems": 185,
     "axiom_reports": 1155,
-    "note": "71 compared theorems (C01-C49, C51-C60, C62-C73) are exposed in Challenge.lean and comparator.json and are all exact; E2 and E3 are the 2 unformalized outside-Lean barriers (73 tracked claims). The 2 pure constant-arithmetic comparisons pruned in e57adbc (Class G2), former C50 fractional_hierarchy_and_gains_extended (PalomarBridge.lean) and former C61 torus_m9_ub_eq (SpindleTreeTorus.lean), remain proved as internal library helper lemmas and are still checked by #print axioms in Verify.lean (1,155 audited declarations); they are no longer compared claims."
+    "note": "71 compared theorems (C01-C49, C51-C60, C62-C73) are exposed in Challenge.lean and comparator.json and are all exact; E2 and E3 are the 2 unformalized outside-Lean barriers (73 tracked claims). Two pure constant-arithmetic lemmas omitted from Challenge.lean (fractional_hierarchy_and_gains_extended in PalomarBridge.lean and torus_m9_ub_eq in SpindleTreeTorus.lean) remain proved as supporting library lemmas and are queried by #print axioms in Verify.lean (1,155 queried theorems: 71 compared + 185 Sanity + 899 supporting library theorems); they are not compared claims."
   },
   "external_hypotheses": [],
   "claims": [
@@ -745,7 +745,7 @@
     },
     {
       "id": "C63",
-      "informal_statement": "For every odd multiple of `3` (`3 ∣ m`, `m % 2 = 1`) and every diamond-cap attachment `caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)` (`∀ j, isTorusDiamondStep m (caps j).1 (caps j).2`), `SCombTorusGraph m k caps` admits a fractional coloring of total weight `(7m² + 18m - 9) / (2m² + 4m - 2)` (which is strictly `< 15 / 4` for all `m ≥ 9` by `C60` and equals `180 / 49` at `m = 9` by `C61`).",
+      "informal_statement": "For every odd multiple of `3` (`3 ∣ m`, `m % 2 = 1`) and every diamond-cap attachment `caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)` (`∀ j, isTorusDiamondStep m (caps j).1 (caps j).2`), `SCombTorusGraph m k caps` admits a fractional coloring of total weight `(7m² + 18m - 9) / (2m² + 4m - 2)` (which is strictly `< 15 / 4` for all `m ≥ 9` by `C60` and equals `180 / 49` at `m = 9` by the retained supporting library theorem `HadwigerNelson.torus_m9_ub_eq`).",
       "lean_theorem": "HadwigerNelson.scomb_torus_odd_mult3_ub",
       "lean_statement_sha256": "6da44638915d242b245e25bcb619d9ca834b49a9e50e1202fcc1e9ffd312286b",
       "fidelity": "exact",

@@ -64,9 +64,10 @@ def Mod49QuotGraph (d : Option (ZMod 7)) : SimpleGraph (ZMod 49 × ZMod 7) :=
   SimpleGraph.fromRel fun u v =>
     ∃ w : ZMod 49 × ZMod 49, zmodSqNorm 49 w = 1 ∧ mod49QuotProj d w = u - v
 
-/-- Algebraic squared Euclidean distance in `ℚ(√D)²` represented on `(ℚ × ℚ) × (ℚ × ℚ)`:
-for `p = ((x₁, x₂), (y₁, y₂))` representing `(x₁ + x₂√D, y₁ + y₂√D)`, returns `(re, im)` where
-`sqDist = re + im · √D`. -/
+/-- Formal algebraic squared Euclidean distance in the coefficient plane over `ℚ[X]/(X² - D)`
+represented on `(ℚ × ℚ) × (ℚ × ℚ)`: for `p = ((x₁, x₂), (y₁, y₂))`, returns the `(1, X)`-components
+of `(dx₁ + dx₂ X)² + (dy₁ + dy₂ X)² mod (X² - D)` (representing squared distance in `ℚ(√D)²` when
+`D` is positive nonsquare). -/
 def quadSqDist (D : ℤ) (p q : (ℚ × ℚ) × (ℚ × ℚ)) : ℚ × ℚ :=
   let dx0 := p.1.1 - q.1.1
   let dx1 := p.1.2 - q.1.2
@@ -95,7 +96,7 @@ def biquadAdd (x y : ℚ × ℚ × ℚ × ℚ) : ℚ × ℚ × ℚ × ℚ :=
 def biquadSqDist (p q : (ℚ × ℚ × ℚ × ℚ) × (ℚ × ℚ × ℚ × ℚ)) : ℚ × ℚ × ℚ × ℚ :=
   biquadAdd (biquadSq (biquadSub p.1 q.1)) (biquadSq (biquadSub p.2 q.2))
 
-/-- Real membership predicate for `ℚ(√D) ⊂ ℝ`. -/
+/-- Real membership predicate `{a + b√D : a, b ∈ ℚ} ⊂ ℝ` (equal to `ℚ(√D) ⊂ ℝ` for positive nonsquare `D`). -/
 def InQuadField (D : ℤ) (x : ℝ) : Prop :=
   ∃ a b : ℚ, x = (a : ℝ) + (b : ℝ) * Real.sqrt (D : ℝ)
 

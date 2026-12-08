@@ -10,10 +10,12 @@ public import HadwigerNelson.E1CertCore
 /-!
 # Canonical Representatives (`n = 1..9`) for the E1 Planar UDG Census
 
-Auto-generated zero-Mathlib (`Init`-only) balanced `RepTree Rows9` tables for all
-`1,323` canonical `{K₄, K₂,₃, W₅}`-free representatives across orders `n = 1..9`
-(`1, 2, 4, 10, 25, 86, 262, 602, 331`), plus `g8StarRows`, `g9StarRows`, and kernel
-`rfl` symmetry/irreflexivity validity checks.
+Auto-generated zero-Mathlib (`Init`-only) balanced `RepTree Rows9` tables for the
+`1,323` degree-filtered canonical `{K₄, K₂,₃, W₅}`-free representatives across orders `n = 1..9`
+(`1, 2, 4, 10, 25, 86` unfiltered for `n ≤ 6`; `262` with `δ ≥ 1` at `n = 7`; `602` with `δ ≥ 2`
+at `n = 8`; `331` with `δ ≥ 3` at `n = 9`; lower-degree graphs are reduced to smaller orders by
+vertex deletion in `E1Census.lean`), plus `g8StarRows`, `g9StarRows`, and kernel `rfl`
+symmetry/irreflexivity validity checks.
 
 Generated and checked by AI systems.
 -/

@@ -1,7 +1,7 @@
 # `HadwigerNelson` (Lean 4 Fractional Hadwiger–Nelson Library)
 
-Standalone pure-kernel Lean 4.35 formalization (with Mathlib `v4.35.0`; `0 sorry` in solution
-proofs and checked declarations — `../Challenge.lean` intentionally holds `73` specification
+Standalone pure-kernel Lean 4.35 formalization (with Mathlib `v4.35.0`; `0 sorry` in `Solution.lean`
+and library proofs — `../Challenge.lean` intentionally holds `71` specification
 `sorry` placeholders per the Palomar Challenge/Solution convention — `0 admit`, `0 native_decide`,
 `0` custom axioms, within the allowed standard Lean axiom set `{propext, Classical.choice, Quot.sound}`)
 of the fractional chromatic number theorems, compact induced planar unit-distance witnesses,
@@ -18,12 +18,14 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
   re-exported by `../Solution.lean`, and listed in `../comparator.json`, built on **75 frozen pure
   term-mode public definitions** (`0 by` in term-mode definition bodies; the 71 theorem
   specifications in `../Challenge.lean` intentionally use `by sorry`).
-- **Axiom & Sanity audit (`Verify.lean`, `Sanity.lean`):** **1,155** `#print axioms` declarations
+- **Axiom & Sanity audit (`Verify.lean`, `Sanity.lean`):** **1,155** `#print axioms`-verified theorems
   (`71` compared theorems + `185` named Sanity theorems: `39` kernel-matched non-vacuity witnesses
   matching all `39` binder-bearing compared theorems + `146` affirmative and negative definition
-  tests exercising all `75` public definitions + `897` supporting public library theorems).
-- **Source digest & build status** (pure-kernel Lean 4.35 build, `71/71` Palomar Comparator check, kernel-bound Sanity verification, and `#print axioms` audit passed; Palomar registry submission is pending):
-  - `sources_sha256`: `58549ed9b825dd2cd790b125c50df361060a1a97488a251a834e4296b5df7a19` (exposed in shipped `HadwigerNelson/receipt.json` and `HadwigerNelson/fidelity.json`)
+  tests exercising all `75` public definitions + `899` supporting public library theorems, including
+  the `2` retained constant-arithmetic helper lemmas `fractional_hierarchy_and_gains_extended` and
+  `torus_m9_ub_eq`; non-theorem definitions are not individually queried by `#print axioms`).
+- **Source digest & build status** (local pure-kernel Lean 4.35 build, `Sanity.lean`, and `Verify.lean` `#print axioms` checks passed; no completed Palomar Comparator execution report is pinned in this repository, and Palomar Comparator verification is performed through the Palomar submission pipeline):
+  - `sources_sha256`: `a204f62a5690296f0f40cb044ef674084a68d3098e51bc443a7dc52fe769202c` (exposed in shipped `HadwigerNelson/receipt.json` and `HadwigerNelson/fidelity.json`)
   - Historical pre-export `packet_sha256`: `c142b88198bd1d91e8f1018041bea374d4c8ec81966c22f9bab0b6a636496186` (archived outside this standalone export at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`)
 - **Trust boundary:** Two external-literature companion-paper items remain outside pure-kernel Lean 4
   and are documented in the companion claim ledger at `https://mathdiscoveries.org/results/hadwiger-nelson-fractional`:
@@ -39,36 +41,36 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
 
 ---
 
-## Module Structure (31 `.lean` Files, 27,137 Lines)
+## Module Structure (31 `.lean` Files, 26,538 Lines)
 
 | File | Lines | Role |
 |---|---:|---|
-| [`../Challenge.lean`](../Challenge.lean) | 1,407 | Standalone Palomar Challenge specification (`75` term-mode public definitions, `71` compared theorems with intentional `by sorry` specification placeholders) |
+| [`../Challenge.lean`](../Challenge.lean) | 780 | Standalone Palomar Challenge specification (`75` term-mode public definitions, `71` compared theorems with intentional `by sorry` specification placeholders) |
 | [`../Solution.lean`](../Solution.lean) | 16 | Palomar Solution re-exporting `HadwigerNelson` |
 | [`../HadwigerNelson.lean`](../HadwigerNelson.lean) | 43 | Root module importing all library, bridge, and sanity modules |
 | [`Basic.lean`](Basic.lean) | 1,339 | `FractionalColoring`, `FractionalClique`, weak LP duality, Lemma 2.2 (`deg ≤ 2` deletion), coset lift, unit-distance embeddings, and pure-kernel primal/dual checkers |
-| [`FiniteFieldUD19.lean`](FiniteFieldUD19.lean) | 1,164 | `UD(𝔽₇²)` exact `χ_f = 7/2` (proved via a `55`-leaf dual tree) and `SO₂(𝔽₁₉)` Cauchy–Schwarz proof of `α(UD(𝔽₁₉²)) ≤ 99`, `χ_f ≥ 361/99 > 7/2` |
-| [`AlgebraicUnitGraphs.lean`](AlgebraicUnitGraphs.lean) | 1,922 | `QuadExt D`, `BiquadK = ℚ(√3, √11)`, `BiquadZ ↪ ℝ²`, global `p`-adic valuation-coset colorings (`ℚ²`, `ℚ(√33)²`, `ℚ(√3)²`, `K²`), split-heptadic map from the coefficient plane over `ℚ[X]/(X² - d)` into `UD(𝔽₇²)` giving `χ_f ≤ 7/2` on finite graphs placed there (real quadratic plane `ℚ(√d)²` for positive nonsquare `d`), unit `C₅ ⊂ ℚ(√11)²`, and benchmarks (`K₃`, `M₇`, `G₁₀`, `GeomM2`, `MRVZ G₂₇`) |
+| [`FiniteFieldUD19.lean`](FiniteFieldUD19.lean) | 1,165 | `UD(𝔽₇²)` exact `χ_f = 7/2` (proved via a `55`-leaf dual tree) and `SO₂(𝔽₁₉)` Cauchy–Schwarz proof of `α(UD(𝔽₁₉²)) ≤ 99`, `χ_f ≥ 361/99 > 7/2` |
+| [`AlgebraicUnitGraphs.lean`](AlgebraicUnitGraphs.lean) | 1,926 | `QuadExt D`, `BiquadK = ℚ(√3, √11)`, `BiquadZ ↪ ℝ²`, global `p`-adic valuation-coset colorings (`ℚ²`, `ℚ(√33)²`, `ℚ(√3)²`, `K²`), split-heptadic map from the coefficient plane over `ℚ[X]/(X² - d)` into `UD(𝔽₇²)` giving `χ_f ≤ 7/2` on finite graphs placed there (real quadratic plane `ℚ(√d)²` for positive nonsquare `d`), unit `C₅ ⊂ ℚ(√11)²`, and benchmarks (`K₃`, `M₇`, `G₁₀`, `GeomM2`, `MRVZ G₂₇`) |
 | [`FractionalCertificates.lean`](FractionalCertificates.lean) | 2,442 | Induced embeddings in `ℚ(√3, √11)² ↪ ℝ²` and pure-kernel primal-dual certificates for `G₂₆` (`39/11`), `G_{FU,57}` 3-layer ablation (`7/2`, `32/9`, `311/86`), and outward `G_{FU,57}^{out}` (`32/9`) |
-| [`ExtremalBarriers.lean`](ExtremalBarriers.lean) | 3,181 | Planar `{K₄, K₂,₃, W₅}`-freeness, upper bounds `≤ 3` (`n ≤ 6`) and `≤ 7/2` (`n = 7`) over `ℝ²`, `G₈*`/`G₉*` exact `χ_f` & non-embeddability, Two-Circle obstruction (for a 4-colored induced placement, dual weight 4 forces `≥ 3` positive-weight vertices per color; `n ≤ 11` dual `< 4` under a 4-colored induced completion), `χ_f(M^(m)) = 7/2` (`m ≥ 1`), for a finite lattice core with every cap joining a diamond-step pair `𝒮_comb(H)` admits weight `7/2` (optimal `7/2` if one such capped pair and two core vertices realize all five unit edges of a diamond), mod-3 torus `15/4`, and clique-cutset gluing |
+| [`ExtremalBarriers.lean`](ExtremalBarriers.lean) | 3,188 | Planar `{K₄, K₂,₃, W₅}`-freeness, upper bounds `≤ 3` (`n ≤ 6`) and `≤ 7/2` (`n = 7`) over `ℝ²`, `G₈*`/`G₉*` exact `χ_f` & non-embeddability, Two-Circle obstruction (for a 4-colored induced placement, dual weight 4 forces `≥ 3` positive-weight vertices per color; `n ≤ 11` dual `< 4` under a 4-colored induced completion), `χ_f(M^(m)) = 7/2` (`m ≥ 1`), for a finite lattice core with every cap joining a diamond-step pair `𝒮_comb(H)` admits weight `7/2` (optimal `7/2` if one such capped pair and two core vertices realize all five unit edges of a diamond), mod-3 torus `15/4`, and clique-cutset gluing |
 | [`FiniteFieldPrimes.lean`](FiniteFieldPrimes.lean) | 1,861 | Pure-kernel `UD(𝔽₃²)` (`3`), `SO₂(𝔽_p)` Cauchy–Schwarz bounds for `UD(𝔽₁₁²)` (`α ≤ 34`, 28-vertex witness), `UD(𝔽₂₃²)` (`α ≤ 131`, `> 4`), `UD(𝔽₃₁²)` (`α ≤ 240`, `> 4`), and arithmetic Weil–Hoffman threshold `4 < 1 + (p + 1) / (2√p)` (`p ≥ 34`) |
 | [`CompactExtensions.lean`](CompactExtensions.lean) | 1,763 | Pure-kernel induced embeddings in `ℚ(√3, √11)² ↪ ℝ²` and exact primal-dual certificates for `G₂₃` (`25/7`) and `G_{AS29,69}` (`202/55`), plus the extended strict rational hierarchy |
-| [`SpindleTreeTorus.lean`](SpindleTreeTorus.lean) | 548 | Inductive spindle-cap extension invariant (`|col(a) ∩ col(d)| = 1`), base triangular-lattice `(7:2)`-coloring, `6 ∣ m` all-diamond torus upper bound `≤ 7/2`, odd-grid independence, and pure rational bounds for `(7m² + 18m - 9) / (2m² + 4m - 2)` (`m ≥ 9`, `180/49` at `m = 9`) |
-| [`BarrierClosures.lean`](BarrierClosures.lean) | 2,874 | Odd-multiple-of-3 all-diamond fractional coloring of weight `(7m² + 18m - 9) / (2m² + 4m - 2)` (proof constructs an `(m² + 3)`-set `G_m`-mix), `m ≥ 3` one-diamond-cap lower bound `≥ 7/2`, `UD(𝔽₁₉²)` 76-vertex witness & weight-`19/4` coloring, complete mod-49 8-quotient classification and exact `α(Q_d) = 98`, `χ_f(Q_d) = 7/2` across all `8` directions (`C66`–`C67`, `C70`), and exact `T/5T` (`25/7`, all-diamond caps) and `T/4T` (`4`, universal even 4-coloring for arbitrary caps) |
+| [`SpindleTreeTorus.lean`](SpindleTreeTorus.lean) | 550 | Inductive spindle-cap extension invariant (`|col(a) ∩ col(d)| = 1`), base triangular-lattice `(7:2)`-coloring, `6 ∣ m` all-diamond torus upper bound `≤ 7/2`, odd-grid independence, and pure rational bounds for `(7m² + 18m - 9) / (2m² + 4m - 2)` (`m ≥ 9`, `180/49` at `m = 9`) |
+| [`BarrierClosures.lean`](BarrierClosures.lean) | 2,877 | Odd-multiple-of-3 all-diamond fractional coloring of weight `(7m² + 18m - 9) / (2m² + 4m - 2)` (proof constructs an `(m² + 3)`-set `G_m`-mix), `m ≥ 3` one-diamond-cap lower bound `≥ 7/2`, `UD(𝔽₁₉²)` 76-vertex witness & weight-`19/4` coloring, complete mod-49 8-quotient classification and exact `α(Q_d) = 98`, `χ_f(Q_d) = 7/2` across all `8` directions (`C66`–`C67`, `C70`), and exact `T/5T` (`25/7`, all-diamond caps) and `T/4T` (`4`, universal even 4-coloring for arbitrary caps) |
 | [`UD11Cert.lean`](UD11Cert.lean) | 1,316 | Zero-Mathlib (`Init`-only) pure-kernel `148`-leaf (`287`-node) Moser+triangle branch-and-bound certificate across all `9` nonzero non-unit `SO₂(𝔽₁₁)` norm shells (`50` compositional `rfl` sub-chunks + `48` flat `Bool`-`rfl` merge nodes) |
 | [`UD11Exact.lean`](UD11Exact.lean) | 829 | Soundness of `UD11Cert`, `SO₂(𝔽₁₁)` shell rotation & `x ↦ -x` reflection symmetry breaking proving `α(UD(𝔽₁₁²)) ≤ 28`, `121`-translate primal coloring, and compared theorem `C71` (`α = 28`, `χ_f = 121/28 > 4`) |
 | [`E1CertCore.lean`](E1CertCore.lean) | 294 | Zero-Mathlib (`Init`-only) `Rows9`, `Perm9`, `RepTree`, `AugCert`, `ClassCert`, and kernel-reducible bitmask/certificate checkers for the `n ≤ 9` planar UDG census |
-| [`E1CertReps.lean`](E1CertReps.lean) | 157 | Zero-Mathlib balanced `RepTree Rows9` tables for all `1,323` canonical `{K₄, K₂,₃, W₅}`-free representatives across `n = 1..9`, `g8StarRows`, `g9StarRows`, and kernel `rfl` validity checks |
+| [`E1CertReps.lean`](E1CertReps.lean) | 159 | Zero-Mathlib balanced `RepTree Rows9` tables for the `1,323` degree-filtered canonical `{K₄, K₂,₃, W₅}`-free representatives across `n = 1..9` (unfiltered `n ≤ 6`; `δ ≥ 1` at `n = 7`; `δ ≥ 2` at `n = 8`; `δ ≥ 3` at `n = 9`), `g8StarRows`, `g9StarRows`, and kernel `rfl` validity checks |
 | [`E1CertSmall.lean`](E1CertSmall.lean) | 68 | Zero-Mathlib `AugCert` shards for orders `n = 2..6` (`42` parents) |
 | [`E1CertN7.lean`](E1CertN7.lean) | 104 | Zero-Mathlib `AugCert` shard for `6 → 7` (`86` parents, `δ ≥ 1`) |
 | [`E1CertN8A.lean`](E1CertN8A.lean)–[`E1CertN8C.lean`](E1CertN8C.lean) | 300 | Three zero-Mathlib `AugCert` shards (`116`, `110`, `74` lines) for `7 → 8` (`262` parents, `δ ≥ 2`) |
 | [`E1CertN9A.lean`](E1CertN9A.lean)–[`E1CertN9D.lean`](E1CertN9D.lean) | 368 | Four zero-Mathlib `AugCert` shards (`116`, `104`, `74`, `74` lines) for `8 → 9` (`602` parents, `δ ≥ 3`) |
-| [`E1CertClass.lean`](E1CertClass.lean) | 190 | Zero-Mathlib `ClassCert` shard classifying all `602` (`n = 8`) and `331` (`n = 9`) canonical representatives via `deg < 3`, proper 3-colorings, `98` rational primal covers `≤ 7/2`, and `G₈*`/`G₉*` isomorphisms |
+| [`E1CertClass.lean`](E1CertClass.lean) | 191 | Zero-Mathlib `ClassCert` shard classifying all `602` (`n = 8`, `δ ≥ 2`) and `331` (`n = 9`, `δ ≥ 3`) degree-filtered canonical representatives via `deg < 3`, proper 3-colorings, `98` rational primal covers `≤ 7/2`, and `G₈*`/`G₉*` isomorphisms |
 | [`E1Census.lean`](E1Census.lean) | 1,966 | Soundness of `AugCert`/`ClassCert`, complete `n = 1..9` enumeration induction, and compared theorems `C72` (`golomb10_indepNum_eq_4`) and `C73` (`planar_udg_chi_f_le_seven_halves_of_le_nine`) |
-| [`PalomarDefs.lean`](PalomarDefs.lean) | 143 | Tactic-free public specification wrappers matching `Challenge.lean` (`75` public definitions) |
-| [`PalomarBridge.lean`](PalomarBridge.lean) | 696 | Definitional bridges connecting library theorems to the compared Palomar spec signatures |
+| [`PalomarDefs.lean`](PalomarDefs.lean) | 144 | Tactic-free public specification wrappers matching `Challenge.lean` (`75` public definitions) |
+| [`PalomarBridge.lean`](PalomarBridge.lean) | 701 | Definitional bridges connecting library theorems to the compared Palomar spec signatures |
 | [`Sanity.lean`](Sanity.lean) | 889 | `185` kernel-checked named Sanity theorems (`39` non-vacuity witnesses + `146` affirmative/negative definition tests) |
-| [`Verify.lean`](Verify.lean) | 1,257 | `#check @...` and `#print axioms ...` audit of all `1,155` declarations (`71` compared + `185` Sanity + `897` supporting public library theorems) |
+| [`Verify.lean`](Verify.lean) | 1,259 | `#check @...` (73 theorems) and `#print axioms ...` audit of `1,155` queried theorems (`71` compared + `185` Sanity + `899` supporting public library theorems; non-theorem definitions not individually queried) |
 
 ---
 

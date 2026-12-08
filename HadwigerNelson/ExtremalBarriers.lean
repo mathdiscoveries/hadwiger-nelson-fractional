@@ -57,11 +57,15 @@ Pure-kernel Lean 4 formalization of **Theorem 2.1**, **Theorem 2.3**, **Theorem 
    - Constructs `SCombGraph core caps` for any finite core `H ⊆ T = ℤ[1, ω₁]` and arbitrary
      attachment of diamond spindle caps, proving unconditionally `χ_f(SCombGraph core caps) ≤ 7/2`
      via the closed-form `(T / √3 T) ∪ (T / 2T)` `(7:2)`-coloring (`scomb_triangular_lattice_le_seven_halves`),
-     with exact equality `7/2` whenever a diamond cap is attached.
+     with exact equality `7/2` whenever every cap joins a diamond-step pair and at least one capped
+     pair together with two core vertices realizes all five unit edges of a diamond
+     (`scomb_triangular_lattice_exact_of_diamond`).
    - Constructs the 90-vertex, 189-edge mod-3 torus `SCombTorusMod3` and proves exact
      **`HasFractionalChromaticNumber SCombTorusMod3 (15 / 4)`** (`scomb_torus_mod3_chi_f_exact`).
-   - Proves vertex- and edge-gluing invariance of `(7:2)`-colorability (`vertex_gluing_seven_two`,
-     `edge_gluing_seven_two`), certifying that arbitrary trees of Moser spindles have `χ_f = 7/2`.
+   - Proves general clique-cutset `(k : b)`-fold gluing (`clique_cutset_bfold_gluing`), whose proof
+     constructs a glued `(k : b)`-coloring across an arbitrary clique cutset `K = V₁ ∩ V₂` to yield
+     an explicit `FractionalColoring` of total weight `k / b` (supplying the amalgamation step for
+     vertex- and edge-glued trees of Moser spindles).
 -/
 
 @[expose] public section
@@ -2838,8 +2842,10 @@ theorem scomb_triangular_lattice_le_seven_halves {n k : ℕ}
           (triDiamondStep_q_ne (hcaps j)).symm t t' hne_t
   · rw [FractionalColoring.ofBfoldColoring_totalWeight]; norm_num
 
-/-- **Theorem 3.2(1b):** Whenever `H ⊆ T` contains a diamond with an attached spindle cap,
-`M₇` embeds homomorphically into `𝒮_comb(H)`, yielding exact **`χ_f(𝒮_comb(H)) = 7 / 2`**. -/
+/-- **Theorem 3.2(1b):** Whenever every cap joins a diamond-step pair and at least one capped pair
+`(caps j₀).1, (caps j₀).2` together with two core vertices `b, c` realizes all five unit edges of
+a diamond, `M₇` embeds homomorphically into `𝒮_comb(H)`, yielding exact
+**`χ_f(𝒮_comb(H)) = 7 / 2`**. -/
 theorem scomb_triangular_lattice_exact_of_diamond {n k : ℕ}
     (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n)
     (hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1))
@@ -3004,12 +3010,13 @@ theorem scomb_torus_mod3_chi_f_exact : HasFractionalChromaticNumber SCombTorusMo
       rw [sum_fin_nat_eq_range]; decide
     rw [hsum]; norm_num
 
-/-- **Clique-cutset `(k : b)`-gluing lemma (Scheinerman–Ullman 1997; inductive step for
+/-- **Clique-cutset `(k : b)`-gluing lemma (Scheinerman–Ullman 1997; amalgamation step for
 vertex- and edge-glued trees of Moser spindles):** If `G` is covered by two vertex subsets
 `V₁, V₂` with no cross-edges between `V₁ \ V₂` and `V₂ \ V₁` whose shared cutset `K = V₁ ∩ V₂`
-is a clique (`|K| ≤ 2`, e.g. a single vertex or edge), and both `G[V₁]` and `G[V₂]` admit
-exact `(k : b)`-colorings where each vertex receives exactly `b` colors, then `G` also admits
-a `(k : b)`-coloring (total fractional weight `k / b`). -/
+is an arbitrary clique (no cardinality restriction), and both `G[V₁]` and `G[V₂]` admit
+`(k : b)`-colorings where each vertex receives `b` colors, then the proof constructs a glued
+`(k : b)`-coloring across `K` and returns an explicit `FractionalColoring G` of total weight
+`(k : ℚ) / (b : ℚ)`. -/
 theorem clique_cutset_bfold_gluing {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} {k b : ℕ} (hb : 0 < b)
     (V₁ V₂ : Finset V) (hcov : ∀ v : V, v ∈ V₁ ∨ v ∈ V₂)

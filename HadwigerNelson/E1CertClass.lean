@@ -12,9 +12,10 @@ public import HadwigerNelson.E1CertReps
 # E1 Representative Classification Certificates (`n = 8` and `n = 9`)
 
 Auto-generated zero-Mathlib (`Init`-only) pure-kernel `ClassCert` proofs for all
-`602` canonical `n = 8` representatives (`563` `deg < 3`, `30` 3-colorable, `8` primal
-covers `≤ 7 / 2`, `1` isomorphism to `G₈*`) and all `331` canonical `n = 9`
-representatives (`240` 3-colorable, `90` primal covers `≤ 7 / 2`, `1` isomorphism to `G₉*`).
+`602` canonical `n = 8` (`δ ≥ 2`) representatives (`563` `deg < 3`, `30` 3-colorable, `8` primal
+covers `≤ 7 / 2`, `1` isomorphism to `G₈*`) and all `331` canonical `n = 9` (`δ ≥ 3`)
+representatives (`240` 3-colorable, `90` primal covers `≤ 7 / 2`, `1` isomorphism to `G₉*`);
+lower-degree graphs are reduced to smaller orders in `E1Census.lean`.
 
 Generated and checked by AI systems.
 -/
