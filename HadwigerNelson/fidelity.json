@@ -911,7 +911,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "HadwigerNelson.InQuadField",
-      "justification": "Real.sqrt D is used in the shipped formalization only at D = 3 (C41) and D = 11 (C19), both positive; no junk value is reachable."
+      "justification": "Real.sqrt D is used in the the formal specification only at D = 3 (C41) and D = 11 (C19), both positive; no junk value is reachable."
     },
     {
       "kind": "shadows_library_name",

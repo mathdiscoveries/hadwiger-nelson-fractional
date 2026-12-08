@@ -3,18 +3,10 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "71e2588fb3e2591e369f5d77b84f743bde9646dfded0247abd0e23c69e717320",
-      "source_lines": 10,
-      "reader_sha256": "755c7e97dd9eb8eeaa17e3b338b6ba44a9e9eb0816b2eb48691e8e586c4ce09e",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "HadwigerNelson/fidelity.json",
       "source_sha256": "ef4c361bf476dff169982d98c3dcb1105c93db817c0c54e3493c52d9de936843",
       "source_lines": 1230,
-      "reader_sha256": "3765a4726732b8629cdd0c4ec24179e17332f874ed2ca913c735c71f605982cd",
+      "reader_sha256": "056c80288ca2cace00ded496b3bbd94806fcf1dfce60517bf120ea246cafe742",
       "reader_lines": 1178,
       "summary": "standalone reader metadata export"
     },
@@ -28,10 +20,10 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "d009229f4f63774da3d01bcc27f2e6fcc2997eb759c47ecc898b7da6f9e8fd9c",
-      "source_lines": 37,
-      "reader_sha256": "cbb47293a7a6e29183c5ea228814101f592f1b7af2b61459a078e78b79f8812f",
-      "reader_lines": 39,
+      "source_sha256": "f6bd18749d6b3561a1c59ca30108b6fb520346180d6463753c389e332821c3a6",
+      "source_lines": 42,
+      "reader_sha256": "06bd2edccbc0934a6043d17bd7c35568261c656ea23fe9270f8c22b9b83c8f03",
+      "reader_lines": 44,
       "summary": "reader checksum note added"
     },
     {
