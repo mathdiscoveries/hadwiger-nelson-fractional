@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "HadwigerNelson",
   "spec_module": "Challenge",
-  "sources_sha256": "8a3d7fa267d1f302f8ac0454004dc122d9cfcf58b6da0fbba02c0f565330935c",
+  "sources_sha256": "e342da0ea20733586a9f6729fddefdd2a87930017b0e3cece25161196276dcde",
   "scope": {
     "unit": "numbered canonical claim",
     "total_claims": 73,

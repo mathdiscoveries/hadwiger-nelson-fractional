@@ -3,26 +3,107 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "HadwigerNelson/AlgebraicUnitGraphs.lean",
+      "source_sha256": "ecc8412530d33fc2e50f2021ee5529e7bea45139d156629552a4af9e64f8c145",
+      "source_lines": 1930,
+      "reader_sha256": "ecc8412530d33fc2e50f2021ee5529e7bea45139d156629552a4af9e64f8c145",
+      "reader_lines": 1930,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "316a6ac1b2ffe76bcad10ad3e5f480c5183a24311f51f8610b39bdcd4fbec861"
+    },
+    {
+      "path": "HadwigerNelson/BarrierClosures.lean",
+      "source_sha256": "0789cba03cc4076f0f5f06158bee327581ad59db2c75b4314d88374bfa323e24",
+      "source_lines": 2877,
+      "reader_sha256": "0789cba03cc4076f0f5f06158bee327581ad59db2c75b4314d88374bfa323e24",
+      "reader_lines": 2877,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d1227d93f925fe154f27b626aae449c5d861fb4555212d989c4d64a368540e3b"
+    },
+    {
+      "path": "HadwigerNelson/E1CertClass.lean",
+      "source_sha256": "07e39b0860d6f976287ec2bb882d20c27815e200bc746a1bbca17f093a2c7d5a",
+      "source_lines": 191,
+      "reader_sha256": "07e39b0860d6f976287ec2bb882d20c27815e200bc746a1bbca17f093a2c7d5a",
+      "reader_lines": 191,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "54b8c272762c8fb9984d7e4e129026fb70ecd40a2e5b8bd32c02e492546dd352"
+    },
+    {
+      "path": "HadwigerNelson/E1CertReps.lean",
+      "source_sha256": "374758f6115e68ad0b9c9337b497fce1ef8af30587f98a78fe8c87c4df34f6b4",
+      "source_lines": 159,
+      "reader_sha256": "374758f6115e68ad0b9c9337b497fce1ef8af30587f98a78fe8c87c4df34f6b4",
+      "reader_lines": 159,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ce536c7a40227d5c9ffed32f124c5d64d02ecc7e6eb2ca13601f6ba89a664f36"
+    },
+    {
+      "path": "HadwigerNelson/ExtremalBarriers.lean",
+      "source_sha256": "34536fba03ffadc75703f502c5a28ac55f12ce88c5fb0557037c24e93f20e781",
+      "source_lines": 3190,
+      "reader_sha256": "34536fba03ffadc75703f502c5a28ac55f12ce88c5fb0557037c24e93f20e781",
+      "reader_lines": 3190,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d17a2601cf061608220fd9529f330a92a97f8e5c1c63b16c6680b474f2100fb0"
+    },
+    {
+      "path": "HadwigerNelson/FiniteFieldUD19.lean",
+      "source_sha256": "e2d985f30c58d1e83c656d96f316c482f043df35f0846c9b9ab7fcd8e21f4fd1",
+      "source_lines": 1165,
+      "reader_sha256": "e2d985f30c58d1e83c656d96f316c482f043df35f0846c9b9ab7fcd8e21f4fd1",
+      "reader_lines": 1165,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "d8a11d6cc1b48f8ff9412d2b49ee1e9a5a686d8dece7bcbef9f6051f05092b24"
+    },
+    {
+      "path": "HadwigerNelson/PalomarBridge.lean",
+      "source_sha256": "6dd69187154a1a04bb8d3551b320c84ee96f3644b6ba21979494b6c02f6f66e7",
+      "source_lines": 704,
+      "reader_sha256": "6dd69187154a1a04bb8d3551b320c84ee96f3644b6ba21979494b6c02f6f66e7",
+      "reader_lines": 704,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5ff42f80ca376f0b0b74d238545d639d1b48b1db382c845e78bea048fa82066c"
+    },
+    {
+      "path": "HadwigerNelson/PalomarDefs.lean",
+      "source_sha256": "a75960eb0f37b22c59f4143a521119628524240dd38708e56d4e689fb1d6fe73",
+      "source_lines": 144,
+      "reader_sha256": "a75960eb0f37b22c59f4143a521119628524240dd38708e56d4e689fb1d6fe73",
+      "reader_lines": 144,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ee2b6fbe485ef2f0b19f3a019f06ae8beb629548665607a6949d6508e961c38a"
+    },
+    {
+      "path": "HadwigerNelson/SpindleTreeTorus.lean",
+      "source_sha256": "89862e34c9fe78416515a04d979b96da3c2b6b39a3c863b037d7c0bc03414a6e",
+      "source_lines": 550,
+      "reader_sha256": "89862e34c9fe78416515a04d979b96da3c2b6b39a3c863b037d7c0bc03414a6e",
+      "reader_lines": 550,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c6e347054c07f3f75c1892f4500eaedf1d899d783e7c2acb10128efb5e9c6ed1"
+    },
+    {
       "path": "HadwigerNelson/fidelity.json",
       "source_sha256": "ef4c361bf476dff169982d98c3dcb1105c93db817c0c54e3493c52d9de936843",
       "source_lines": 1230,
-      "reader_sha256": "2e8106083914c511b9eb437dfef400265b3dcc482eebeccd3507c8a2f87b2d45",
+      "reader_sha256": "9db5cd00d9ff599bbaa98fdff06ba67a3ab91862a4505f9a7820245b983643b6",
       "reader_lines": 1179,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "HadwigerNelson/receipt.json",
-      "source_sha256": "7e977c0f3b5294ef583e6160ab6dce2d4f587a2e94e209ccf058911d40287096",
-      "source_lines": 9194,
-      "reader_sha256": "8ead0f5ecc3e76b15aa844e6802e74111da7b00e030753a1b2292bb446585540",
+      "source_sha256": "6f02629d9c1962e02066c67651fe585ce586f736c325e72b2b24cb385deb0279",
+      "source_lines": 9200,
+      "reader_sha256": "03c245419764b27246fb157242b74ff99e65c7b1b6c1a8b1c56cee5c5ece93d9",
       "reader_lines": 9173,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "71256ca28f08fcfe8429ba4aaab8e6a45fe68c1b633c496552b9939fb2d3ff1b",
+      "source_sha256": "530cb1b2396d5c4a28166217c996aaeadea9d3dfb6e0293247fe6d26a502b8b4",
       "source_lines": 42,
-      "reader_sha256": "2db7c920db5fc05ec511e5b6350c1b179cb65c894dc241d893938c8b46e85137",
+      "reader_sha256": "1679494c812a0e0b374ac2929b20b430c50191d0ed47d9e77893e16a73b895ac",
       "reader_lines": 44,
       "summary": "reader checksum note added"
     },

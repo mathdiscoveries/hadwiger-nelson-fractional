@@ -28,7 +28,8 @@ Pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only) proofs o
 2. **Universal Moser-spindle lower bound (`scomb_torus_ge_seven_halves_of_cap`):**
    For every `m ≥ 3` and any `SCombTorusGraph m k caps` carrying at least one diamond cap `j₀`,
    every fractional coloring has total weight at least `7 / 2` (yielding exact `χ_f = 7 / 2`
-   whenever `6 ∣ m`).
+   whenever `6 ∣ m`, every cap joins a diamond-step pair via `scomb_torus_div6_le_seven_halves`,
+   and at least one diamond cap is attached).
 3. **`UD(𝔽₁₉²)` 76-point witness & `19 / 4` upper bound (`ud19_witness_76_and_chi_f_le_19_4`):**
    Explicit 76-vertex independent set `S₁₉ = {(x, y) | x + y ∈ {0, 3, 8, 11}}` in `UD(𝔽₁₉²)` and
    its `(19 : 4)`-fold fractional coloring certifying `χ_f(UD(𝔽₁₉²)) ≤ 19 / 4`.
@@ -41,9 +42,11 @@ Pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only) proofs o
    independence number `α(Q_d) = 98` and exact fractional chromatic number `χ_f(Q_d) = 7 / 2`.
 5. **Exact mod-5 and mod-4 torus theorems (`torus_mod5_alpha_and_scomb_chi_f_exact`,
    `torus_mod4_alpha_and_even_four_colorable`):**
-   Row-counting proofs of `α(T / 5T) = 7` (`χ_f(T / 5T) = χ_f(𝒮_comb(T / 5T)) = 25 / 7`) and
-   `α(T / 4T) = 4` (`χ_f(𝒮_comb(T / 4T)) = 4`), together with an explicit proper `4`-coloring
-   of `SCombTorusGraph m k caps` for every even `m` (`2 ∣ m`).
+   Row-counting proofs of `α(T / 5T) = 7` (`χ_f(T / 5T) = 25 / 7`, and
+   `χ_f(𝒮_comb(T / 5T)) = 25 / 7` whenever every cap joins a diamond-step pair) and
+   `α(T / 4T) = 4` (`χ_f(𝒮_comb(T / 4T)) = 4` for arbitrary caps), together with an explicit
+   proper `4`-coloring of `SCombTorusGraph m k caps` for every even `m` (`2 ∣ m`) and arbitrary
+   caps.
 
 Generated and checked by AI systems.
 -/

@@ -679,7 +679,9 @@ theorem scomb_triangular_lattice_le_seven_halves_spec {n k : ℕ}
   rw [SCombSpec_eq]
   exact scomb_triangular_lattice_le_seven_halves core caps hcaps
 
-/-- Exact `χ_f(𝒮_comb(H)) = 7 / 2` whenever `H ⊆ T = ℤ[1, ω₁]` contains a unit diamond carrying a cap. -/
+/-- Exact `χ_f(𝒮_comb(H)) = 7 / 2` whenever every cap joins a diamond-step pair and at least one
+capped pair together with two core vertices in `H ⊆ T = ℤ[1, ω₁]` realizes all five unit edges of a
+diamond. -/
 theorem scomb_triangular_lattice_exact_of_diamond_spec {n k : ℕ}
     (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n)
     (hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1))

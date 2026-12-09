@@ -1147,7 +1147,7 @@ theorem padic7_unit_step {x y : ℚ_[7]} (h : x ^ 2 + y ^ 2 = 1) :
   have hm := congrArg PadicInt.toZMod h1
   simpa [norm7] using hm
 
-/-- **Theorem 1.2(1) (Split-Heptadic Homomorphism `UD(ℚ(√d)²) → UD(𝔽₇²)`, prior art:
+/-- **Theorem 1.2(1) (Split-Heptadic Homomorphism `(QuadExt d)² → UD(𝔽₇²)`, prior art:
 `kooshi/hadwiger-nelson` `FS56-T5` & S. Galán Oct 2026):**
 For every integer `d` with `7 ∣ t² - d` and `7 ∤ t` (including square and negative `d`), there
 exists a global map `Φ : (QuadExt d)² → 𝔽₇²` sending every formal unit-distance pair

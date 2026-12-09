@@ -795,7 +795,8 @@ theorem ud19_regular (u : ZMod 19 × ZMod 19) : (UD19.neighborFinset u).card = 2
   rw [hbij]
   exact ud19_shell_card 1 (by decide)
 
-/-- The 19-integer `SO₂(𝔽₁₉)`-invariant shell kernel `UD19_G_SHELLS` from `m1_verify.py`. -/
+/-- Explicit 19-integer `SO₂(𝔽₁₉)`-invariant shell kernel table used by `g19Shell` and `g19`
+for the Cauchy–Schwarz independence bound `α(UD(𝔽₁₉²)) ≤ 99`. -/
 def g19Table (r : Nat) : Int :=
   match r with
   | 0 => 20480

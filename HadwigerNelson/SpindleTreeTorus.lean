@@ -11,15 +11,17 @@ public import HadwigerNelson.ExtremalBarriers
 import Mathlib.Tactic
 
 /-!
-# Infinite-Depth Combinatorial Spindle-Tree Collapse and Universal Torus Quotient Law
+# Arbitrary Finite-Depth Combinatorial Spindle-Tree Collapse and Universal Torus Quotient Law
 
 Pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only) formalization of:
 
-1. **Infinite-depth combinatorial spindle-tree collapse (`𝒮_comb^(∞)(T) = 7 / 2`):**
-   Starting from any finite core `H ⊆ T = ℤ[1, ω₁]`, recursively attaching arbitrarily many
-   disjoint 3-vertex spindle caps `{e, f, g}` onto any diamond pair `(a, d)` preserves a proper
-   `(7 : 2)`-coloring with tip-intersection invariant `|Γ(a) ∩ Γ(d)| = 1` at every generation
-   `k ≥ 0`, yielding `χ_f ≤ 7 / 2` at arbitrary finite depth `k : ℕ`.
+1. **Arbitrary finite-depth combinatorial spindle-tree upper-bound preservation (`χ_f ≤ 7 / 2`):**
+   Starting from any finite core `H ⊆ T = ℤ[1, ω₁]`, recursively attaching finitely many
+   disjoint 3-vertex spindle caps `{e, f, g}` onto pairs `(a, d)` sharing one color preserves a
+   proper `(7 : 2)`-coloring with tip-intersection invariant `|Γ(a) ∩ Γ(d)| = 1` at every finite
+   generation `k ≥ 0`, yielding a finite `FractionalColoring` of weight `7 / 2` at arbitrary finite
+   depth `k : ℕ` (exact equality `7 / 2` holds when a lower-bound Moser spindle is present, as in
+   `ExtremalBarriers.lean`).
 2. **Universal torus quotient `6 ∣ m` collapse (`χ_f(𝒮_comb(T / mT)) ≤ 7 / 2`):**
    Whenever `6 ∣ m` (`m > 0`), the `(T / √3 T) ∪ (T / 2T)` `(7 : 2)`-coloring descends cleanly
    to `T / mT` and all attached `√3`-diamond spindle caps.
@@ -38,7 +40,7 @@ namespace HadwigerNelson
 
 open Finset
 
-/-! ## 1. Infinite-Depth Combinatorial Spindle-Tree Collapse (`7 / 2`) -/
+/-! ## 1. Arbitrary Finite-Depth Combinatorial Spindle-Tree Upper-Bound Preservation (`≤ 7 / 2`) -/
 
 section SpindleTreeCollapse
 
