@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": "HadwigerNelson/fidelity.json",
@@ -14,15 +14,15 @@
       "path": "HadwigerNelson/receipt.json",
       "source_sha256": "7e977c0f3b5294ef583e6160ab6dce2d4f587a2e94e209ccf058911d40287096",
       "source_lines": 9194,
-      "reader_sha256": "6350c4b0ae178ce414ac30abbbafe83806aebe525ce4656cd90a6713ed0b476f",
-      "reader_lines": 9166,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "8ead0f5ecc3e76b15aa844e6802e74111da7b00e030753a1b2292bb446585540",
+      "reader_lines": 9173,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "f6bd18749d6b3561a1c59ca30108b6fb520346180d6463753c389e332821c3a6",
+      "source_sha256": "71256ca28f08fcfe8429ba4aaab8e6a45fe68c1b633c496552b9939fb2d3ff1b",
       "source_lines": 42,
-      "reader_sha256": "06bd2edccbc0934a6043d17bd7c35568261c656ea23fe9270f8c22b9b83c8f03",
+      "reader_sha256": "2db7c920db5fc05ec511e5b6350c1b179cb65c894dc241d893938c8b46e85137",
       "reader_lines": 44,
       "summary": "reader checksum note added"
     },

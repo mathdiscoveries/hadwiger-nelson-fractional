@@ -871,7 +871,7 @@
     "HadwigerNelson/UD11Cert.lean": "e92bd9f367d54a22f573105ef373fd09d1f58e641ddfba9e2d6462be6bb8dabe",
     "HadwigerNelson/UD11Exact.lean": "9560a5fa96cf19e9fc92a0d301e00e8dea958c945db71ea169b35b47aadd3f0f",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+    "lake-manifest.json": "4c9b0a4d0299077e679a39f2cde9c81d2a3ead69afc1ea773e0e13907a18f42b"
   },
   "per_file_code_signatures": {
     "HadwigerNelson.lean": {
@@ -3233,7 +3233,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lake-manifest.json": "4c9b0a4d0299077e679a39f2cde9c81d2a3ead69afc1ea773e0e13907a18f42b",
     "lakefile.toml": "157a51c6a5633f20af34a9bef149b8f97c8a5e83d8e69f1c93b8ec71491a27da"
   },
   "allow_native_decide": false,
@@ -9162,5 +9162,12 @@
         "statement": "∃ (V : Type) (x : Fintype V) (x : DecidableEq V) (G : SimpleGraph V) (d : ℤ) (t : ℤ) (_ : 7 ∣ t ^ 2 - d) (_ : ¬7 ∣ t) (pts : V → (ℚ × ℚ) × ℚ × ℚ) (_ : Function.Injective pts) (_ : ∀ ⦃u v : V⦄, G.Adj u v → HadwigerNelson.quadSqDist d (pts u) (pts v) = (1, 0)), True"
       }
     ]
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "4c9b0a4d0299077e679a39f2cde9c81d2a3ead69afc1ea773e0e13907a18f42b",
+      "reason": "manifest-name-sync"
+    }
   }
 }
