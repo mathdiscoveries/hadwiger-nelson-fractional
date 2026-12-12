@@ -86,9 +86,9 @@ sources:
   - title: "All unit-distance graphs of order 6197 are 6-colorable"
     authors:
       - "Dan Pritikin"
-    id: "doi:10.1006/jctb.1998.1823"
+    id: "doi:10.1006/jctb.1998.1819"
     type: paper
-    location: "https://doi.org/10.1006/jctb.1998.1823"
+    location: "https://doi.org/10.1006/jctb.1998.1819"
     relationship: background
     author_endorsement: not-contacted
     note: "External background result (Pritikin 1998, J. Combin. Theory Ser. B 73(2), 159-163; v_5 >= 13, 4-colorability of planar unit-distance graphs on <= 12 vertices) cited for the unformalized unconditional extension E2 of HadwigerNelson.two_circle_n_le_11_strict_lt_four."
@@ -122,6 +122,136 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background work on the Moser lattice containing the MRVZ configuration G_27: exhibits integral geometric 4-colorings of the Moser lattice (showing chi_{gf} <= 4 on that lattice, matching MRVZ's lower bound chi_{gf}(G_27) = 4). The 27-point configuration itself originates in Matolcsi-Ruzsa-Varga-Zsamboki (arXiv:2311.10069); this package reuses that configuration solely for the induced embedding C10 and ordinary chromatic audit chi(G_27) = chi_f(G_27) = 3 (C11), and does not formalize Ducz's geometric 4-colorings."
+  - title: "Solutions (Problem 10)"
+    authors:
+      - "Leo Moser"
+      - "William Moser"
+    id: "https://doi.org/10.1017/S0008439500025765"
+    type: paper
+    location: "Canad. Math. Bull. 4(2) (1961), 187-194"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "7-vertex, 11-edge Moser spindle M_7 giving v_4 = 7 and chi_f(M_7) = 7/2."
+  - title: "Erdős distance problem in vector spaces over finite fields"
+    authors:
+      - "Alex Iosevich"
+      - "Misha Rudnev"
+    id: "https://doi.org/10.1090/S0002-9947-07-04265-1"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 359(12) (2007), 6127-6142"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Finite-field spectral framework for distance graphs over F_p^2."
+  - title: "The Mathematical Coloring Book"
+    authors:
+      - "Alexander Soifer"
+    id: "https://doi.org/10.1007/978-0-387-74642-5"
+    type: book
+    location: "Springer (2009; 2nd ed. 2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "History of Nelson's 1950 problem, Isbell's 7-coloring bound, and Croft's 1967 tortoise-tile bound."
+  - title: "The Hadwiger–Nelson problem over certain fields"
+    authors:
+      - "David A. Madore"
+    id: "https://arxiv.org/abs/1509.07023"
+    type: paper
+    location: "arXiv:1509.07023 (2015)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Local residue bounds over algebraic subfields of R^2."
+  - title: "The fractional chromatic number of the plane"
+    authors:
+      - "Daniel W. Cranston"
+      - "Landon Rabern"
+    id: "https://doi.org/10.1007/s00493-016-3380-3"
+    type: paper
+    location: "Combinatorica 37(5) (2017), 837-861 (arXiv:1501.01647)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Finite-core LP bounds, discharging bounds, cross-edge remarks, and Golomb G_10 erratum (alpha = 4)."
+  - title: "The chromatic number of the plane is at least 5"
+    authors:
+      - "Aubrey D. N. J. de Grey"
+    id: "https://arxiv.org/abs/1804.02385"
+    type: paper
+    location: "Geombinatorics 28(1) (2018), 18-31 (arXiv:1804.02385)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proof of chi(R^2) >= 5 via a 1,581-vertex unit-distance graph."
+  - title: "The chromatic number of the plane is at least 5: a new proof"
+    authors:
+      - "Geoffrey Exoo"
+      - "Dan Ismailescu"
+    id: "https://arxiv.org/abs/1805.00157"
+    type: paper
+    location: "Discrete Comput. Geom. 64(1) (2020), 216-226 (arXiv:1805.00157)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Independent proof of chi(R^2) >= 5 via the G_49 gadget."
+  - title: "Graph minimization, focusing on the example of 5-chromatic unit-distance graphs in the plane"
+    authors:
+      - "Jaan Parts"
+    id: "https://arxiv.org/abs/2010.12665"
+    type: paper
+    location: "Geombinatorics 29(4) (2020), 137-166 (arXiv:2010.12665)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "509-vertex 5-chromatic planar unit-distance graph."
+  - title: "On the density of sets of the Euclidean plane avoiding distance 1"
+    authors:
+      - "Thomas Bellitto"
+      - "Arnaud Pêcher"
+      - "Antoine Sédillot"
+    id: "https://arxiv.org/abs/1810.00960"
+    type: paper
+    location: "DMTCS 23(1) (2021) (arXiv:1810.00960)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "607-vertex unit-distance graph (chi_f >= 1999983/512933 > 3.8991) and discussion of density vs. ordinary chi_f(R^2)."
+  - title: "The density of planar sets avoiding unit distances"
+    authors:
+      - "Gergely Ambrus"
+      - "Adrián Csiszárik"
+      - "Máté Matolcsi"
+      - "Dániel Varga"
+      - "Pál Zsámboki"
+    id: "https://arxiv.org/abs/2207.14179"
+    type: paper
+    location: "Math. Program. (2023; arXiv:2207.14179)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Fourier upper bound m_1(R^2) <= 0.2470 and measurable chi_f^{meas}(R^2) > 4.0485."
+  - title: "On lower bounds of the order of k-chromatic unit distance graphs"
+    authors:
+      - "Aubrey D. N. J. de Grey"
+      - "Jaan Parts"
+    id: "https://arxiv.org/abs/2303.14714"
+    type: paper
+    location: "arXiv:2303.14714 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Minimum-order bounds v_3 = 3, v_4 = 7, v_5 >= 28 supporting chi <= 4 on n <= 11."
+  - title: "A unit-distance graph in the plane with independence ratio below 1/4"
+    authors:
+      - "Ákos Dúcz"
+      - "Dániel Varga"
+    id: "https://arxiv.org/abs/2606.28157"
+    type: paper
+    location: "arXiv:2606.28157 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Explicit proof chi_f(R^2) > 4 via the 29-vertex Snail graph G_29 (chi_{gf} > 4.0007)."
+  - title: "Every n points in the plane contain (m_1 + o(1))n points with no unit distance"
+    authors:
+      - "S. Li"
+      - "Y. Su"
+    id: "https://arxiv.org/abs/2610.15424"
+    type: paper
+    location: "arXiv:2610.15424 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Asymptotic finite-to-measurable transfer f(n)/n -> m_1(R^2), giving ordinary chi_f(R^2) >= 1/m_1(R^2)."
 
 related_formalizations:
   - id: "https://github.com/kooshi/hadwiger-nelson"
