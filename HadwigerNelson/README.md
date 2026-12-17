@@ -19,9 +19,9 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
   term-mode public definitions** (`0 by` in term-mode definition bodies; the 71 theorem
   specifications in `../Challenge.lean` intentionally use `by sorry`).
 - **Axiom & Sanity audit (`Verify.lean`, `Sanity.lean`):** **1,155** `#print axioms`-verified theorems
-  (`71` compared theorems + `185` named Sanity theorems: `39` kernel-matched non-vacuity witnesses
+  (`71` compared theorems + `185` named Sanity theorems: `39` kernel-matched hypothesis-satisfiability witnesses
   matching all `39` binder-bearing compared theorems + `146` affirmative and negative definition
-  tests exercising all `75` public definitions + `899` supporting public library theorems, including
+  tests exercising the `75` frozen Palomar specification definitions + `899` supporting public library theorems, including
   the `2` retained constant-arithmetic helper lemmas `fractional_hierarchy_and_gains_extended` and
   `torus_m9_ub_eq`; non-theorem definitions are not individually queried by `#print axioms`).
 - **Source digest & build status** (local pure-kernel Lean 4.35 build, `Sanity.lean`, and `Verify.lean` `#print axioms` checks passed; no completed Palomar Comparator execution report is pinned in this repository, and Palomar Comparator verification is performed through the Palomar submission pipeline):
@@ -69,7 +69,7 @@ Generated and checked by AI systems. **No human mathematician has yet refereed t
 | [`E1Census.lean`](E1Census.lean) | 1,966 | Soundness of `AugCert`/`ClassCert`, complete `n = 1..9` enumeration induction, and compared theorems `C72` (`golomb10_indepNum_eq_4`) and `C73` (`planar_udg_chi_f_le_seven_halves_of_le_nine`) |
 | [`PalomarDefs.lean`](PalomarDefs.lean) | 144 | Tactic-free public specification wrappers matching `Challenge.lean` (`75` public definitions) |
 | [`PalomarBridge.lean`](PalomarBridge.lean) | 704 | Definitional bridges connecting library theorems to the compared Palomar spec signatures |
-| [`Sanity.lean`](Sanity.lean) | 889 | `185` kernel-checked named Sanity theorems (`39` non-vacuity witnesses + `146` affirmative/negative definition tests) |
+| [`Sanity.lean`](Sanity.lean) | 889 | `185` kernel-checked named Sanity theorems (`39` hypothesis-satisfiability witnesses + `146` affirmative/negative definition tests) |
 | [`Verify.lean`](Verify.lean) | 1,259 | `#check @...` (73 theorems) and `#print axioms ...` audit of `1,155` queried theorems (`71` compared + `185` Sanity + `899` supporting public library theorems; non-theorem definitions not individually queried) |
 
 ---
