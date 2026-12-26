@@ -1,0 +1,15 @@
+{
+  "e3": {
+    "f11_alpha_exact": 28,
+    "f11_chi_f": "121/28",
+    "weil_first_prime_mod4": 43,
+    "weil_threshold": 34
+  },
+  "e4": {
+    "q10_alpha": 98,
+    "q10_chi_f": "7/2",
+    "q10_verts": 343
+  },
+  "schema": "hnf-barrier-cert-v2",
+  "status": "PASS"
+}
