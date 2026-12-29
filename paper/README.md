@@ -22,7 +22,7 @@ The Python import scan found PIL, matplotlib, numpy.
 
 Left out, because the drawing script runs but does not write it the same again: `figures/figures.out`. No statement of the paper rests on it.
 
-These files belong to the edition 2026-12-29-v7 of the paper.
+These files belong to the edition 2026-12-29-v8 of the paper.
 
 ## Checksums
 

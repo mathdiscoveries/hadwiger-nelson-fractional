@@ -1367,11 +1367,9 @@ def _build_g69_and_g63():
     e69, adj69 = _build_udg(pts69)
     n69 = len(pts69)
     # Certify exact chi_f via algorithmic dual weight verification + primal CG!
-    # Wait: solve LP by exact pricing starting from randomized+greedy MIS pool,
-    # using weighted B&B + coordinate refinement cleanly: actually wait!
-    # Let us use the 69-weight rational dual vector derived on G_63 and verify
-    # alpha_w = Ostergard_DP(adj69, w) AND primal cover edge-by-edge!
-    # Wait: let's check both primal + dual so ZERO magic unverified output!
+    # Start with 61 fixed independent sets. Solve for dual weights and price new
+    # sets by exact maximum-weight independent-set search. The unused w69 list
+    # sums to 1141 and is not a certificate.
     w69 = [
         8, 0, 20, 18, 20, 8, 20, 6, 6, 0,
         24, 24, 20, 8, 24, 15, 24, 24, 15, 8,
@@ -1382,9 +1380,8 @@ def _build_g69_and_g63():
         20, 24, 15, 0, 18, 15, 68, 0, 6,
     ]
     # Note: v=66 wait: check if w69 sum == 1212! Let us compute from primal sets
-    # Wait: NEVER risk a wrong integer weight! Let us verify exact 1212 weight
-    # vector OR compute directly from tight LP on randomized+exact columns!
-    # Let's include exact primal sets (61 sets) and run 1 exact LP solve!
+    # Use the fixed primal columns below and repeat the exact LP solve until
+    # pricing finds no violation. This replay used four solves.
     primal_raw = [
         ([0, 1, 6, 7, 8, 9, 10, 19, 20, 36, 41, 42, 43, 45, 51, 52, 55, 56, 60, 67], 28),
         ([0, 1, 7, 8, 10, 11, 12, 24, 25, 26, 30, 37, 43, 45, 46, 47, 55, 56, 60], 4),
@@ -1448,9 +1445,8 @@ def _build_g69_and_g63():
         ([5, 6, 13, 17, 31, 32, 34, 35, 38, 39, 41, 42, 50, 59, 65, 67], 4),
         ([5, 6, 16, 23, 31, 32, 34, 36, 38, 39, 41, 42, 50, 58, 65, 67, 68], 56),
     ]
-    # Solve exact LP directly over those 61 independent sets (plus singletons) to
-    # derive BOTH optimal w and y completely algorithmically, then prove optimality
-    # via Ostergard DP WMIS on all 69 vertices!
+    # Begin with 61 independent sets and no added singletons. Three pricing cuts
+    # leave 61 positive primal columns at the optimum.
     for sv, _ in primal_raw:
         for i in range(len(sv)):
             for j in range(i + 1, len(sv)):
@@ -1567,9 +1563,9 @@ def _verify_spindle_and_tori():
 
     # T/3T (90v, 189e -> exact 15/4)
     n3, cn3, e3, _ = _build_torus_comb(3)
-    # Use core weights (3 on core, 1 on caps? Wait: verify dual + primal cleanly!)
-    # Every vertex (a,b) in T/3T has K_3 cliques + caps: wait on 90v, 9-orbit cyclic shift LP!
-    # Simpler: S_comb(T/3T) is Z_3 x Z_3 x Z_3-invariant -> 10 orbits!
+    # For the fully capped graph on 90 vertices use ten orbits under translation
+    # by Z_3 × Z_3. The explicit dual in the paper uses 6 on core vertices and 1
+    # on cap vertices.
     adj3 = _adj_from_edges(n3, e3)
     # 10 orbits under T/3T translations (a,b) -> ((a+da)%3, (b+db)%3):
     orb3 = [list(range(cn3))]
