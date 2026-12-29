@@ -52,16 +52,16 @@ sources:
       - "Klaus G. Fischer"
     id: "https://doi.org/10.1016/0012-365X(90)90324-B"
     type: paper
-    location: "Discrete Mathematics 82(2) (1990), 181-195 (Zbl 0715.05031)"
+    location: "Discrete Mathematics 82(2) (1990), 181-195 (Zbl 0744.05061)"
     relationship: independently-proves
     author_endorsement: not-contacted
     note: "Prior additive coloring ceilings for quadratic planes: global 2-coloring of UD(Q(sqrt(33))^2) and global 3-coloring of UD(Q(sqrt(3))^2). Both results are reproduced and independently proved in pure-kernel Lean 4 via 2-adic Hensel lifting and the ramified prime (sqrt(3)) in HadwigerNelson.q_sqrt33_plane_two_colorable_spec (C07) and HadwigerNelson.q_sqrt3_plane_three_colorable_spec (C08)."
   - title: "A planar geometric graph of chromatic number four"
     authors:
       - "Klaus G. Fischer"
-    id: "https://zbmath.org/?q=an:0832.05044"
+    id: "https://zbmath.org/?q=an:0836.05030"
     type: paper
-    location: "Congressus Numerantium 104 (1994), 73-79 (Zbl 0832.05044)"
+    location: "Congressus Numerantium 104 (1994), 73-79 (Zbl 0836.05030)"
     relationship: independently-proves
     author_endorsement: not-contacted
     note: "Prior additive 4-coloring ceiling chi(UD(Q(sqrt(3), sqrt(11))^2)) = 4. Reproduced and independently proved in pure-kernel Lean 4 via the unramified dyadic residue field F_4 in HadwigerNelson.k_plane_four_colorable_spec (C09), paired with the Moser spindle M_7 lower bound in HadwigerNelson.benchmarks_k3_moser_golomb (C41)."
@@ -73,7 +73,7 @@ sources:
     location: "Geombinatorics 2(1) (1992), 8-12"
     relationship: other
     author_endorsement: not-contacted
-    note: "Introduces the 57-vertex inward-hinge unit-distance configuration G_{FU,57} and establishes the lower bound chi_f(G_{FU,57}) >= 32/9 (alongside chi_f(M_7) = 7/2). This package reuses the 57-vertex configuration and reproduces chi_f(M_7) = 7/2 (C41) and the 32/9 lower bound on Layer 2 G_{par,177}, while establishing the exact 3-layer fractional chromatic number ablation and hinge-orientation comparison: chi_f(G_{comb,114}) = 7/2 (C44), exact chi_f(G_{par,177}) = 32/9 (C45), subgraph nesting G_{comb,114} <= G_{par,177} <= G_{FU,57} (C46), exact chi_f(G_{FU,57}) = 311/86 on the full 198-edge induced inward-hinge graph (C47), and exact chi_f(G_{FU,57}^{out}) = 32/9 on the 198-edge outward-hinge sibling (C48), showing the strict gain 311/86 > 32/9 from the 21 inward cross-edges."
+    note: "First study of the fractional chromatic number of the plane, with chi_f(M_7) = 7/2. The later 57-vertex inward-hinge configuration G_{FU,57} of Fisher and Ullman, with chi_f(G_{FU,57}) >= 32/9, is credited by Cranston and Rabern (2017) to the book of Scheinerman and Ullman (1997). This package reuses the 57-vertex configuration and reproduces chi_f(M_7) = 7/2 (C41) and the 32/9 lower bound on Layer 2 G_{par,177}, while establishing the exact 3-layer fractional chromatic number ablation and hinge-orientation comparison: chi_f(G_{comb,114}) = 7/2 (C44), exact chi_f(G_{par,177}) = 32/9 (C45), subgraph nesting G_{comb,114} <= G_{par,177} <= G_{FU,57} (C46), exact chi_f(G_{FU,57}) = 311/86 on the full 198-edge induced inward-hinge graph (C47), and exact chi_f(G_{FU,57}^{out}) = 32/9 on the 198-edge outward-hinge sibling (C48), showing the strict gain 311/86 > 32/9 from the 21 inward cross-edges."
   - title: "Fractional Graph Theory: A Rational Approach to the Theory of Graphs"
     authors:
       - "Edward R. Scheinerman"
@@ -259,7 +259,7 @@ related_formalizations:
     note: "Earlier repository (Sept-Nov 2026) establishing prior-art results on split-heptadic chi_f <= 7/2 bounds, M10 trapezoidal bounds, and exact finite-field independence certificates on U_7, U_11, and U_23. This package formalizes the valuation-coset ceilings, finite-field bounds, and planar unit-distance obstructions independently in pure-kernel Lean 4 + Mathlib."
   - id: "https://github.com/decalion89/chromatic-number-of-the-plane"
     relationship: independent
-    note: "Earlier repository by S. Galan (Oct 2026; Zenodo DOI 10.5281/zenodo.22976635) studying p_7-adic coset maps over number fields and density bounds for the Hadwiger-Nelson problem. This package gives an independent pure-kernel Lean 4 + Mathlib formalization via Padic / PadicInt Hensel lifting alongside planar small-order obstructions and induced witnesses."
+    note: "Earlier repository by S. Galan (notes/circular_planes.md of 4 October 2026; archived releases under Zenodo DOI 10.5281/zenodo.22976635) studying p_7-adic coset maps over number fields and density bounds for the Hadwiger-Nelson problem. This package gives an independent pure-kernel Lean 4 + Mathlib formalization via Padic / PadicInt Hensel lifting alongside planar small-order obstructions and induced witnesses."
   - id: "https://github.com/MildlyMeticulous/hn-2adic-obstruction"
     relationship: independent
     note: "Earlier repository (July 2026) giving an unramified dyadic valuation ring proof of chi(Q(sqrt(3), sqrt(11))^2) = 4. This package proves the biquadratic 4-coloring independently in pure-kernel Lean 4 + Mathlib alongside fractional chromatic number theorems and planar unit-distance witnesses."
@@ -275,14 +275,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and workflow-internal statement-fidelity checks, while local Lean 4 kernel verification was performed via lake build and Verify.lean; Palomar Comparator verification is performed through the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -419,7 +419,7 @@ alignment:
     - name: "scomb_triangular_lattice_exact_of_diamond_spec"
       informal: "C54. For a finite triangular-lattice core H subset T = Z[1, omega_1] with every cap joining a diamond-step pair, S_comb(H) has optimal weight chi_f = 7/2 if one such capped pair and two core vertices realize all five unit edges of a diamond."
     - name: "scomb_torus_mod3_chi_f_exact_spec"
-      informal: "C55. Mod-3 periodic quotient torus S_comb(T/3T) (90v, 189e): exact chi_f = 15/4."
+      informal: "C55. Fully capped mod-3 periodic quotient torus S_comb(T/3T) (90v, 189e): exact chi_f = 15/4."
     - name: "spindle_cap_extension_invariant"
       informal: "C56. For cap pairs sharing exactly one old color, the (7:2)-coloring extends, preserves the new tip intersection, and gives a fractional coloring of weight 7/2."
     - name: "triLattice_base_sevenTwo_invariant"
