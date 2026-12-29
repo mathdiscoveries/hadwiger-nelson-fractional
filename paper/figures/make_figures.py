@@ -351,7 +351,7 @@ def make_hero_graphic(outpath, dpi=300):
         (r'$\mathrm{UD}(\mathbb{F}_7^2)$', 3.5, '7/2', GREEN, 'o'),
         (r'$\mathrm{UD}(\mathbb{F}_{19}^2)$', 361 / 99, r'$\geq$361/99', NAVY, '>'),
         (r'$\mathrm{UD}(\mathbb{F}_{11}^2)$', 121 / 34, r'$\geq$121/34', NAVY, '>'),
-        (r'$\mathcal{S}(T/3T)$', 3.75, '15/4', RED, 's'),
+        (r'$\mathcal{S}(T/3T)$', 3.75, '15/4 (full)', RED, 's'),
     ]
     y_c = np.arange(len(rows_c))
     ax_c.scatter([3.5], [3], color=GREEN, marker='o', s=24,
@@ -449,7 +449,7 @@ def make_discovery_architecture(outpath, dpi=300):
             ('  α(G_10)=4; G_26=39/11; G_23=25/7; G_69=202/55', 'normal', INK),
             ('  FU57 layers: 7/2 -> 32/9 -> 311/86 (outward 32/9)', 'normal', INK),
             ('Pillar 4: Spindle Collapse vs Torus Jumps', 'bold', DARK_NAVY),
-            ('  M^(m)=S(T)=S^(k)(T)=7/2; S_3=15/4, 6|m=7/2, odd 3|m', 'normal', INK),
+            ('  M^(m)=S^(k)(T)=7/2; S_3=15/4 (full), 6|m=7/2, odd 3|m', 'normal', INK),
         ],
         edge=NAVY, fill=TINT, title_bg=NAVY,
     )
@@ -523,7 +523,7 @@ def make_discovery_architecture(outpath, dpi=300):
     )
     ax.text(
         6.3, 0.29,
-        '< 311/86 (FU57) < 202/55 (G_69) < 15/4 (S_3) < 4 (S_4; K^2 [27]) < 121/28 (UD_11)  |  '
+        '< 311/86 (FU57) < 202/55 (G_69) < 15/4 (S_3, fully capped) < 4 (S_4; K^2 [27]) < 121/28 (UD_11)  |  '
         'Bounds: S_9≤180/49, UD_19≥361/99, UD_31≥961/240, UD_23≥529/131',
         ha='center', va='center', fontsize=7.65, fontweight='bold', color=INK, zorder=4,
     )
