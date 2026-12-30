@@ -23,7 +23,7 @@ DEFAULT_OUTDIR = HERE
 sys.path.insert(0, str(HERE.parent))
 import compute as exact  # noqa: E402
 
-# Optimal dual weights of G_26 and G_23 (CompactExtensions.lean).
+# Dual weights from FractionalCertificates.lean (G26) and CompactExtensions.lean (G23).
 G26_WEIGHTS = (
     1, 3, 2, 3, 5, 2, 2, 2, 1, 1, 1, 1, 1,
     1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -245,14 +245,13 @@ def _trim_vertical_margin(path, pad_px):
 
 
 def make_hero_graphic(outpath, dpi=300):
-    """Figure 1: Wide Page-1 hero graphic drawn at exact physical print width.
+    """Unnumbered graphical abstract on a 6.19 by 1.66 inch canvas before cropping.
 
-    In hughes-article.cls the Page-1 graphical-abstract minipage spans
-    0.94 * 6.862 in and \\includegraphics[width=0.96\\linewidth] renders at
-    6.193 in physical width. Designing at figsize=(6.19, 1.78) in (aspect
-    3.48:1) yields scale = 1.0005x so every 8.0--8.8 pt Matplotlib font
-    renders strictly >= 8.0 pt on print.
+    Width, scale and font sizes in the receipt are nominal layout estimates.
+    The document sets the rendered width independently.
     """
+
+
     fig_w, fig_h = 6.19, 1.66
     print_width_in = 6.193
     scale = print_width_in / fig_w
@@ -271,7 +270,7 @@ def make_hero_graphic(outpath, dpi=300):
         font_sizes_used.append(float(sz))
         return sz
 
-    # --- Panel A: Compact Unit-Distance Ladder (all points verified in Lean 4) ---
+    # Panel A uses Lean graph values and the order-nine upper bound. The paper pads by isolated points for equality.
     rows_a = [
         (r'$G_{69}$', 202 / 55, '202/55', RED, 'D'),
         (r'$G_{\mathrm{FU},57}$', 311 / 86, '311/86', NAVY, 's'),
@@ -401,7 +400,7 @@ def make_hero_graphic(outpath, dpi=300):
 
 
 def make_discovery_architecture(outpath, dpi=300):
-    """Figure 2: Discovery, algebraic certification, and Lean 4 architecture."""
+    """Figure 1. Discovery, algebraic certification and Lean 4 architecture."""
     fig, ax = plt.subplots(figsize=(12.6, 5.55), dpi=dpi)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.985, bottom=0.015)
     ax.set_xlim(0, 12.6)
@@ -534,7 +533,7 @@ def make_discovery_architecture(outpath, dpi=300):
 
 
 def make_padic_finite_field(outpath, dpi=300):
-    """Figure 3: Prime residue plane classification + unit C_5 & subfield tower."""
+    """Figure 2. Prime residue planes, unit pentagon and subfields."""
     fig = plt.figure(figsize=(11.8, 4.45), dpi=dpi)
     gs = fig.add_gridspec(
         1, 2, width_ratios=[1.22, 1.05],
@@ -698,7 +697,7 @@ def make_padic_finite_field(outpath, dpi=300):
 
 
 def make_planar_ladder_figure(outpath, emb, dpi=300):
-    """Figure 4: Genuine exact R^2 unit-distance embeddings of G26, G23, and FU57."""
+    """Figure 3. Exact unit-distance embeddings of G26, G23 and FU57."""
     fig = plt.figure(figsize=(12.2, 4.55), dpi=dpi)
     gs = fig.add_gridspec(
         1, 3, width_ratios=[1.0, 1.0, 1.15],
@@ -734,7 +733,7 @@ def make_planar_ladder_figure(outpath, emb, dpi=300):
     ax_a.spines['top'].set_visible(False)
     ax_a.spines['right'].set_visible(False)
 
-    # --- Panel B: G23 (23v, 60e, chi_f = 25/7, Cert Only) ---
+    # Panel B shows G23 (23v, 60e, chi_f = 25/7 in g23_induced_and_chi_f_exact).
     pts23, edges23, w23 = emb['g23']
     for u, v in edges23:
         ax_b.plot([pts23[u, 0], pts23[v, 0]], [pts23[u, 1], pts23[v, 1]],
@@ -848,6 +847,7 @@ def main(argv=None):
     elapsed_cpu = time.process_time() - t_cpu0
     lines = ['=== Hadwiger-Nelson Fractional Figures Receipt ===']
     lines.append(f'dpi: {args.dpi}')
+    lines.append('Hero print width, scale and type sizes are nominal estimates for a 6.193 inch layout.')
     for fname, path, meta in outputs:
         lines.append(f'{fname}: sha256={sha256_file(path)} meta={meta}')
     lines.append(f'cpu_time_sec: {elapsed_cpu:.3f}')

@@ -4,25 +4,22 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/cert/check_barriers.py` | Deterministic barrier verifier for E3 and E4 outside-Lean certificates. | Section 6 | not run for this page |
-| `paper/compute.py` | Hermetic computation script for Hadwiger--Nelson Fractional. | Sections 2, 3, 4, 6 | 23 s |
-| `paper/figures/make_figures.py` | Generate all four print-ready (300 DPI) figures for the Hadwiger-Nelson fractional chromatic number paper. | Section 6 | 10 s |
+| `paper/cert/check_barriers.py` | Recheck U11, the numerical Weil thresholds and the mod-49 quotient Q_{1,0}. | Section 6 | not run for this page |
+| `paper/compute.py` | Hermetic computation script for Hadwiger--Nelson Fractional. | Sections 2, 3, 4, 6 | 24 s |
+| `paper/figures/make_figures.py` | Generate all four print-ready (300 DPI) figures for the Hadwiger-Nelson fractional chromatic number paper. | Section 6 | 12 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
-
-## What rests on a program
-
-The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
 These records are from earlier runs that were not repeated for this page: `cert/check_barriers.out`.
 The timed runs used Python 3.11.2.
 The Python import scan found PIL, matplotlib, numpy.
 
 Left out, because the drawing script runs but does not write it the same again: `figures/figures.out`. No statement of the paper rests on it.
 
-These files belong to the edition 2026-12-29-v8 of the paper.
+These files belong to the edition 2026-12-30-v9 of the paper.
 
 ## Checksums
 

@@ -1,12 +1,9 @@
 """Hermetic computation script for Hadwiger--Nelson Fractional.
 
-Computes and verifies all subfield colorings, finite-field UD(F_p^2) spectral
-and exact Branch-and-Bound bounds, small-order {K_4, K_{2,3}, W_5}-free
-canonical census n=1..9 with rigid diamond-strip refutation, compact induced
-unit-distance witnesses (K_3, C_5, M_7, G_10, M^(2)_10, G_26, G_23, G_FU57
-3-layer + chirality split, G_27, G_69 / G_63), multi-spindle collapse M^(m),
-planar hexagonal comb patches, and periodic torus quotient bounds (T/3T, T/4T,
-T/5T, T/9T, T/15T, T/21T). Outputs numbers.json strictly from computed values.
+Computes finite examples and generates tables using the results, stated
+bounds and certificate data. See the paper and Lean for subfield colorings.
+
+
 """
 
 # Standard Library
@@ -155,7 +152,9 @@ def _fmt_frac_tex(fr):
 # ---------------------------------------------------------------------------
 
 def _exact_simplex_max(c_obj, a_ub, b_ub):
-    """Exact Fraction Simplex maximizing c_obj^T x subject to A x <= b."""
+    """Maximize c_obj^T x for A x <= b and x >= 0 using exact fractions.
+    Assume a feasible initial slack basis (b >= 0) and a bounded objective.
+    """
     m_rows = len(a_ub)
     n_cols = len(c_obj)
     tot = n_cols + m_rows
@@ -433,7 +432,7 @@ def _ud_fp_cs_bound(p, pts_by_r, shell_of):
 
 
 def _ud_f7_exact(adj):
-    """Exact alpha=14 and cyclic shift cover chi_f = 7/2 on UD(F_7^2)."""
+    """Find alpha = 14 on U7. Translations of F_7^2 give chi_f = 49/14."""
     n = len(adj)
     best_s = []
 
@@ -488,7 +487,7 @@ def _ud_f11_exact_alpha(p, adj):
     # Every IS of size >= 2 translates so 0 in I; if min norm in I\{0} is r,
     # an SO_2 element puts that vertex at rep_r!
     best_s = []
-    # Find largest norm r point first to quickly hit 28
+    # Branch on the least numbered eligible vertex within this shell search.
     def bb(cur, cand):
         nonlocal best_s
         if len(cur) + cand.bit_count() <= len(best_s):
@@ -497,7 +496,7 @@ def _ud_f11_exact_alpha(p, adj):
             if len(cur) > len(best_s):
                 best_s = list(cur)
             return
-        # Fast greedy clique-cover upper bound (triangle-free edges)
+        # A greedy clique cover bounds the size. Cliques can be triangles.
         ub = len(cur)
         rem = cand
         while rem:
@@ -517,8 +516,9 @@ def _ud_f11_exact_alpha(p, adj):
         bb(cur + [v], cand & ~adj[v] & ~lsb)
         bb(cur, cand & ~lsb)
 
-    # Symmetry breaking: 0 in I; second point in shell r fixed to shell rep,
-    # forbidding all vertices of smaller norm or smaller rep inside shell r
+    # Translate one point to 0 and rotate a point of the least remaining
+    # norm residue to the chosen representative of that shell.
+
     reps_by_r = {}
     for x in range(p):
         for y in range(p):
@@ -527,15 +527,13 @@ def _ud_f11_exact_alpha(p, adj):
                 reps_by_r[r] = x * p + y
     shell_idx = [((i // p) ** 2 + (i % p) ** 2) % p for i in range(n)]
     r_rank = {r: idx for idx, r in enumerate(sorted(reps_by_r))}
-    # Note: reflection (x,y)->(x,-y) commutes with scaling; fix 0 in I and second
-    # point = canonical rep of smallest occupied norm shell r in I\{0}!
-    # Actually simplest exact symmetry breaking over SO_2: second point has
-    # smallest norm shell r present; all smaller norm shells excluded!
+
+
     c0 = ((1 << n) - 1) & ~adj[0] & ~1
-    # Test reps ordered largest shell count / heuristic first
+    # Visit norm residues in increasing order from 2 to 10.
     for r in sorted(reps_by_r):
         rep = reps_by_r[r]
-        # Exclude vertices with norm rank < r_rank[r] and vertices in shell r except rep!
+        # Keep compatible points of this or larger norm, excluding rep.
         allowed = 0
         for v in range(1, n):
             rv = shell_idx[v]
@@ -546,7 +544,7 @@ def _ud_f11_exact_alpha(p, adj):
         cand = (c0 & allowed) & ~adj[rep]
         bb([0, rep], cand)
     assert len(best_s) == 28
-    # Verify 121 cyclic translates cover F_11^2 evenly with multiplicity 28
+    # Transitivity gives 121/28. UD11Exact.lean proves the translate cover.
     return len(best_s), Fraction(n, len(best_s))
 
 
@@ -1572,9 +1570,9 @@ def _verify_spindle_and_tori():
     for cap_i in range(3):
         for off in range(3):
             orb3.append([cn3 + 3 * (u * 3 + cap_i) + off for u in range(cn3)])
-    # Actually just verify explicit alpha_w + exact (15:4) cover via translation orbits!
+    # Solve the translation-orbit LP. Check the 15-set cover separately.
     w3 = [2 if v < cn3 else 1 for v in range(n3)]
-    # Wait: total weight of [2 on core, 1 on caps]? Let's compute via Z_3 x Z_3 quotient!
+    # w3 is unused. The LP can put 2 on the core and 1 on one cap family.
     chi_t3 = _solve_c3_quotient_lp(n3, adj3, orb3)
     assert chi_t3 == Fraction(15, 4)
     # Explicit 15-set cover of T/3T (3 pairs + 2 copies per c_1-class)
@@ -1712,7 +1710,7 @@ def _verify_spindle_and_tori():
             row_max5 = tot_s
     assert row_max5 == 7
     alpha5 = best5
-    # Find one 7-IS whose 25 cyclic translates have both <= 4 on all 3 diamond steps
+    # Seek a 7-set whose 25 translates cover both tips at most four times per diamond step.
     i0 = None
     for cand_i in max_is_5:
         coords_i = {(v // 5, v % 5) for v in cand_i}

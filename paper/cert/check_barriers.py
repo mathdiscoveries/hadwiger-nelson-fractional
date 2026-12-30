@@ -1,10 +1,10 @@
-"""Deterministic barrier verifier for E3 and E4 outside-Lean certificates.
+"""Recheck U11, the numerical Weil thresholds and the mod-49 quotient Q_{1,0}.
 
-Imports and executes the exact F_11^2 branch-and-bound, Weil asymptotic
-threshold, and mod-49 Hensel quotient Q_{1,0} 7-row DP verification routines
-directly from `../compute.py` and prints canonical sorted JSON to stdout for
-SHA-256 binding.
+Import the U11 and quotient routines from compute.py, calculate the thresholds
+here and emit sorted JSON. The e3/e4 keys are historical. U11 and the quotient
+also have Lean proofs. The analytic estimate remains external.
 """
+
 
 from __future__ import annotations
 
