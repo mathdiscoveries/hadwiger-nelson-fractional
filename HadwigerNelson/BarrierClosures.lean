@@ -12,7 +12,7 @@ public import HadwigerNelson.SpindleTreeTorus
 public import HadwigerNelson.PalomarDefs
 public import HadwigerNelson.PalomarBridge
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Choose
 
 /-!
 # Torus Quotient Fractional Covers, `UD(𝔽₁₉²)` Witness, and Mod-49 Quotient Classification
@@ -1413,7 +1413,7 @@ theorem mod49_quot_blowup_classification (d : Option (ZMod 7))
       simp [Fintype.card_prod, ZMod.card]
     rw [hcard]; norm_num
 
-/-- Orthogonal rotation `(x, y) ↦ (cx - sy, sx + cy)` in `SO₂(ℤ/49ℤ)`. -/
+/-- The map `(x, y) ↦ (cx − sy, sx + cy)` is in `SO₂(ℤ/49ℤ)` when `c² + s² = 1`. -/
 def rot49 (c s : ZMod 49) (p : ZMod 49 × ZMod 49) : ZMod 49 × ZMod 49 :=
   (c * p.1 - s * p.2, s * p.1 + c * p.2)
 

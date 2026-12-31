@@ -10,7 +10,7 @@ public import HadwigerNelson.AlgebraicUnitGraphs
 public import HadwigerNelson.FractionalCertificates
 public import Mathlib.Analysis.Real.Sqrt
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Tauto
 
 /-!
 # Extremal Barriers, Small-Order Spectrum `Φ(n)`, Two-Circle Obstruction, & Spindle Collapse
@@ -28,19 +28,19 @@ Pure-kernel Lean 4 formalization of **Theorem 2.1**, **Theorem 2.3**, **Theorem 
      2-coloring of `S(v, 1)`),
    - `triLattice_three_colorable` (proper 3-coloring of any isometric copy of `ℤ[1, ω₁]` in `ℝ²`).
 
-2. **Theorem 2.1 — Exact Small-Order Planar UDG Spectrum `Φ(1..7)` & Refutation of `G₈*`, `G₉*`**:
+2. **Theorem 2.1 — Small-Order Planar UDG Upper Bounds through Order 7 & Refutation of `G₈*`, `G₉*`**:
    - `three_colorable_of_k4_w5_free_le_six` (every `{K₄, W₅}`-free graph on `≤ 6` vertices is
      3-colorable),
    - `chi_f_le_seven_halves_of_k4_w5_free_seven` (averaging the 7 vertex-deleted 3-colorings
      proves `χ_f(G) ≤ 7/2` for every `{K₄, W₅}`-free 7-vertex graph),
-   - Unconditional exact spectrum **`Φ(1) = 1, Φ(2) = 2, Φ(3..6) = 3, Φ(7) = 7/2`** over all
-     planar UDGs in `ℝ²`, lower bounds `≥ 7/2` at `n = 8, 9`,
+   - Upper bounds `3` through order `6` and `7/2` at order `7`, attained at orders `3` and `7` by `C41`.
+     The exact values at orders `1, 2` and the lower bounds by isolated points at orders `4, 5, 6, 8, 9` follow outside Lean.
    - Exact **`HasFractionalChromaticNumber G8Star 4`** + **`not_udg_G8Star`** and exact
      **`HasFractionalChromaticNumber G9Star (11 / 3)`** + **`not_udg_G9Star`** via
      `rigid_diamond_reflection`.
 
 3. **Theorem 2.3 — Two-Circle Color-Class Size Obstruction over `ℝ × ℝ`**:
-   - `two_circle_color_class_obstruction`: in any 4-colorable induced planar UDG `G ⊂ ℝ²` with
+   - `two_circle_color_class_obstruction`: in any finite 4-colorable induced planar UDG `G ⊂ ℝ²` with
      a dual `FractionalClique` of weight `4`, every color class of its positive-weight support
      `H = G[supp(y)]` has size `|C_i| ≥ 3` (hence `|V(H)| ≥ 12`).
    - `two_circle_n_le_11_strict_lt_four`: every planar UDG (induced or non-induced) on `n ≤ 11`
@@ -54,16 +54,16 @@ Pure-kernel Lean 4 formalization of **Theorem 2.1**, **Theorem 2.3**, **Theorem 
      plus exact graph isomorphism `GeomM2_10 ≃g MultiSpindle 2`.
 
 5. **Theorem 3.2 — Total Collapse of Pure Combinatorial Spindle Inflation on `T = ℤ[1, ω₁]`
-   vs Mod-3 Torus `T / 3T` (`15/4`), plus Clique-Cutset `(7:2)` Gluing**:
+   vs the fully capped graph on `T / 3T` (`15/4`), plus clique-cutset gluing** (the bare core is `K₃,₃,₃` with value `3`):
    - Constructs `SCombGraph core caps` for any finite core `H ⊆ T = ℤ[1, ω₁]` and any
-     attachment of spindle caps each joining a diamond-step pair, proving `χ_f(SCombGraph core caps) ≤ 7/2`
-     via the closed-form `(T / √3 T) ∪ (T / 2T)` `(7:2)`-coloring (`scomb_triangular_lattice_le_seven_halves`),
+     attachment of finitely many spindle caps each joining a diamond-step pair, proving `χ_f(SCombGraph core caps) ≤ 7/2`
+     via the closed-form `(T / (1 + ω₁)T) ⊔ (T / 2T)` `(7:2)`-coloring (`scomb_triangular_lattice_le_seven_halves`),
      with exact equality `7/2` whenever every cap joins a diamond-step pair and at least one capped
      pair together with two core vertices realizes all five unit edges of a diamond
      (`scomb_triangular_lattice_exact_of_diamond`).
-   - Constructs the 90-vertex, 189-edge mod-3 torus `SCombTorusMod3` and proves exact
+   - Constructs the 90-vertex, 189-edge fully capped mod-3 torus `SCombTorusMod3` and proves exact
      **`HasFractionalChromaticNumber SCombTorusMod3 (15 / 4)`** (`scomb_torus_mod3_chi_f_exact`).
-   - Proves general clique-cutset `(k : b)`-fold gluing (`clique_cutset_bfold_gluing`), whose proof
+   - Proves clique-cutset `(k : b)`-fold gluing for finite graphs with `b > 0` (`clique_cutset_bfold_gluing`), whose proof
      constructs a glued `(k : b)`-coloring across an arbitrary clique cutset `K = V₁ ∩ V₂` to yield
      an explicit `FractionalColoring` of total weight `k / b` (supplying the amalgamation step for
      vertex- and edge-glued trees of Moser spindles).
@@ -694,7 +694,7 @@ theorem triLattice_three_colorable {o e₁ e₂ : ℝ × ℝ}
 
 end PlanarGeometry
 
-/-! ## 2. Theorem 2.1: Exact Small-Order Spectrum `Φ(1..7)` & Refutation of `G₈*`, `G₉*` -/
+/-! ## 2. Theorem 2.1: Small-Order Planar UDG Upper Bounds through Order 7 & Refutation of `G₈*`, `G₉*` -/
 
 section SmallOrderSpectrum
 
@@ -1403,10 +1403,10 @@ theorem chi_f_le_seven_halves_of_k4_w5_free_seven {V : Type*} [Fintype V] [Decid
   dsimp [fc, FractionalColoring.totalWeight]
   norm_num
 
-/-- **Theorem 2.1 (Unconditional Small-Order Spectrum `Φ(1..7)` over `ℝ × ℝ`):**
-1. Every planar UDG on `n ≤ 6` vertices admits a proper 3-coloring (hence `χ_f ≤ 3`);
-2. Every planar UDG on `n = 7` vertices admits a fractional coloring of weight `7 / 2`;
-3. Sharp realizers in `ℝ × ℝ`: `K₃` (`χ_f = 3`, `n = 3`) and `M₇` (`χ_f = 7/2`, `n = 7`). -/
+/-- **Theorem 2.1, part 1 (Small-Order Planar UDG Upper Bound, `n ≤ 6`, over `ℝ × ℝ`):**
+Every finite planar UDG on `n ≤ 6` vertices admits a fractional coloring of weight `3` (built in
+the proof from a proper 3-coloring). The bound `7 / 2` at `n = 7` is the next theorem,
+`planar_udg_chi_f_le_seven_halves_of_seven`. `C41` shows that `K₃` and `M₇` attain the two values. -/
 theorem planar_udg_chi_f_le_three_of_le_six {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ}
     (hUDG : IsUnitDistanceEmbedding G pts) (hcard : Fintype.card V ≤ 6) :
@@ -2632,7 +2632,7 @@ theorem geomM2_chi_f_exact : HasFractionalChromaticNumber GeomM2_10 (7 / 2) := b
 
 end MultiSpindleCollapse
 
-/-! ## 5. Theorem 3.2: Total Collapse of `𝒮_comb(H)` on `T = ℤ[1, ω₁]` vs Mod-3 Torus `15/4` -/
+/-! ## 5. Theorem 3.2: Total Collapse of `𝒮_comb(H)` on `T = ℤ[1, ω₁]` vs Fully Capped Mod-3 Torus `15/4` -/
 
 section CombinatorialSpindleCollapse
 
@@ -2683,7 +2683,7 @@ def SCombGraph {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n
     · simp [isTriUnitStep] at h
     · exact h.2 rfl⟩
 
-/-- `T / √3 T` 3-coloring coordinate `c₁(a, b) = (a - b) mod 3 ∈ Fin 3`. -/
+/-- The quotient `T / (1 + ω₁)T` by the sublattice generated by `(1,1)` and `(−1,2)` gives the 3-coloring coordinate `c₁(a, b) = (a - b) mod 3 ∈ Fin 3`. -/
 def triC1 (p : ℤ × ℤ) : Fin 3 :=
   ⟨((p.1 - p.2) % 3).toNat, by omega⟩
 
@@ -2775,7 +2775,7 @@ theorem scombCapColorSet_disj_core (r : Fin 3) (sa sd : Fin 7)
     Disjoint ({⟨r.val, by omega⟩, sd} : Finset (Fin 7)) (scombCapColorSet r sa sd 2) := by
   revert r sa sd hsa hsd hne; decide
 
-/-- Closed-form `(7 : 2)`-coloring of `𝒮_comb(H)` via `(T / √3 T) ∪ (T / 2T)` (Theorem 3.2
+/-- Closed-form `(7 : 2)`-coloring of `𝒮_comb(H)` via `(T / (1 + ω₁)T) ⊔ (T / 2T)` (Theorem 3.2
 of the companion paper): every core vertex receives `{c₁(v), q(v)}`, and every diamond cap `{e, f, g}`
 receives three pairwise-disjoint 2-sets avoiding `{r, s}` at `e, f` and `{r, s'}` at `g`. -/
 def scombSevenTwoColor {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n) :
@@ -2785,9 +2785,9 @@ def scombSevenTwoColor {n k : ℕ} (core : Fin n → ℤ × ℤ) (caps : Fin k �
       scombCapColorSet (triC1 (core (caps j).1)) (triQ (core (caps j).1)) (triQ (core (caps j).2)) t
 
 /-- **Theorem 3.2(1) (Total Collapse of Pure Combinatorial Spindle Inflation on `T = ℤ[1, ω₁]`):**
-For EVERY finite subgraph `H ⊆ T` and EVERY attachment of arbitrarily many spindle caps onto
-`√3`-diamonds of `H` without inter-cap edges, `𝒮_comb(H)` admits a `(7 : 2)`-coloring of total
-weight **`7 / 2`**. -/
+For EVERY finite subgraph `H ⊆ T` and EVERY attachment of finitely many spindle caps onto
+`√3`-diamonds of `H` without inter-cap edges, `𝒮_comb(H)` admits a fractional coloring of total
+weight **`7 / 2`** via a `(7 : 2)`-coloring. -/
 theorem scomb_triangular_lattice_le_seven_halves {n k : ℕ}
     (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n)
     (hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1)) :
@@ -2901,9 +2901,9 @@ theorem scomb_triangular_lattice_exact_of_diamond {n k : ℕ}
   have hlb := moser_chi_f_exact.2 (fc.ofGraphHom f)
   rwa [FractionalColoring.ofGraphHom_totalWeight] at hlb
 
-/-- **Theorem 3.2(2) (Mod-3 Torus `𝒮_comb(T / 3T)` Wall: exact `15 / 4`):**
-The 90-vertex, 189-edge graph `SCombTorusMod3` (9 core vertices of `T / 3T` + 27 diamond caps),
-where `2 ∤ 3` annihilates `T / 2T` and raises `χ_f` from `7 / 2` to exact `15 / 4`. -/
+/-- **Theorem 3.2(2) (Fully Capped Mod-3 Torus `𝒮_comb(T / 3T)` Wall: exact `15 / 4`):**
+The 90-vertex, 189-edge graph `SCombTorusMod3` has 9 core vertices of `T / 3T` and 27 diamond caps.
+Parity modulo `2` fails to descend to `T / 3T`. Multiplication by `3` acts as the identity on `T / 2T`. The fully capped graph has value `15 / 4`. -/
 def torusMod3Nbrs : Nat → List Nat
   | 0 => [1, 2, 3, 5, 6, 7, 9, 10, 12, 13, 15, 16, 50, 53, 83]
   | 1 => [0, 2, 3, 4, 7, 8, 18, 19, 21, 22, 24, 25, 59, 62, 65]
@@ -3013,7 +3013,7 @@ theorem scomb_torus_mod3_chi_f_exact : HasFractionalChromaticNumber SCombTorusMo
     rw [hsum]; norm_num
 
 /-- **Clique-cutset `(k : b)`-gluing lemma (Scheinerman–Ullman 1997; amalgamation step for
-vertex- and edge-glued trees of Moser spindles):** If `G` is covered by two vertex subsets
+vertex- and edge-glued trees of Moser spindles):** If `G` is finite, `b > 0`, and `G` is covered by two vertex subsets
 `V₁, V₂` with no cross-edges between `V₁ \ V₂` and `V₂ \ V₁` whose shared cutset `K = V₁ ∩ V₂`
 is an arbitrary clique (no cardinality restriction), and both `G[V₁]` and `G[V₂]` admit
 `(k : b)`-colorings where each vertex receives `b` colors, then the proof constructs a glued

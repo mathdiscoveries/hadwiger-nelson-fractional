@@ -9,7 +9,7 @@ public import HadwigerNelson.Basic
 public import HadwigerNelson.AlgebraicUnitGraphs
 public import HadwigerNelson.FractionalCertificates
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Compact Planar Unit-Distance Witnesses `G₂₃` (`25/7`) and `G_{AS29,69}` (`202/55`)
@@ -1747,7 +1747,7 @@ theorem g69_chi_f_exact : HasFractionalChromaticNumber G_AS29_69 (202 / 55) := b
     have hsum : (∑ v : Fin 69, g69Weights v.val) = 1212 := by rw [sum_fin_nat_eq_range]; decide
     rw [hsum]; norm_num
 
-/-- Extended strict rational ladder across all formalized unit-distance & torus witnesses. -/
+/-- Extended strict rational ladder for eight selected bounds from `7/2` to `15/4`, including the lower bound `361/99` for `UD(𝔽₁₉²)`. -/
 theorem extended_fractional_hierarchy :
     (7 : ℚ) / 2 < 39 / 11 ∧
     (39 : ℚ) / 11 < 32 / 9 ∧

@@ -38,7 +38,7 @@ namespace HadwigerNelson
 def zmodSqNorm (p : ℕ) (u : ZMod p × ZMod p) : ZMod p :=
   u.1 ^ 2 + u.2 ^ 2
 
-/-- Unit-distance graph `UD(𝔽_p²)` on `ZMod p × ZMod p` (`u ~ v` iff `(u - v).1^2 + (u - v).2^2 = 1`). -/
+/-- On `ZMod p × ZMod p`, distinct vertices are adjacent iff the sum of squares of their coordinate differences is 1. For prime p this is `UD(𝔽_p²)`. -/
 def UDPrimeGraph (p : ℕ) : SimpleGraph (ZMod p × ZMod p) :=
   SimpleGraph.fromRel fun u v => zmodSqNorm p (u - v) = 1
 

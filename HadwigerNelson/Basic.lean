@@ -27,7 +27,7 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.NumberTheory.Padics.RingHoms
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Foundations for `HadwigerNelson` (Fractional Hadwiger–Nelson Problem)
@@ -42,8 +42,8 @@ Core pure-kernel definitions and unconditional general theorems over Mathlib `Si
    colorings, weighted/uniform dual bounds, and **Lemma 2.2**
    (`degree_two_deletion_invariance`: deleting a vertex of degree `≤ 2` preserves
    `χ_f ≤ max 3 (χ_f (G - v))`).
-3. **Subgroup-coset lifting**: `exists_coset_shift_map`, turning any valuation-ring
-   additive residue map into a global coloring or graph homomorphism on an infinite plane.
+3. **Subgroup-coset lifting**. When every unit displacement lies in the subgroup, `exists_coset_shift_map`
+   gives a coloring if each image is nonzero, or a graph homomorphism if each image is a target step.
 4. **Unit-distance embeddings**: `sqDist`, `IsUnitDistanceEmbedding`,
    `IsInducedUnitDistanceEmbedding`, and exact transport along injective ring homomorphisms
    (lifting algebraic realizations over quadratic/biquadratic number fields to `ℝ × ℝ`).
@@ -138,7 +138,7 @@ section FractionalColoring
 
 variable {V W : Type*}
 
-/-- A rational primal fractional coloring of `G`: finitely many independent sets with
+/-- A rational primal fractional coloring of `G`: a finite family of finite independent sets with
 nonnegative rational weights covering every vertex with total weight at least `1`. -/
 structure FractionalColoring [DecidableEq V] (G : SimpleGraph V) where
   numSets : ℕ
@@ -280,7 +280,7 @@ theorem FractionalClique.scale_totalWeight [Fintype V] {G : SimpleGraph V}
     (dq.scale c hc0 hc1).totalWeight = c * dq.totalWeight := by
   simp [FractionalClique.totalWeight, FractionalClique.scale, Finset.mul_sum]
 
-/-- A proper `k`-coloring of `G` yields a fractional coloring of total weight `k`. -/
+/-- A proper `k`-coloring of a finite graph `G` yields a fractional coloring of total weight `k`. -/
 def FractionalColoring.ofColoring [Fintype V] [DecidableEq V] {G : SimpleGraph V} {k : ℕ}
     (c : G.Coloring (Fin k)) : FractionalColoring G where
   numSets := k
@@ -303,8 +303,8 @@ theorem FractionalColoring.ofColoring_totalWeight [Fintype V] [DecidableEq V]
   dsimp [FractionalColoring.totalWeight, FractionalColoring.ofColoring]
   simp
 
-/-- A `(k : b)`-fold coloring (`b > 0`) assigning at least `b` colors from `Fin k` to each
-vertex with disjoint color sets on adjacent vertices yields a fractional coloring of weight `k / b`. -/
+/-- On a finite graph with `b > 0`, assigning at least `b` colors from `Fin k` to each vertex
+with disjoint sets on adjacent vertices yields a fractional coloring of weight `k / b`. -/
 def FractionalColoring.ofBfoldColoring [Fintype V] [DecidableEq V] {G : SimpleGraph V} {k b : ℕ}
     (hb : 0 < b) (col : V → Finset (Fin k))
     (hcard : ∀ v, b ≤ (col v).card)
@@ -343,8 +343,8 @@ theorem FractionalColoring.ofBfoldColoring_totalWeight [Fintype V] [DecidableEq 
   dsimp [FractionalColoring.totalWeight, FractionalColoring.ofBfoldColoring]
   simp [div_eq_mul_inv]
 
-/-- Weighted dual vertex certificate: nonnegative weights `w : V → ℚ` with `∑_{v ∈ I} w v ≤ α_w`
-for every independent set `I` produce a `FractionalClique G` of weight `(∑ v, w v) / α_w`. -/
+/-- Divide nonnegative rational weights by a positive `αw` bounding their sum on every finite
+independent set. For finite `V` the resulting fractional clique has weight `(∑ v, w v) / αw`. -/
 def FractionalClique.ofWeightedAlpha {G : SimpleGraph V}
     (w : V → ℚ) (hw : ∀ v, 0 ≤ w v) (αw : ℚ) (hα : 0 < αw)
     (hbound : ∀ I : Finset V, IsIndepSet G I → ∑ v ∈ I, w v ≤ αw) :
@@ -386,7 +386,7 @@ section DegreeTwoDeletion
 
 variable {V : Type*} [DecidableEq V]
 
-/-- Trim a list of weighted sets on a single vertex `u` with budget `rem ≥ 0` so that the
+/-- Trim a list of sets with nonnegative rational weights on a single vertex `u` with budget `rem ≥ 0` so that the
 total weight covering `u` drops to `min rem (original cover of u)`, leaving total weight,
 subset independence, and coverage of all vertices `x ≠ u` completely unchanged. -/
 def trimListVertex (u : V) : List (Finset V × ℚ) → ℚ → List (Finset V × ℚ)
@@ -757,8 +757,8 @@ section CosetLift
 
 /-- Given an additive subgroup `S ≤ A` and an additive homomorphism `φ : S →+ H`, there exists
 a global map `Φ : A → H` whose difference on any `S`-related pair `x - y ∈ S` equals `φ(x - y)`.
-This lifts every local valuation-ring coloring / residue homomorphism on `𝒪_𝔭²`-cosets to the
-entire infinite plane `F²`. -/
+This yields a global coloring if every unit displacement lies in the subgroup and has nonzero
+image, or a graph homomorphism if each such displacement maps to a target edge step. -/
 theorem exists_coset_shift_map {A H : Type*} [AddCommGroup A] [AddCommGroup H]
     (S : AddSubgroup A) (φ : S →+ H) :
     ∃ Φ : A → H, ∀ (x y : A) (h : x - y ∈ S), Φ x - Φ y = φ ⟨x - y, h⟩ := by
@@ -899,7 +899,7 @@ end UnitDistance
 
 section PrimalCertificate
 
-/-- Check that every element of a `List Nat` is `< n` and no two are adjacent under `adj`. -/
+/-- Check that every element of a `List Nat` is `< n`. -/
 def listAllBelow (n : ℕ) (L : List Nat) : Bool :=
   L.all fun u => decide (u < n)
 
@@ -943,7 +943,7 @@ theorem listIsIndepBool_sound {n : ℕ} {G : SimpleGraph (Fin n)} (adj : Nat →
         exact Bool.false_ne_true htrue
       · exact ih hL.2 u v hurest hvrest hG
 
-/-- Turn a verified integer-numerator primal certificate into an exact Mathlib
+/-- Turn a verified primal certificate with natural-number numerators and a positive natural denominator into an exact Mathlib
 `FractionalColoring G` of total weight `(∑ p ∈ sets, p.2) / denom`. -/
 def fractionalColoringOfCert {n : ℕ} {G : SimpleGraph (Fin n)} (adj : Nat → Nat → Bool)
     (hadj : ∀ (u v : Fin n), adj u.val v.val = true ↔ G.Adj u v)
@@ -1055,7 +1055,7 @@ inductive IndepBoundTree where
   | branch (v : Nat) (withV : IndepBoundTree) (withoutV : IndepBoundTree) : IndepBoundTree
 
 /-- Check a single `IndepBoundTree` node against `adj`, vertex weights `w`, active candidates `cand`,
-and integer upper bound `budget`. -/
+and natural-number upper bound `budget`. -/
 def checkIndepBound (adj : Nat → Nat → Bool) (w : Nat → Nat) :
     List Nat → Nat → IndepBoundTree → Bool
   | cand, budget, .cover denom items =>
@@ -1238,7 +1238,7 @@ theorem coverItem_sum_le_bound {n : ℕ} {G : SimpleGraph (Fin n)} (adj : Nat �
     rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
     exact Nat.mul_le_mul_right c hcard
 
-/-- **Soundness of `checkIndepBound`:** any verified `IndepBoundTree` unconditionally certifies
+/-- **Soundness of `checkIndepBound`:** if `adj` agrees with `G` on `Fin n`, a verified tree certifies
 `∑ v ∈ I, w v.val ≤ budget` for every independent set `I` contained in `cand`. -/
 theorem checkIndepBound_sound {n : ℕ} {G : SimpleGraph (Fin n)} (adj : Nat → Nat → Bool)
     (hadj : ∀ (u v : Fin n), adj u.val v.val = true ↔ G.Adj u v)
@@ -1307,7 +1307,7 @@ theorem checkIndepBound_sound {n : ℕ} {G : SimpleGraph (Fin n)} (adj : Nat →
         exact ⟨hsub x hx, by simp [bne_iff_ne, hv x hx]⟩
       exact ihWithout _ _ hWithout I hI hsub'
 
-/-- Turn a verified `IndepBoundTree` on `List.range n` with integer vertex weights `w` and
+/-- Turn a verified `IndepBoundTree` on `List.range n` with natural-number vertex weights `w` and
 budget `αw > 0` into an exact Mathlib `FractionalClique G` of weight `(∑ v, w v) / αw`. -/
 def fractionalCliqueOfTree {n : ℕ} {G : SimpleGraph (Fin n)} (adj : Nat → Nat → Bool)
     (hadj : ∀ (u v : Fin n), adj u.val v.val = true ↔ G.Adj u v)

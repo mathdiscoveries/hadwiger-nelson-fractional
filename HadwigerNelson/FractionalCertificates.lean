@@ -8,7 +8,7 @@ module
 public import HadwigerNelson.Basic
 public import HadwigerNelson.AlgebraicUnitGraphs
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Exact Primal-Dual Fractional Chromatic Certificates: `G₂₆` (`39/11`) & `G_{FU,57}` (`311/86` vs `32/9`)

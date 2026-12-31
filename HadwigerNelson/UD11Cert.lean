@@ -11,9 +11,9 @@ module
 Zero-Mathlib (`Init`-only) pure-kernel branch-and-bound verifier and explicit `148`-leaf
 certificate across all `9` nonzero non-unit `SO₂(𝔽₁₁)` norm shells (`r ∈ {5, 9, 6, 10, 4, 2, 3, 7, 8}`)
 proving `α(UD(𝔽₁₁²)) ≤ 28`. Every leaf uses only disjoint Moser spindles (`M₇`, bound `2`),
-triangles (`K₃`, bound `1`), edges (`K₂`, bound `1`), and singletons (bound `1`), and every
-certificate chunk (`≤ 8` leaves) and internal branch merge is discharged directly by `Bool`
-kernel reduction (`rfl`, zero `native_decide`, zero `sorry`, default `maxRecDepth`).
+triangles (`K₃`, bound `1`), edges (`K₂`, bound `1`), and singletons (bound `1`). Certificate chunks
+of at most eight leaves are checked by `rfl`. Internal merges combine the child proofs using
+branch lemmas with local Boolean checks by `rfl`.
 
 Generated and checked by AI systems.
 -/

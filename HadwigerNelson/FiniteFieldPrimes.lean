@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.FieldTheory.Finite.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Finite-Field Unit-Distance Planes `UD(𝔽_p²)` for `p ∈ {3, 11, 23, 31}` and Weil Threshold

@@ -15,7 +15,7 @@ public import HadwigerNelson.ExtremalBarriers
 public import HadwigerNelson.SpindleTreeTorus
 public import HadwigerNelson.PalomarDefs
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Palomar Comparator Bridge Theorems for `HadwigerNelson`
@@ -415,7 +415,7 @@ theorem unit_C5_in_Q_sqrt11_and_real :
     ⟨quadExt_toReal_mem_InQuadField (D := 11) (by norm_num) (ptsC5_Q11 v).1,
      quadExt_toReal_mem_InQuadField (D := 11) (by norm_num) (ptsC5_Q11 v).2⟩
 
-/-- Exact fractional chromatic number `χ_f(C₅) = 5 / 2` (certifying `χ_f(ℚ(√11)²) ≥ 5 / 2`). -/
+/-- Exact fractional chromatic number `χ_f(C₅) = 5 / 2` (a lower bound for the supremum over finite unit-distance subgraphs of `ℚ(√11)²`). -/
 theorem cycle5_chi_f_exact_spec : HasFractionalChromaticNumber Cycle5GraphSpec (5 / 2) := by
   rw [Cycle5GraphSpec_eq]
   exact cycle5_chi_f_exact
@@ -637,7 +637,7 @@ theorem g69_induced_and_chi_f_exact :
     ⟨biquadK_toReal_mem_InBiquadField ((ptsG69_Z12 v).1.toBiquadK 12),
      biquadK_toReal_mem_InBiquadField ((ptsG69_Z12 v).2.toBiquadK 12)⟩
 
-/-- Exact strict rational ordering and 3-layer ablation gains across all verified witnesses. -/
+/-- Exact strict rational ordering and 3-layer ablation gains for eight selected bounds from `7/2` to `15/4`, including the lower bound `361/99` for `UD(𝔽₁₉²)`. -/
 theorem fractional_hierarchy_and_gains_extended :
     (7 : ℚ) / 2 < 39 / 11 ∧
     (39 : ℚ) / 11 < 32 / 9 ∧
@@ -670,8 +670,8 @@ theorem geomM2_induced_and_chi_f_exact :
     ⟨biquadK_toReal_mem_InBiquadField ((ptsM2_Z12 v).1.toBiquadK 12),
      biquadK_toReal_mem_InBiquadField ((ptsM2_Z12 v).2.toBiquadK 12)⟩
 
-/-- Planar lattice combinatorial spindle collapse: for every finite `H ⊆ T = ℤ[1, ω₁]` and arbitrary
-diamond cap attachments, `𝒮_comb(H)` admits a `(7 : 2)`-coloring of total weight `7 / 2`. -/
+/-- Planar lattice combinatorial spindle collapse: for every finite `H ⊆ T = ℤ[1, ω₁]` and any finite family of
+diamond cap attachments, `𝒮_comb(H)` admits a fractional coloring of total weight `7 / 2` via a `(7 : 2)`-coloring. -/
 theorem scomb_triangular_lattice_le_seven_halves_spec {n k : ℕ}
     (core : Fin n → ℤ × ℤ) (caps : Fin k → Fin n × Fin n)
     (hcaps : ∀ j : Fin k, isTriDiamondStep (core (caps j).2 - core (caps j).1)) :
@@ -695,7 +695,7 @@ theorem scomb_triangular_lattice_exact_of_diamond_spec {n k : ℕ}
   rw [SCombSpec_eq]
   exact scomb_triangular_lattice_exact_of_diamond core caps hcaps j₀ b c hab hac hbc hbd hcd
 
-/-- Mod-3 periodic quotient torus `𝒮_comb(T / 3T)` (`90` vertices, `189` edges): exact `χ_f = 15 / 4`. -/
+/-- Fully capped mod-3 periodic quotient torus `𝒮_comb(T / 3T)` (`90` vertices, `189` edges): exact `χ_f = 15 / 4`. -/
 theorem scomb_torus_mod3_chi_f_exact_spec :
     HasFractionalChromaticNumber SCombTorusMod3Spec (15 / 4) := by
   rw [SCombTorusMod3Spec_eq]

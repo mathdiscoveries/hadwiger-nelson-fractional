@@ -2,14 +2,14 @@
 version: "v0.4"
 
 project:
-  name: "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers"
+  name: "Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)"
   description: >-
     Lean 4 + Mathlib formalization of fractional chromatic numbers, valuation-coset ceilings,
     planar unit-distance witnesses, finite-field and mod-49 quotients, and spindle/torus
     barriers for the fractional Hadwiger-Nelson problem. Over K = Q(sqrt(3), sqrt(11)) and
     subfields, it proves p-adic colorings of Q^2 (2), Q(sqrt(33))^2 (2), Q(sqrt(3))^2 (3), and
-    K^2 (4); a split-heptadic map from the plane over Q[X]/(X^2 - d) into UD(F_7^2)
-    (7 | t^2 - d, 7 nmid t) giving chi_f <= 7/2 on finite graphs placed there (real quadratic
+    K^2 (4); a split-heptadic map from (Q[X]/(X^2 - d))^2 into UD(F_7^2)
+    (7 | t^2 - d, 7 nmid t) giving chi_f <= 7/2 on finite graphs admitting an injective placement there with formal squared distance 1 on every edge (real quadratic
     plane Q(sqrt(d))^2 for positive nonsquare d, including Q(sqrt(11))^2); odd girth 5 and
     unit C_5 (5/2) in Q(sqrt(11))^2; exact UD(F_3^2) (3) and UD(F_11^2) (alpha = 28,
     chi_f = 121/28 > 4); UD(F_p^2) bounds (p = 19, 23, 31); exact alpha = 98, chi_f = 7/2 on
@@ -29,7 +29,7 @@ classification:
   msc2020: ["05C15", "05C72", "52C10", "11R16"]
 
 sources:
-  - title: "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers"
+  - title: "Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24908807"
@@ -37,7 +37,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24908807"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/hadwiger-nelson-fractional."
+    note: "The companion paper. The package formalizes corresponding paper results and sometimes proves more. For example, C12 also establishes triangle-freeness. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/hadwiger-nelson-fractional."
   - title: "Distances realized by sets covering the plane"
     authors:
       - "D. R. Woodall"
@@ -70,8 +70,9 @@ sources:
       - "David C. Fisher"
       - "Daniel H. Ullman"
     type: paper
+    id: "https://geombina.uccs.edu/past-issues/volume-II"
     location: "Geombinatorics 2(1) (1992), 8-12"
-    relationship: other
+    relationship: formalizes
     author_endorsement: not-contacted
     note: "First study of the fractional chromatic number of the plane, with chi_f(M_7) = 7/2. The later 57-vertex inward-hinge configuration G_{FU,57} of Fisher and Ullman, with chi_f(G_{FU,57}) >= 32/9, is credited by Cranston and Rabern (2017) to the book of Scheinerman and Ullman (1997). This package reuses the 57-vertex configuration and reproduces chi_f(M_7) = 7/2 (C41) and the 32/9 lower bound on Layer 2 G_{par,177}, while establishing the exact 3-layer fractional chromatic number ablation and hinge-orientation comparison: chi_f(G_{comb,114}) = 7/2 (C44), exact chi_f(G_{par,177}) = 32/9 (C45), subgraph nesting G_{comb,114} <= G_{par,177} <= G_{FU,57} (C46), exact chi_f(G_{FU,57}) = 311/86 on the full 198-edge induced inward-hinge graph (C47), and exact chi_f(G_{FU,57}^{out}) = 32/9 on the 198-edge outward-hinge sibling (C48), showing the strict gain 311/86 > 32/9 from the 21 inward cross-edges."
   - title: "Fractional Graph Theory: A Rational Approach to the Theory of Graphs"
@@ -79,29 +80,30 @@ sources:
       - "Edward R. Scheinerman"
       - "Daniel H. Ullman"
     type: book
+    id: "https://www.ams.jhu.edu/ers/books/fractional-graph-theory-a-rational-approach-to-the-theory-of-graphs/"
     location: "Wiley-Interscience, New York (1997)"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Classical reference for fractional chromatic number duality and clique-cutset amalgamation, independently proved in HadwigerNelson.clique_cutset_bfold_gluing (C62)."
+    note: "C62 (clique_cutset_bfold_gluing) extends the clique amalgamation principle to two (k:b)-fold colorings with b > 0 on two induced subgraphs covering a finite graph, with clique intersection and no edge between the exclusive parts, giving a fractional coloring of weight k/b. C01 proves weak duality and C02 gives exactness for matching certificates. Strong LP duality remains external. C44–C48 analyze the Fisher–Ullman configuration attributed to this book by Cranston and Rabern (2017)."
   - title: "All unit-distance graphs of order 6197 are 6-colorable"
     authors:
       - "Dan Pritikin"
     id: "doi:10.1006/jctb.1998.1819"
     type: paper
     location: "https://doi.org/10.1006/jctb.1998.1819"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "External background result (Pritikin 1998, J. Combin. Theory Ser. B 73(2), 159-163; v_5 >= 13, 4-colorability of planar unit-distance graphs on <= 12 vertices) cited for the unformalized unconditional extension E2 of HadwigerNelson.two_circle_n_le_11_strict_lt_four."
+    note: "The written E2 argument uses Pritikin’s v_5 >= 13 to supply the induced-completion coloring required by C40 (two_circle_n_le_11_strict_lt_four). Lean proves the conditional dual bound. Pritikin’s theorem and the further strong-duality step remain external. The bound is used as quoted in de Grey and Parts, Section 1, where it reads v_5 > 12; the original was not read."
   - title: "On some exponential sums (1948)"
     authors:
       - "Andre Weil"
     id: "doi:10.1073/pnas.34.5.204"
     type: paper
     location: "https://doi.org/10.1073/pnas.34.5.204"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "External background result (Weil 1948, Proc. Natl. Acad. Sci. USA 34(5), 204-207; Kloosterman sum bound |K(a,b;p)| <= 2 sqrt(p)) cited for the unformalized infinite prime tail E3 (p >= 43, p = 3 mod 4) beyond HadwigerNelson.weil_hoffman_exceeds_four."
-  - title: "The fractional chromatic number of the plane is at least 4"
+    note: "The written E3 argument uses Weil’s bound |K(a,b;p)| <= 2 sqrt(p) for nontrivial Kloosterman sums in nonconstant modes for primes p >= 43 with p = 3 mod 4. C29 (weil_hoffman_exceeds_four) establishes only the arithmetic inequality for natural p >= 34. The spectral argument remains external."
+  - title: "Constructing unit-distance graphs of low independence ratio using geometric fractional colourings"
     authors:
       - "Máté Matolcsi"
       - "Imre Z. Ruzsa"
@@ -109,8 +111,8 @@ sources:
       - "Pál Zsámboki"
     id: "https://arxiv.org/abs/2311.10069"
     type: paper
-    location: "arXiv:2311.10069 (2023; rev. 2025)"
-    relationship: background
+    location: "arXiv:2311.10069 (2023, revised 2026 in v5)"
+    relationship: adapts
     author_endorsement: not-contacted
     note: "Introduces the 27-vertex Moser-lattice unit-distance point configuration G_27 and proves its geometric fractional chromatic number chi_{gf}(G_27) = 4 (yielding chi_f(R^2) >= 4). This package reuses the 27-point MRVZ configuration to certify its induced unit-distance embedding in Q(sqrt(3), sqrt(11))^2 (HadwigerNelson.mrvzG27_induced_in_biquad_real, C10) and establishes its contrasting ordinary (unconstrained) chromatic and exact fractional chromatic numbers chi(G_27) = chi_f(G_27) = 3 (HadwigerNelson.mrvzG27_three_colorable_and_chi_f_three, C11); MRVZ's geometric chi_{gf}(G_27) = 4 and chi_f(R^2) >= 4 results are not formalized here."
   - title: "A note on geometric colorings of the Moser lattice"
@@ -129,9 +131,9 @@ sources:
     id: "https://doi.org/10.1017/S0008439500025765"
     type: paper
     location: "Canad. Math. Bull. 4(2) (1961), 187-194"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "7-vertex, 11-edge Moser spindle M_7 giving v_4 = 7 and chi_f(M_7) = 7/2."
+    note: "C41 (benchmarks_k3_moser_golomb) uses the Moser brothers’ seven-vertex spindle, certifies an induced realization and proves the Fisher–Ullman value chi_f(M_7) = 7/2. C54 and C64 use spindle homomorphisms for lower bounds."
   - title: "Erdős distance problem in vector spaces over finite fields"
     authors:
       - "Alex Iosevich"
@@ -139,9 +141,9 @@ sources:
     id: "https://doi.org/10.1090/S0002-9947-07-04265-1"
     type: paper
     location: "Trans. Amer. Math. Soc. 359(12) (2007), 6127-6142"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Finite-field spectral framework for distance graphs over F_p^2."
+    note: "The written E3 argument invokes the Iosevich–Rudnev finite-field distance-graph spectral calculation to bound the least eigenvalue by 2 sqrt(p) in absolute value using Weil. C29 (weil_hoffman_exceeds_four) proves the arithmetic threshold only."
   - title: "The Mathematical Coloring Book"
     authors:
       - "Alexander Soifer"
@@ -167,9 +169,9 @@ sources:
     id: "https://doi.org/10.1007/s00493-016-3380-3"
     type: paper
     location: "Combinatorica 37(5) (2017), 837-861 (arXiv:1501.01647)"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Finite-core LP bounds, discharging bounds, cross-edge remarks, and Golomb G_10 erratum (alpha = 4)."
+    note: "C72 (golomb10_indepNum_eq_4) proves the corrected Golomb independence number alpha(G_10) = 4 reported by Cranston and Rabern. Their finite-core and discharging bounds and cross-edge remarks are context."
   - title: "The chromatic number of the plane is at least 5"
     authors:
       - "Aubrey D. N. J. de Grey"
@@ -189,6 +191,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Independent proof of chi(R^2) >= 5 via the G_49 gadget."
+  - title: "The chromatic number of the plane is at least 5 -- a human-verifiable proof"
+    authors:
+      - "Jaan Parts"
+    id: "https://arxiv.org/abs/2010.12661"
+    type: paper
+    location: "Geombinatorics 30(2) (2020), 77-102 (arXiv:2010.12661)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proof of chi(R^2) >= 5 that can be checked by hand."
   - title: "Graph minimization, focusing on the example of 5-chromatic unit-distance graphs in the plane"
     authors:
       - "Jaan Parts"
@@ -229,9 +240,9 @@ sources:
     id: "https://arxiv.org/abs/2303.14714"
     type: paper
     location: "arXiv:2303.14714 (2023)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Minimum-order bounds v_3 = 3, v_4 = 7, v_5 >= 28 supporting chi <= 4 on n <= 11."
+    note: "The written E2 argument also cites the bound v_5 >= 28 of Section 2, by which every planar unit-distance graph on n <= 11 vertices is 4-colorable. This is the coloring of the induced completion that C40 (two_circle_n_le_11_strict_lt_four) assumes; the weaker v_5 >= 13 of Pritikin (1998) suffices for it. Lean proves only the conditional dual bound of C40. The bound v_5 >= 28 and the further strong-duality step remain external. Section 1 recalls v_3 = 3 and v_4 = 7."
   - title: "A unit-distance graph in the plane with independence ratio below 1/4"
     authors:
       - "Ákos Dúcz"
@@ -265,7 +276,7 @@ related_formalizations:
     note: "Earlier repository (July 2026) giving an unramified dyadic valuation ring proof of chi(Q(sqrt(3), sqrt(11))^2) = 4. This package proves the biquadratic 4-coloring independently in pure-kernel Lean 4 + Mathlib alongside fractional chromatic number theorems and planar unit-distance witnesses."
 
 status:
-  scope: "71 compared theorems (1,155 #print axioms-verified theorems in Verify.lean: 71 compared + 185 Sanity + 899 supporting public library theorems across 31 .lean files, 26,547 lines; 75 pure term-mode public definitions, not individually queried by #print axioms) in pure-kernel Lean 4 + Mathlib (0 sorry in Solution.lean and library proofs — Challenge.lean intentionally holds 71 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in the companion archive at https://mathdiscoveries.org/results/hadwiger-nelson-fractional."
+  scope: "71 compared theorems (1,155 #print axioms-verified declarations in Verify.lean: 71 compared + 185 Sanity + 899 supporting public library declarations across 31 .lean files, 26,547 lines; 75 pure term-mode public definitions, not individually queried by #print axioms) in pure-kernel Lean 4 + Mathlib (0 sorry in Solution.lean and library proofs — Challenge.lean intentionally holds 71 specification sorry placeholders — 0 native_decide, within the allowed standard axiom set {propext, Classical.choice, Quot.sound}); two external-literature items remain outside pure-kernel Lean 4 and are documented in the companion archive at https://mathdiscoveries.org/results/hadwiger-nelson-fractional."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -298,16 +309,18 @@ fidelity:
     rational LP strong duality); and
     (2) the infinite prime tail p >= 43 (p = 3 mod 4) via the bound of Weil (1948) on the
     nontrivial Kloosterman sums in the nonconstant eigenmodes (handling the constant mode
-    separately; Lean proves all six small primes p in {3, 7, 11, 19, 23, 31} including exact
-    alpha = 28 and chi_f = 121/28 > 4 on UD(F_11^2), existence of a 76-vertex witness and
-    weight-19/4 fractional coloring on UD(F_19^2), and the arithmetic Weil-Hoffman inequality
-    4 < 1 + (p + 1)/(2 sqrt(p)) for p >= 34).
+    separately; for the six smaller primes p = 3 mod 4, Lean proves chi_f(UD(F_p^2)) = 3 at
+    p = 3, = 7/2 at p = 7 and = 121/28 > 4 at p = 11 (with exact alpha = 28),
+    chi_f >= 529/131 > 4 at p = 23 and chi_f >= 961/240 > 4 at p = 31. At p = 19 it proves
+    361/99 <= chi_f <= 19/4, which does not decide whether chi_f > 4, and the existence of a
+    76-vertex independent set. It also proves the arithmetic Weil-Hoffman inequality
+    4 < 1 + (p + 1)/(2 sqrt(p)) for every natural number p >= 34).
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via lake build, HadwigerNelson/Verify.lean (1,155 queried theorems: 71 compared + 185 Sanity + 899 supporting public library theorems), and HadwigerNelson/Sanity.lean (0 sorry in Solution.lean and library proofs; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}; source digest recorded in HadwigerNelson/receipt.json). No completed Palomar Comparator execution report is pinned in this repository; mechanical Palomar Comparator verification and automated editorial review are performed through the Palomar submission pipeline. A workflow-internal automated statement-fidelity assessment mapped the 71 formal Lean theorem statements against their informal mathematical statements; the pinned HadwigerNelson/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via lake build, HadwigerNelson/Verify.lean (1,155 queried declarations: 71 compared + 185 Sanity + 899 supporting public library declarations), and HadwigerNelson/Sanity.lean (0 sorry in Solution.lean and library proofs; Challenge.lean intentionally holds 71 specification sorry placeholders; 0 native_decide; within the allowed standard axiom set {propext, Classical.choice, Quot.sound}; source digest recorded in HadwigerNelson/receipt.json). No completed Palomar Comparator execution report is pinned in this repository; mechanical Palomar Comparator verification and automated editorial review are performed through the Palomar submission pipeline. A workflow-internal automated statement-fidelity assessment mapped the 71 formal Lean theorem statements against their informal mathematical statements; the pinned HadwigerNelson/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HadwigerNelson"
@@ -319,7 +332,7 @@ alignment:
     - name: "hasFractionalChromaticNumber_unique"
       informal: "C03. Uniqueness of the exact fractional chromatic number chi_f(G)."
     - name: "degree_two_deletion_invariance"
-      informal: "C04 (Lemma 2.2). Deleting a vertex of degree <= 2 preserves chi_f(G) <= max(3, chi_f(G - v))."
+      informal: "C04 (Lemma 4). If v has degree <= 2, then chi_f(G) <= max(3, chi_f(G - v))."
     - name: "exists_coset_shift_map"
       informal: "C05. Subgroup-coset lifting lemma for additive abelian group homomorphisms."
     - name: "q_plane_two_colorable"
@@ -345,7 +358,7 @@ alignment:
     - name: "q_sqrt_d_udg_chi_f_le_seven_halves_spec"
       informal: "C16. Whenever 7 | t^2 - d and 7 nmid t, every finite graph with an injective quadSqDist d edge-preserving placement in the coefficient plane over Q[X]/(X^2 - d) admits a fractional coloring of weight 7/2; for positive nonsquare d this yields chi_f <= 7/2 for finite unit-distance graphs in the real quadratic plane Q(sqrt(d))^2."
     - name: "q_sqrt11_udg_chi_f_le_seven_halves_spec"
-      informal: "C17. Every finite graph with an injective quadSqDist placement in Q(sqrt(11))^2 admits a fractional coloring of weight 7/2."
+      informal: "C17. Every finite graph with an injective placement in the coefficient plane for Q(sqrt(11))^2 with quadSqDist 11 = (1,0) on every edge admits a fractional coloring of weight 7/2."
     - name: "no_unit_triangle_in_Q_sqrt11_spec"
       informal: "C18. UD(Q(sqrt(11))^2) is triangle-free."
     - name: "unit_C5_in_Q_sqrt11_and_real"
@@ -389,7 +402,7 @@ alignment:
     - name: "g9Star_chi_f_exact_and_non_udg"
       informal: "C38. The 9-vertex, 18-edge graph G_9* has exact chi_f = 11/3 and no planar UDG embedding in R^2."
     - name: "two_circle_color_class_obstruction_spec"
-      informal: "C39. For every proper four-coloring of the induced placement and every fractional clique, either its weight is below four or its weight equals four and each of the four colors has at least three positive-weight vertices."
+      informal: "C39. Given a finite graph with an induced unit-distance embedding in R^2 and a proper four-coloring, every fractional clique either has weight below four or has weight four with at least three positive-weight vertices of each color."
     - name: "two_circle_n_le_11_strict_lt_four"
       informal: "C40. Every planar UDG on n <= 11 vertices with a 4-colorable induced completion satisfies dq.totalWeight < 4 for all fractional cliques."
     - name: "benchmarks_k3_moser_golomb"
@@ -421,7 +434,7 @@ alignment:
     - name: "scomb_torus_mod3_chi_f_exact_spec"
       informal: "C55. Fully capped mod-3 periodic quotient torus S_comb(T/3T) (90v, 189e): exact chi_f = 15/4."
     - name: "spindle_cap_extension_invariant"
-      informal: "C56. For cap pairs sharing exactly one old color, the (7:2)-coloring extends, preserves the new tip intersection, and gives a fractional coloring of weight 7/2."
+      informal: "C56. For a finite graph with a proper (7:2)-coloring and finitely many cap pairs sharing exactly one color each, the coloring extends unchanged on old vertices. The first endpoint of each pair shares exactly one color with its new opposite tip, and a fractional coloring of weight 7/2 exists."
     - name: "triLattice_base_sevenTwo_invariant"
       informal: "C57. Base generation (k = 0) of the (7:2)-coloring and tip-intersection invariant on every finite core H subset T."
     - name: "scomb_torus_div6_le_seven_halves"
@@ -431,7 +444,7 @@ alignment:
     - name: "torus_odd_mult3_ub_bounds"
       informal: "C60. For every m >= 9, 7/2 < (7m^2 + 18m - 9)/(2m^2 + 4m - 2) < 15/4."
     - name: "clique_cutset_bfold_gluing"
-      informal: "C62. General clique-cutset (k:b)-fold coloring amalgamation yielding total weight k/b (Scheinerman-Ullman 1997)."
+      informal: "C62. On a finite graph, two (k:b)-fold colorings with b > 0 on two induced subgraphs whose vertex sets cover the graph, meet in a clique and have no edges between their exclusive parts give a fractional coloring of total weight k/b by extending the clique amalgamation principle of Scheinerman and Ullman (1997)."
     - name: "scomb_torus_odd_mult3_ub"
       informal: "C63. Existence of a fractional coloring of S_comb(T/mT) of weight (7m^2 + 18m - 9)/(2m^2 + 4m - 2) for every odd multiple of 3 with all caps diamond (constructed in the proof via an (m^2 + 3)-set G_m-mix; 180/49 at m = 9)."
     - name: "scomb_torus_ge_seven_halves_of_cap"
@@ -453,4 +466,4 @@ alignment:
     - name: "golomb10_indepNum_eq_4"
       informal: "C72. Exact independence number alpha(G_10) = 4 on the 10-vertex Golomb graph GolombG10Spec (upper bound via the 4-clique partition {0, 1, 2}, {3, 4}, {5, 6}, {7, 8, 9}; lower bound via {2, 4, 6, 7})."
     - name: "planar_udg_chi_f_le_seven_halves_of_le_nine"
-      informal: "C73. Complete small-order planar UDG bound: every finite planar unit-distance graph in R^2 on n <= 9 vertices admits a rational fractional coloring of weight 7/2 (establishing Phi(8) = Phi(9) = 7/2 and n* >= 10 via pure-kernel canonical augmentation and classification certificates through n = 9 plus G_8*/G_9* non-embeddability)."
+      informal: "C73. Complete small-order planar UDG bound: every finite planar unit-distance graph in R^2 on n <= 9 vertices admits a rational fractional coloring of weight 7/2. C73 proves the upper bound by canonical augmentation, classification and non-embeddability. The matching lower bounds use C41 with one or two isolated points added outside the comparison."

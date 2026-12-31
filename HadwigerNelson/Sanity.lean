@@ -19,7 +19,7 @@ public import HadwigerNelson.BarrierClosures
 public import HadwigerNelson.UD11Exact
 public import HadwigerNelson.E1Census
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
 
@@ -29,9 +29,9 @@ set_option autoImplicit false
 Kernel-checked sanity suite (every test is a named `theorem`, zero `example`, zero `sorry`,
 zero `native_decide`, standard axioms only):
 
-* **Non-vacuity witnesses (`39` binder-bearing compared theorems):** exact canonical
-  `∃ b₁, …, ∃ bₙ, True` witness matching `lean_kernel._nonvacGo` for every compared theorem
-  in `Challenge.lean` that takes binders (including unfolded `K4Free`/`K23Free`/`W5Free`).
+* **Hypothesis-satisfiability witnesses (`39` binder-bearing compared theorems):** one canonical
+  `∃ b₁, …, ∃ bₙ, True` theorem each (`K4Free`/`K23Free`/`W5Free` unfolded). `receipt.json` requires
+  and matches `36` (`nonvacuous_witnesses`), and lists the other `3` theorems as `inapplicable`.
 * **Definition & planted-mutant tests (`75` public definitions/structures/abbrevs):**
   at least one affirmative theorem and one negative (`¬ …` or `≠`) mutant-rejection theorem
   exercising every definition, structure, and concrete graph specification in `Challenge.lean`.
@@ -46,7 +46,7 @@ namespace HadwigerNelson.Sanity
 open HadwigerNelson
 open Finset
 
-/-! ## 1. Non-Vacuity Witnesses (All 39 Binder-Bearing Compared Theorems) -/
+/-! ## 1. Hypothesis-Satisfiability Witnesses (All 39 Binder-Bearing Compared Theorems) -/
 
 theorem fractional_weak_duality_nonvacuous :
     ∃ (V : Type), ∃ (_ : Fintype V), ∃ (_ : DecidableEq V), ∃ (G : SimpleGraph V),

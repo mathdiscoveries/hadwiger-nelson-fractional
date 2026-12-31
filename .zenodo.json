@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Collapse Barriers",
-  "description": "Lean 4 + Mathlib formalization (hadwiger-nelson-fractional; 71 compared theorems and 1,155 theorems checked for axioms in Verify.lean; zero sorry and zero native_decide in Solution.lean and library proofs, with 71 intentional specification placeholders in Challenge.lean; allowed standard axioms propext, Classical.choice, Quot.sound). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "title": "Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)",
+  "description": "Lean 4 + Mathlib formalization (hadwiger-nelson-fractional; 71 compared theorems and 1,155 declarations checked for axioms in Verify.lean; zero sorry and zero native_decide in Solution.lean and library proofs, with 71 intentional specification placeholders in Challenge.lean; allowed standard axioms propext, Classical.choice, Quot.sound). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -97,6 +97,11 @@
       "resource_type": "publication-preprint"
     },
     {
+      "identifier": "https://arxiv.org/abs/2010.12661",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://arxiv.org/abs/2010.12665",
       "relation": "references",
       "resource_type": "publication-preprint"
@@ -125,6 +130,21 @@
       "identifier": "https://arxiv.org/abs/2610.15424",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://zbmath.org/?q=an:0836.05030",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://geombina.uccs.edu/past-issues/volume-II",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.ams.jhu.edu/ers/books/fractional-graph-theory-a-rational-approach-to-the-theory-of-graphs/",
+      "relation": "references",
+      "resource_type": "publication-book"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

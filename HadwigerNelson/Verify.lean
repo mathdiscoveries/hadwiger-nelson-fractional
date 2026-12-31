@@ -10,18 +10,18 @@ public import HadwigerNelson
 /-!
 # Axiom & Type Audit (`HadwigerNelson.Verify`)
 
-Mechanically checks types (`#check`) and axiom footprints (`#print axioms`) for all
-71 Palomar-compared theorems in `Challenge.lean` / `comparator.json` (plus 2 additional
-type-checked bridge/helper theorems in the opening section, 73 listed there), all
-185 kernel-checked sanity tests in `HadwigerNelson.Sanity`, and all
-899 supporting public library theorems across `HadwigerNelson` (1,155 queried theorems total:
-71 compared + 185 Sanity + 899 supporting).
+For each declaration explicitly listed below, `#print axioms` queries its axiom dependencies.
+The opening section also runs `#check` on the 71 compared theorems in `comparator.json`
+and two supporting arithmetic lemmas, `fractional_hierarchy_and_gains_extended` and
+`torus_m9_ub_eq`. The remaining axiom queries cover 185 sanity declarations and 897 further
+supporting declarations. In total, the file queries the axioms of 1,155 distinct declarations
+in the proved library.
 Only standard Lean/Mathlib axioms (`propext`, `Classical.choice`, `Quot.sound`) are permitted.
 
 Generated and checked by AI systems.
 -/
 
-/-! ## Compared Theorems (71 Palomar-Compared Results + 2 Additional Type-Checked Theorems) -/
+/-! ## Type Queries (71 Compared Theorems and 2 Supporting Arithmetic Lemmas) -/
 
 #check @HadwigerNelson.fractional_weak_duality
 #print axioms HadwigerNelson.fractional_weak_duality
@@ -170,7 +170,7 @@ Generated and checked by AI systems.
 #check @HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine
 #print axioms HadwigerNelson.planar_udg_chi_f_le_seven_halves_of_le_nine
 
-/-! ## Kernel-Checked Sanity Witnesses & Definition Tests (185 Theorems) -/
+/-! ## Kernel-Checked Sanity Witnesses & Definition Tests (185 Declarations) -/
 
 #print axioms HadwigerNelson.Sanity.fractional_weak_duality_nonvacuous
 #print axioms HadwigerNelson.Sanity.hasFractionalChromaticNumber_of_primal_dual_nonvacuous
@@ -358,7 +358,7 @@ Generated and checked by AI systems.
 #print axioms HadwigerNelson.Sanity.mod49QuotGraph_aff
 #print axioms HadwigerNelson.Sanity.mod49QuotGraph_neg
 
-/-! ## Supporting Public Library Theorems (897 Theorems) -/
+/-! ## Further Supporting Library Declarations (897) -/
 
 #print axioms HadwigerNelson.AdjListGraph_eq_graphOfAdjList
 #print axioms HadwigerNelson.BiquadK.add_a

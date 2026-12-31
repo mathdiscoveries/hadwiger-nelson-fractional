@@ -11,7 +11,7 @@ public import HadwigerNelson.PalomarDefs
 public import HadwigerNelson.PalomarBridge
 public import HadwigerNelson.UD11Cert
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Exact Independence Number and Fractional Chromatic Number of `UD(𝔽₁₁²)`

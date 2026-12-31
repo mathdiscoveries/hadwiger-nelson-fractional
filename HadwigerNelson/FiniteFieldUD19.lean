@@ -9,7 +9,7 @@ public import HadwigerNelson.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.FieldTheory.Finite.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.SimpRw
 
 /-!
 # Finite-Field Unit-Distance Torus Graphs `UD(𝔽₇²)` and `UD(𝔽₁₉²)`
@@ -19,10 +19,10 @@ Pure-kernel Lean 4 formalization of the finite-field components of **Theorem 1.2
 1. **`UD7 : SimpleGraph (ZMod 7 × ZMod 7)`** (`49` vertices, `8`-regular, `196` edges):
    - Proves `-1` is a non-square in `𝔽₇`, `|E_r| = 8` for every nonzero norm shell `r ∈ 𝔽₇×`,
      `8`-regularity, vertex-transitivity, and triangle-freeness (`ud7_triangle_free`).
-   - Constructs the explicit `(7 : 2)`-coloring via `L(x, y) = x + 2y` (`ud7Coloring`,
-     total weight `7 / 2`).
+   - Constructs the `(7 : 2)`-coloring `ud7ColorSet` via `L(x, y) = x + 2y` and converts it
+     to `ud7FractionalColoring` of total weight `7 / 2`.
    - Proves unconditionally `∀ I, IsIndepSet UD7 I → I.card ≤ 14` (`ud7_alpha_le_14`) via
-     translation to `(0, 0) ∈ I` and a 55-leaf pure-kernel `IndepBoundTree` (`C₅` + edge leaves),
+     translation to `(0, 0) ∈ I` and a 55-leaf pure-kernel `IndepBoundTree` (covers using `C₅`s, edges and singletons),
      establishing exact **`HasFractionalChromaticNumber UD7 (7 / 2)`** (`ud7_chi_f_exact`).
 
 2. **`UD19 : SimpleGraph (ZMod 19 × ZMod 19)`** (`361` vertices, `20`-regular, `3610` edges):
@@ -31,7 +31,7 @@ Pure-kernel Lean 4 formalization of the finite-field components of **Theorem 1.2
      exact shell cardinalities `|E_0| = 1`, `|E_r| = 20` (`ud19_shell_card`), `20`-regularity
      (`ud19_regular`), and vertex-transitivity (`ud19_vertex_transitive`).
    - Formalizes the exact `19`-integer `SO₂(𝔽₁₉)`-invariant Cauchy–Schwarz shell kernel
-     `g19Shell` (`UD19_G_SHELLS`), proves its self-convolution `conv19` is constant on every
+     `g19Shell` (using `g19Table`), proves its self-convolution `conv19` is constant on every
      norm shell (`conv19_eq_of_norm19_eq`) and bounded above by `M_non = 18315` on all shells
      `r ∉ {0, 1}` (`conv19_le_18315`), and applies integer Cauchy–Schwarz to prove
      unconditionally **`∀ I, IsIndepSet UD19 I → I.card ≤ 99`** (`ud19_alpha_le_99`) and

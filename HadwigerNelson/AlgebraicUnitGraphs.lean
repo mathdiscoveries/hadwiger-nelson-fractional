@@ -13,7 +13,7 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.NumberTheory.Padics.RingHoms
 
-import Mathlib.Tactic
+public import Mathlib.RingTheory.Int.Basic
 
 /-!
 # Algebraic Number Fields, Global Valuation-Coset Subfield Tower, & Geometric UDG Realizations
@@ -29,18 +29,18 @@ algebraic unit-distance realizations over `ℚ(√3)`, `ℚ(√11)`, `ℚ(√33)
      and unconditional **`BiquadK.toReal_injective`** into `ℝ`),
    - Scaled integer coordinate ring `BiquadZ` (`toBiquadK`, `sqDistZ`, `isInducedUDG_of_biquadZ`).
 2. **Theorem 1.1 & Theorem 1.2(1) — Global Infinite-Plane Valuation-Coset Homomorphisms**:
-   - `q_plane_two_colorable` (`χ(ℚ²) = χ_f(ℚ²) = 2`),
-   - `q_sqrt33_plane_two_colorable` (`χ(ℚ(√33)²) = χ_f(ℚ(√33)²) = 2`, via Hensel `√33 ∈ ℤ₂`),
-   - `q_sqrt3_plane_three_colorable` (`χ(ℚ(√3)²) = χ_f(ℚ(√3)²) = 3`, via `𝔭₃ = (√3)`),
-   - `q_sqrt_d_plane_hom_ud7` & `q_sqrt11_udg_chi_f_le_seven_halves` (split `𝔭₇`-adic coset
+   - `q_plane_two_colorable` (`χ(ℚ²) ≤ 2`),
+   - `q_sqrt33_plane_two_colorable` (`χ(ℚ(√33)²) ≤ 2`, via Hensel `√33 ∈ ℤ₂`),
+   - `q_sqrt3_plane_three_colorable` (`χ(ℚ(√3)²) ≤ 3`, via `𝔭₃ = (√3)`),
+   - `q_sqrt_d_plane_hom_ud7`, `q_sqrt_d_udg_chi_f_le_seven_halves` & `q_sqrt11_udg_chi_f_le_seven_halves` (split `𝔭₇`-adic coset
      homomorphism from the coefficient plane over `ℚ[X]/(X² - d)` into `UD(𝔽₇²)` whenever
      `7 ∣ t² - d` and `7 ∤ t` — permitting square and negative `d`, and interpreting as the real
      quadratic plane `ℚ(√d)²` for positive nonsquare `d`, including `d = 11` — proving
-     `χ_f(G) ≤ 7/2`; prior art credited to `kooshi/hadwiger-nelson` `FS56-T5` & S. Galán Oct 2026),
+     a weight-`7/2` fractional coloring for each finite graph placed injectively in this coefficient plane with formal squared distance 1 on every edge; prior art credited to `kooshi/hadwiger-nelson` `FS56-T5` & S. Galán Oct 2026),
    - `k_plane_four_colorable` (`χ(ℚ(√3, √11)²) ≤ 4`, via the dyadic valuation ring
      `𝒪_π = ℤ₂[1, ω₁, π, πω₁]` of the ramified extension `ℚ₂(ω₁, i)` whose unramified quadratic
      subextension `ℚ₂(ω₁)` supplies the residue field `𝒪_π / (π) ≅ 𝔽₄`).
-3. **Theorem 1.2(2) — Exact Odd Girth `5` and Certified `[5/2, 7/2]` Bracket on `ℚ(√11)²`**:
+3. **Theorem 1.2(2) — Exact Odd Girth `5` and Certified Bounds `[5/2, 7/2]` for the Supremum of `χ_f` over Finite Unit-Distance Graphs in `ℚ(√11)²`**:
    - `no_unit_triangle_in_Q_sqrt11` (triangle-freeness of `UD(ℚ(√11)²)`),
    - `unit_C5_in_Q_sqrt11` & `unit_C5_in_real` (explicit denominator-10 induced unit `C₅`),
    - `cycle5_chi_f_exact` (`HasFractionalChromaticNumber cycle5Graph (5 / 2)`).
@@ -135,7 +135,7 @@ end Irrationality
 
 section NumberFields
 
-/-- Exact quadratic extension ring `ℚ[√D]`, representing `a + b * √D`. -/
+/-- The quadratic algebra `ℚ[X]/(X² − D)` with elements represented by `a + bX`. -/
 @[ext]
 structure QuadExt (D : ℤ) where
   a : ℚ
@@ -184,7 +184,7 @@ instance : CommRing (QuadExt D) where
   right_distrib _ _ _ := by ext <;> simp <;> ring
   mul_comm _ _ := by ext <;> simp <;> ring
 
-/-- Real ring embedding `QuadExt D →+* ℝ` sending `a + b√D ↦ (a : ℝ) + (b : ℝ) * √D`. -/
+/-- For `D ≥ 0`, evaluation at `√D` defines a ring homomorphism `QuadExt D →+* ℝ`, injective for nonsquare `D`. -/
 noncomputable def toReal {D : ℤ} (hD : 0 ≤ (D : ℝ)) : QuadExt D →+* ℝ where
   toFun x := (x.a : ℝ) + (x.b : ℝ) * Real.sqrt (D : ℝ)
   map_one' := by simp
@@ -338,7 +338,7 @@ noncomputable def toReal : BiquadK →+* ℝ where
   map_add' x y := by simp only [add_a, add_b, add_c, add_d, Rat.cast_add]; ring
 
 /-- Unconditional injectivity of `BiquadK.toReal : ℚ(√3, √11) →+* ℝ`, proving `{1, √3, √11, √33}`
-is `ℚ`-linearly independent over `ℝ` and lifting every `BiquadK` unit-distance embedding to `ℝ²`. -/
+is linearly independent over `ℚ` in `ℝ` and lifting every `BiquadK` unit-distance embedding to `ℝ²`. -/
 theorem toReal_injective : Function.Injective toReal := by
   rw [injective_iff_map_eq_zero]
   intro x hx
@@ -1229,7 +1229,7 @@ theorem q_sqrt11_udg_chi_f_le_seven_halves {V : Type*} [Fintype V] [DecidableEq 
     ∃ fc : FractionalColoring G, fc.totalWeight = 7 / 2 :=
   q_sqrt_d_udg_chi_f_le_seven_halves 11 2 (by decide) (by decide) pts hUDG
 
-/-- Dyadic `𝒪_π`-integrality for `K(i) = ℚ₂(ω₁, π)` (`c₀, c₁, c₂, c₃ ∈ ℚ_[2]`):
+/-- Dyadic `𝒪_π`-integrality for the local field `ℚ₂(ω₁, π)` (`c₀, c₁, c₂, c₃ ∈ ℚ_[2]`):
 if `(c₀² + c₀ c₁ + c₁²) + 2(c₂² + c₂ c₃ + c₃²) + 2(c₀ c₂ + c₁ c₂ + c₁ c₃) = 1`, then
 all four coordinates lie in `ℤ_[2]` and `(c̄₀, c̄₁) ≠ (0, 0)` in `ZMod 2 × ZMod 2`. -/
 theorem padic2_biquadK_unit_step {c₀ c₁ c₂ c₃ : ℚ_[2]}
@@ -1508,7 +1508,7 @@ theorem k_plane_four_colorable :
 
 end SubfieldTower
 
-/-! ## 4. Theorem 1.2(2): Unit `C₅ ⊂ ℚ(√11)²`, Odd Girth `= 5`, & `[5/2, 7/2]` Bracket -/
+/-! ## 4. Theorem 1.2(2): Unit `C₅ ⊂ ℚ(√11)²`, Odd Girth `= 5`, & Bounds `[5/2, 7/2]` for the Supremum of `χ_f` over Finite Subgraphs -/
 
 section UnitC5Q11
 
@@ -1617,8 +1617,8 @@ theorem graphOfEdgeList_adj {n : ℕ} {edges : List (Nat × Nat)} (u v : Fin n) 
     edgeListAdjBool edges u.val v.val = true ↔ (graphOfEdgeList n edges).Adj u v :=
   Iff.rfl
 
-/-- **Theorem 1.2(2b):** Exact `χ_f(C₅) = 5 / 2`, certifying `χ_f(ℚ(√11)²) ≥ 5 / 2` and
-completing the certified `[5/2, 7/2]` open bracket on `ℚ(√11)²`. -/
+/-- **Theorem 1.2(2b):** Exact `χ_f(C₅) = 5 / 2` supplies the lower endpoint of the
+`[5/2, 7/2]` bracket for the supremum over finite unit-distance subgraphs of `ℚ(√11)²`. -/
 theorem cycle5_chi_f_exact : HasFractionalChromaticNumber cycle5Graph (5 / 2) := by
   refine hasFractionalChromaticNumber_of_primal_dual
     (fractionalColoringOfCert (G := cycle5Graph) (edgeListAdjBool cycle5Edges)

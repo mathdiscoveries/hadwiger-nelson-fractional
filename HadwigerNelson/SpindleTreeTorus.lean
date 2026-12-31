@@ -8,7 +8,7 @@ module
 public import HadwigerNelson.Basic
 public import HadwigerNelson.ExtremalBarriers
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Arbitrary Finite-Depth Combinatorial Spindle-Tree Collapse and Universal Torus Quotient Law
@@ -23,7 +23,7 @@ Pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only) formaliz
    depth `k : ℕ` (exact equality `7 / 2` holds when a lower-bound Moser spindle is present, as in
    `ExtremalBarriers.lean`).
 2. **Universal torus quotient `6 ∣ m` collapse (`χ_f(𝒮_comb(T / mT)) ≤ 7 / 2`):**
-   Whenever `6 ∣ m` (`m > 0`), the `(T / √3 T) ∪ (T / 2T)` `(7 : 2)`-coloring descends cleanly
+   Whenever `6 ∣ m` (`m > 0`), the `(T / (1 + ω₁)T) ⊔ (T / 2T)` `(7 : 2)`-coloring descends cleanly
    to `T / mT` and all attached `√3`-diamond spindle caps.
 3. **Odd-multiple-of-3 torus grid independence & rational ceiling (`m = 3(2t + 1) ≥ 9`):**
    For every odd `m ≥ 3`, the even subgrid `G_m = {(2i, 2j) : 0 ≤ i, j < (m - 1) / 2}` in
@@ -54,9 +54,9 @@ def HasSevenTwoColoring {V : Type*} (G : SimpleGraph V) (col : V → Finset (Fin
   (∀ v : V, (col v).card = 2) ∧ (∀ ⦃u v : V⦄, G.Adj u v → Disjoint (col u) (col v))
 
 /-- Pure-algebraic construction of a 3-vertex spindle-cap `(7 : 2)`-palette given `Γ(a) = {x, y}`
-and `Γ(d) = {x, z}` with `x, y, z : Fin 7` pairwise distinct: partitioning the remaining 4 colors
-`{u₁, u₂, u₃, u₄} = Fin 7 \ {x, y, z}` into `Γ(e) = {z, u₁}`, `Γ(f) = {u₂, u₃}`, `Γ(g) = {y, u₄}`
-yields pairwise disjoint 2-sets satisfying all cap adjacency constraints and `|Γ(a) ∩ Γ(g)| = 1`. -/
+and `Γ(d) = {x, z}` with `x, y, z : Fin 7` pairwise distinct. Enumerate the remaining colors as
+`u₁, u₂, u₃, u₄`. The pairs `Γ(e) = {z, u₁}`, `Γ(f) = {u₂, u₃}` and `Γ(g) = {y, u₄}` partition the
+six colors other than `x`, respect the cap edges and give `|Γ(a) ∩ Γ(g)| = 1`. -/
 theorem exists_capColors3 (x y z : Fin 7) (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
     ∃ f : Fin 3 → Finset (Fin 7),
       (∀ t : Fin 3, (f t).card = 2) ∧
@@ -350,8 +350,8 @@ theorem scombCoreColorSet_inter_eq_one (r₁ r₂ : Fin 3) (s₁ s₂ : Fin 7)
     · rintro rfl; exact ⟨Or.inl rfl, Or.inl rfl⟩
   rw [hinter, Finset.card_singleton]
 
-/-- Base generation (`k = 0`) of the infinite-depth spindle-tree invariant on any finite subset
-`core : Fin n → ℤ × ℤ` of the triangular lattice `T = ℤ[1, ω₁]`: `(T / √3 T) ∪ (T / 2T)` yields a
+/-- Base generation (`k = 0`) of the spindle-tree invariant for arbitrary finite depth on any finite subset
+`core : Fin n → ℤ × ℤ` of the triangular lattice `T = ℤ[1, ω₁]`: `(T / (1 + ω₁)T) ⊔ (T / 2T)` yields a
 proper `(7 : 2)`-coloring with `|Γ(a) ∩ Γ(d)| = 1` on every `√3`-diamond `{a, d}`. -/
 theorem triLattice_base_sevenTwo_invariant {n : ℕ} (core : Fin n → ℤ × ℤ) :
     ∃ col : Fin n → Finset (Fin 7),
@@ -399,7 +399,7 @@ def isTorusDiamondStep (m : ℕ) (p q : Fin m × Fin m) : Prop :=
   ((p.1.val + 2) % m = q.1.val ∧ (q.2.val + 1) % m = p.2.val) ∨
   ((q.1.val + 2) % m = p.1.val ∧ (p.2.val + 1) % m = q.2.val)
 
-/-- Combinatorial spindle inflation `𝒮_comb(T / mT)` on `m × m` torus core plus `k` attached diamond caps. -/
+/-- Combinatorial spindle inflation `𝒮_comb(T / mT)` on `m × m` torus core plus `k` caps attached to arbitrary ordered pairs. -/
 def SCombTorusGraph (m k : ℕ) (caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m)) :
     SimpleGraph ((Fin m × Fin m) ⊕ (Fin k × Fin 3)) :=
   SpindleExtend (SimpleGraph.fromRel (isTorusUnitStep m)) caps
@@ -478,8 +478,8 @@ theorem torusDiamondStep_q_ne {m : ℕ} (h6 : 6 ∣ m) {p q : Fin m × Fin m}
 theorem torusQ_ge_three {m : ℕ} (p : Fin m × Fin m) : 3 ≤ (torusQ p).val := by
   simp only [torusQ]; omega
 
-/-- **Universal Torus `6 ∣ m` Collapse:** Whenever `6 ∣ m`, `𝒮_comb(T / mT)` with arbitrary
-diamond caps admits a `(7 : 2)`-coloring of total weight `7 / 2`. -/
+/-- **Universal Torus `6 ∣ m` Collapse:** Whenever `6 ∣ m`, `𝒮_comb(T / mT)` with finitely many
+diamond caps admits a fractional coloring of total weight `7 / 2` via a `(7 : 2)`-coloring. -/
 theorem scomb_torus_div6_le_seven_halves {m k : ℕ} (h6 : 6 ∣ m)
     (caps : Fin k → (Fin m × Fin m) × (Fin m × Fin m))
     (hcaps : ∀ j : Fin k, isTorusDiamondStep m (caps j).1 (caps j).2) :

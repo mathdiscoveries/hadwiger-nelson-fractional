@@ -23,7 +23,7 @@ public import HadwigerNelson.E1CertN9C
 public import HadwigerNelson.E1CertN9D
 public import HadwigerNelson.E1CertClass
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Exact Golomb Independence Number (`C72`) and Pure-Kernel `E1` `n ≤ 9` Planar UDG Census (`C73`)
@@ -35,8 +35,8 @@ Pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard axioms only) proofs o
   the independent set `{2, 4, 6, 7}`).
 * **`planar_udg_chi_f_le_seven_halves_of_le_nine` (`C73`):** Complete pure-kernel closure of
   former barrier `E1`: every finite planar unit-distance graph `G` in `ℝ × ℝ` on `n ≤ 9` vertices
-  admits a rational `FractionalColoring G` of total weight `7 / 2` (hence `Φ(8) = Φ(9) = 7 / 2`
-  and `n* ≥ 10`, matching Moser spindle `M₇` in `C41`). The proof combines:
+  admits a rational `FractionalColoring G` of total weight `7 / 2` (hence `n* ≥ 10`, and
+  `Φ(8) = Φ(9) = 7 / 2` with `C41` and isolated points added outside Lean). The proof combines:
   1. `planar_udg_chi_f_le_three_of_le_six` (`C35`), `planar_udg_chi_f_le_seven_halves_of_seven`
      (`C36`), and `degree_two_deletion_invariance` (`C04`, Lemma 2.2) to reduce orders `n = 8, 9`
      to minimum degree `δ(G) ≥ 3`;
@@ -1944,8 +1944,8 @@ theorem golomb10_indepNum_eq_4 :
 
 /-- **Complete Small-Order Planar UDG Upper Bound (`n ≤ 9`, closing `E1`):**
 Every finite planar unit-distance graph `G` in `ℝ × ℝ` on `Fintype.card V ≤ 9` vertices admits a
-rational `FractionalColoring G` of total weight `7 / 2` (establishing `Φ(8) = Φ(9) = 7 / 2` and
-`n* ≥ 10` in pure-kernel Lean 4, matched by Moser spindle `M₇` in `C41`). -/
+rational `FractionalColoring G` of total weight `7 / 2`. Together with `C41` and the elementary
+addition of isolated points outside Lean, this gives `Φ(8) = Φ(9) = 7 / 2` and `n* ≥ 10`. -/
 theorem planar_udg_chi_f_le_seven_halves_of_le_nine {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] {pts : V → ℝ × ℝ}
     (hUDG : IsUnitDistanceEmbedding G pts) (hcard : Fintype.card V ≤ 9) :
