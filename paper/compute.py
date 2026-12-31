@@ -153,7 +153,9 @@ def _fmt_frac_tex(fr):
 
 def _exact_simplex_max(c_obj, a_ub, b_ub):
     """Maximize c_obj^T x for A x <= b and x >= 0 using exact fractions.
-    Assume a feasible initial slack basis (b >= 0) and a bounded objective.
+    Assume a feasible initial slack basis (b >= 0), a bounded objective
+    and at least one variable or constraint. With neither, min(range(0))
+    raises ValueError.
     """
     m_rows = len(a_ub)
     n_cols = len(c_obj)
@@ -1377,7 +1379,6 @@ def _build_g69_and_g63():
         20, 8, 8, 24, 18, 24, 20, 6, 0, 8,
         20, 24, 15, 0, 18, 15, 68, 0, 6,
     ]
-    # Note: v=66 wait: check if w69 sum == 1212! Let us compute from primal sets
     # Use the fixed primal columns below and repeat the exact LP solve until
     # pricing finds no violation. This replay used four solves.
     primal_raw = [
@@ -1572,7 +1573,9 @@ def _verify_spindle_and_tori():
             orb3.append([cn3 + 3 * (u * 3 + cap_i) + off for u in range(cn3)])
     # Solve the translation-orbit LP. Check the 15-set cover separately.
     w3 = [2 if v < cn3 else 1 for v in range(n3)]
-    # w3 is unused. The LP can put 2 on the core and 1 on one cap family.
+    # w3 is unused. The final LP solution assigns 1/6 to each core vertex,
+    # 1/12 to each vertex of one cap family and zero elsewhere.
+    # Scaling by 12 gives integer weights 2, 1 and 0, respectively.
     chi_t3 = _solve_c3_quotient_lp(n3, adj3, orb3)
     assert chi_t3 == Fraction(15, 4)
     # Explicit 15-set cover of T/3T (3 pairs + 2 copies per c_1-class)

@@ -201,7 +201,8 @@ def build_fu57_layers():
         (u, v) for u, v in full
         if u in turn_of and turn_of[u] == turn_of.get(v)
     }
-    # Sorted first, so that the edges are drawn in the order of the paper.
+    # The returned sets do not preserve sorted edge order. The drawing loops
+    # and zorder place the comb, parallel and cross edges in the paper's layer order.
     return pts, set(sorted(comb)), set(sorted(par)), set(full)
 
 

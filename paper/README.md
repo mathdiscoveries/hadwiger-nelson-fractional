@@ -6,7 +6,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/cert/check_barriers.py` | Recheck U11, the numerical Weil thresholds and the mod-49 quotient Q_{1,0}. | Section 6 | not run for this page |
 | `paper/compute.py` | Hermetic computation script for Hadwiger--Nelson Fractional. | Sections 2, 3, 4, 6 | 24 s |
-| `paper/figures/make_figures.py` | Generate all four print-ready (300 DPI) figures for the Hadwiger-Nelson fractional chromatic number paper. | Section 6 | 12 s |
+| `paper/figures/make_figures.py` | Generate all four print-ready (300 DPI) figures for the Hadwiger-Nelson fractional chromatic number paper. | Section 6 | 11 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## How to run
@@ -19,7 +19,8 @@ The Python import scan found PIL, matplotlib, numpy.
 
 Left out, because the drawing script runs but does not write it the same again: `figures/figures.out`. No statement of the paper rests on it.
 
-These files belong to the edition 2026-12-30-v9 of the paper.
+These files belong to the edition 2026-12-31-v10 of the paper.
+<!-- edition folder 2026-12-31-v10 -->
 
 ## Checksums
 
