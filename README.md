@@ -1,4 +1,4 @@
-# Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)
+# Fractional chromatic numbers of small unit-distance graphs
 
 Lean 4.35 formalization (with Mathlib v4.35.0) packaged for the Palomar Registry.
 

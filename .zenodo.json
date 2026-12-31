@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)",
+  "title": "Fractional chromatic numbers of small unit-distance graphs",
   "description": "Lean 4 + Mathlib formalization (hadwiger-nelson-fractional; 71 compared theorems and 1,155 declarations checked for axioms in Verify.lean; zero sorry and zero native_decide in Solution.lean and library proofs, with 71 intentional specification placeholders in Challenge.lean; allowed standard axioms propext, Classical.choice, Quot.sound). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",

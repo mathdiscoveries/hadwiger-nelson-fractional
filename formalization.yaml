@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)"
+  name: "Fractional chromatic numbers of small unit-distance graphs"
   description: >-
     Lean 4 + Mathlib formalization of fractional chromatic numbers, valuation-coset ceilings,
     planar unit-distance witnesses, finite-field and mod-49 quotients, and spindle/torus
@@ -29,7 +29,7 @@ classification:
   msc2020: ["05C15", "05C72", "52C10", "11R16"]
 
 sources:
-  - title: "Hadwiger-Nelson Fractional: Orientation Split, G_23 (25/7) & G_69 (202/55)"
+  - title: "Fractional chromatic numbers of small unit-distance graphs"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24908807"
